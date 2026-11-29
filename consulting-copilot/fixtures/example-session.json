@@ -1,0 +1,36 @@
+{
+  "organization": "Sample Community Foundation",
+  "classification": "restricted",
+  "offer": "alignment",
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "internal",
+      "excerpt": "The executive director and board chair disagree on the timeline for the strategic plan.",
+      "date": "2026-11-01"
+    },
+    {
+      "id": "E2",
+      "kind": "internal",
+      "excerpt": "The board chair agreed to share the draft timeline with the full board before the December meeting.",
+      "date": "2026-11-01"
+    }
+  ],
+  "fit": {},
+  "decisions": [
+    {
+      "action": "Circulate revised strategic plan timeline",
+      "owner": null,
+      "due": null,
+      "status": "proposed",
+      "evidence_id": "E1"
+    },
+    {
+      "action": "Share draft timeline with the full board",
+      "owner": "Board chair",
+      "due": "2026-12-10",
+      "status": "agreed",
+      "evidence_id": "E2"
+    }
+  ]
+}

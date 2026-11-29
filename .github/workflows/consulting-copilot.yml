@@ -1,0 +1,57 @@
+name: Consulting Copilot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'consulting-copilot/**'
+      - '.github/workflows/consulting-copilot.yml'
+  pull_request:
+    paths:
+      - 'consulting-copilot/**'
+      - '.github/workflows/consulting-copilot.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+    # Scoped to the package directory: running unittest discovery from the repo
+    # root would also collect backend/ tests, which need dependencies this job
+    # deliberately does not install.
+    defaults:
+      run:
+        working-directory: consulting-copilot
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile
+        run: python -m compileall -q copilot.py test_copilot.py
+
+      - name: Run tests (standard library only, no install step)
+        run: python -m unittest -v
+
+      - name: Smoke-test the CLI on the synthetic fixtures
+        run: |
+          python copilot.py acquire fixtures/example-public.json --today 2026-11-29
+          python copilot.py proposal fixtures/example-public.json --today 2026-11-29
+          python copilot.py deliver fixtures/example-session.json --today 2026-11-29
+          python copilot.py measure timings-example.csv
+
+      - name: Prove restricted data is refused by the external provider
+        run: |
+          if python copilot.py deliver fixtures/example-session.json --provider deepseek --consent-external; then
+            echo "restricted case was not refused" >&2
+            exit 1
+          fi
