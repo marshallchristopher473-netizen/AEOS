@@ -1,0 +1,4 @@
+pair_id,workflow,case_ref,baseline_method,manual_minutes,draft_minutes,review_minutes,rework_minutes,operations_minutes,q_accuracy,q_evidence,q_scope,q_usefulness,q_confidentiality,critical_errors,accepted,confidentiality_flag,notes
+P01,proposal,anon-proposal-01,retrospective,100,3,15,5,2,2,2,2,1,2,0,yes,ok,FICTIONAL example row
+P02,proposal,anon-proposal-02,live,120,3,20,10,2,2,2,1,2,2,0,yes,ok,FICTIONAL example row
+P03,deliver,anon-deliver-01,live,80,5,15,25,3,1,2,2,1,2,1,no,internal-only,FICTIONAL - unresolved dissent was missed
