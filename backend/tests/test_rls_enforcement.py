@@ -76,6 +76,7 @@ from psycopg.conninfo import conninfo_to_dict, make_conninfo  # noqa: E402
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 MIGRATIONS_DIR = BACKEND_DIR / "supabase" / "migrations"
 SHIM_SQL = Path(__file__).resolve().parent / "sql" / "supabase_shim.sql"
+PUBLIC_OWNERSHIP_GUARD_SQL = BACKEND_DIR / "supabase" / "checks" / "public_ownership_guard.sql"
 
 MIGRATIONS = (
     "001_initial_schema.sql",
@@ -362,6 +363,46 @@ class TestEnvironmentPreconditions:
             "assessment_results",
         ):
             assert expected in names, f"{expected} was not created by the migrations"
+
+    def test_f3_public_ownership_guard_accepts_migrated_schema(self, admin_conn):
+        admin_conn.execute(PUBLIC_OWNERSHIP_GUARD_SQL.read_text())
+
+    @pytest.mark.parametrize(
+        "create_sql, owner_sql, object_name",
+        (
+            (
+                "CREATE TABLE public.aeos_f3_wrong_owner (id integer)",
+                "ALTER TABLE public.aeos_f3_wrong_owner OWNER TO authenticated",
+                "public.aeos_f3_wrong_owner",
+            ),
+            (
+                "CREATE FUNCTION public.aeos_f3_wrong_owner() RETURNS integer "
+                "LANGUAGE sql AS 'SELECT 1'",
+                "ALTER FUNCTION public.aeos_f3_wrong_owner() OWNER TO authenticated",
+                "public.aeos_f3_wrong_owner()",
+            ),
+        ),
+    )
+    def test_f3_public_ownership_guard_rejects_foreign_owner(
+        self, migrated_database, create_sql, owner_sql, object_name
+    ):
+        # This fixture is a fresh scratch database created by the existing test
+        # harness. Never run this ownership-transfer control on hosted Supabase.
+        # The existing local authenticated role represents any non-postgres owner.
+        with psycopg.connect(migrated_database) as conn:
+            try:
+                conn.execute(create_sql)
+                conn.execute(owner_sql)
+                with pytest.raises(
+                    psycopg.errors.CheckViolation,
+                    match="AEOS F3 ownership gate: non-postgres public object",
+                ) as rejected:
+                    conn.execute(PUBLIC_OWNERSHIP_GUARD_SQL.read_text())
+                detail = rejected.value.diag.message_detail or ""
+                assert object_name + " owned by authenticated" in detail
+            finally:
+                # No persistent object, role, privilege or fixture changes.
+                conn.rollback()
 
     def test_rls_is_enabled_and_forced_on_tenant_tables(self, admin_conn):
         with admin_conn.cursor() as cur:
