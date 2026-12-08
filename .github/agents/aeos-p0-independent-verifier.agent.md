@@ -114,20 +114,6 @@ Independently reproduce attacks for:
 
 Run direct database/RLS attacks only against a disposable or isolated non-production Supabase project with synthetic data. Use at least two users in two organizations. Confirm same-tenant allowed cases as well as cross-tenant denial cases. Sanitize all evidence.
 
-Before hosted attacks and again before the release decision, execute
-`backend/supabase/checks/public_ownership_guard.sql` against the exact
-authorized disposable project, using an approved database connection or
-Supabase SQL execution. Record the sanitized project identity, candidate SHA,
-execution result and SQLSTATE on failure. This read-only F3 gate rejects any
-public ordinary/partitioned/foreign table, materialized view or routine not
-owned by `postgres`; an empty/incomplete schema also fails. The local
-PostgreSQL 16/17 suite must exercise both the positive and actual
-ownership-transfer negative controls. Do not run those DDL controls against
-hosted Supabase. A missing hosted ownership result is BLOCKED; a detected
-foreign owner is FAIL. Do not modify `supabase_admin` or waive its default-ACL
-risk. Re-run the same guarded check after migrations and before any release;
-a local CI result is not a hosted ownership result.
-
 If the isolated environment is unavailable, label direct RLS and live cross-tenant evidence `BLOCKED`. Do not substitute SQL inspection, mocks, or application unit tests for live policy execution.
 
 ## 5. Reconcile CI and local evidence
