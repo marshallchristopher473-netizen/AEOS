@@ -37,6 +37,7 @@ export default function AppHeader() {
       <nav className="button-row">
         <Link href="/students">Students</Link>
         <Link href="/assessments">Assessments</Link>
+        <Link href="/intervention-plans">Intervention plans</Link>
       </nav>
       <div className="button-row">
         {error ? <span className="error-inline">{error}</span> : null}
