@@ -1,8 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { ApiError, getAccessToken } from '@/lib/api';
 import {
+  createPlanFromFeedback,
   DecisionInput,
   FeedbackDraft,
   listFeedbackDrafts,
@@ -10,6 +12,7 @@ import {
   recordFeedbackDecision,
   requestFeedbackDraft,
 } from '@/lib/aiFeedback';
+import { CREATABLE_PLAN_STATUSES, InterventionPlan, PLAN_PRIORITIES, PlanPriority } from '@/lib/interventionPlans';
 
 const MAX_RESPONSE = 4000;
 const MAX_SOURCE = 6000;
@@ -37,6 +40,96 @@ const STATUS_LABELS: Record<FeedbackDraft['status'], string> = {
   provider_error: 'AI provider error',
   provider_refused: 'AI provider declined',
 };
+
+// Shown only once the teacher has accepted or revised the draft. The plan's
+// summary is the saved approved text, copied on the server; a rejected or
+// undecided draft has no way to become a plan.
+function PlanFromFeedback({ draft }: { draft: FeedbackDraft }) {
+  const decision = draft.current_decision;
+  const [title, setTitle] = useState('Intervention plan from reviewed feedback');
+  const [priority, setPriority] = useState<PlanPriority>('medium');
+  const [planStatus, setPlanStatus] = useState<(typeof CREATABLE_PLAN_STATUSES)[number]>('draft');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [existing, setExisting] = useState(false);
+  const [created, setCreated] = useState<{ decisionId: string; plan: InterventionPlan } | null>(null);
+
+  if (!decision || decision.decision === 'rejected') return null;
+  const createdHere = created?.decisionId === decision.id ? created.plan : null;
+
+  async function handleCreate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (saving || !decision) return;
+    setError('');
+    setExisting(false);
+    if (!title.trim()) {
+      setError('Give the plan a title.');
+      return;
+    }
+    setSaving(true);
+    try {
+      const plan = await createPlanFromFeedback(draft.id, { title: title.trim(), priority, status: planStatus });
+      setCreated({ decisionId: decision.id, plan });
+    } catch (err) {
+      if (err instanceof ApiError && err.code === 'plan_already_created') setExisting(true);
+      setError(err instanceof Error ? err.message : 'Unable to create the plan.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (createdHere) {
+    return (
+      <p role="status">
+        Intervention plan created from your approved feedback.{' '}
+        <Link href={`/intervention-plans/${encodeURIComponent(createdHere.id)}`}>Open the plan</Link>
+      </p>
+    );
+  }
+
+  return (
+    <form onSubmit={handleCreate} className="ai-plan-form">
+      <fieldset disabled={saving} className="review-fields">
+        <legend>Create an intervention plan from this feedback</legend>
+        <p className="empty-state">
+          The plan summary will be your saved, teacher-approved text ({decision.decision}). You can still change your
+          decision above; each new approval can become its own plan.
+        </p>
+        <details>
+          <summary>Text that becomes the plan summary</summary>
+          <p className="review-text">{decision.approved_text}</p>
+        </details>
+        {error ? (
+          <div role="alert" className="error">
+            {error}
+            {existing ? <>{' '}<Link href={`/students/${encodeURIComponent(draft.student_id)}`}>See this student&apos;s plans</Link></> : null}
+          </div>
+        ) : null}
+        <div className="field">
+          <label htmlFor={`plan-title-${draft.id}`}>Plan title</label>
+          <input id={`plan-title-${draft.id}`} maxLength={200} value={title} onChange={(event) => setTitle(event.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor={`plan-priority-${draft.id}`}>Priority</label>
+          <select id={`plan-priority-${draft.id}`} value={priority} onChange={(event) => setPriority(event.target.value as PlanPriority)}>
+            {PLAN_PRIORITIES.map((value) => <option key={value} value={value}>{value[0].toUpperCase() + value.slice(1)}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor={`plan-status-${draft.id}`}>Status</label>
+          <select id={`plan-status-${draft.id}`} value={planStatus}
+            onChange={(event) => setPlanStatus(event.target.value as (typeof CREATABLE_PLAN_STATUSES)[number])}>
+            <option value="draft">Draft for review</option>
+            <option value="active">Active</option>
+          </select>
+        </div>
+        <div className="button-row">
+          <button type="submit" className="primary-btn">{saving ? 'Creating…' : 'Create intervention plan'}</button>
+        </div>
+      </fieldset>
+    </form>
+  );
+}
 
 function DraftReview({ draft, onDecided }: { draft: FeedbackDraft; onDecided: (draft: FeedbackDraft) => void }) {
   const [text, setText] = useState(draft.current_decision?.approved_text ?? draft.draft_text ?? '');
@@ -141,6 +234,7 @@ function DraftReview({ draft, onDecided }: { draft: FeedbackDraft; onDecided: (d
           </div>
         </fieldset>
       ) : null}
+      <PlanFromFeedback draft={draft} />
     </li>
   );
 }

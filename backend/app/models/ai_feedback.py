@@ -227,6 +227,30 @@ class AiFeedbackDecisionCreateRequest(BaseModel):
         return self
 
 
+class AiFeedbackPlanCreateRequest(BaseModel):
+    """Turn a draft's teacher-approved feedback into an intervention plan.
+
+    The plan summary is the approved text of the draft's current decision,
+    read on the server. Student, assessment, summary, author and organization
+    are never accepted from the client; ``extra="forbid"`` rejects any attempt.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: str = Field(..., min_length=1, max_length=200)
+    # Same values as InterventionPlanPriority and the creatable statuses in
+    # app/api/intervention_plans.py.
+    priority: Literal["low", "medium", "high"] = "medium"
+    status: Literal["draft", "active"] = "draft"
+
+    @field_validator("title")
+    @classmethod
+    def _title_not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("title must contain non-whitespace text")
+        return value
+
+
 class AiFeedbackDecisionResponse(BaseModel):
     id: str
     organization_id: str

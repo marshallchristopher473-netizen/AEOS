@@ -967,3 +967,201 @@ def test_frontend_never_calls_a_provider_or_reads_provider_config():
     sources = "\n".join(p.read_text() for p in frontend.rglob("*.ts*"))
     for forbidden in ("anthropic", "AEOS_AI_FEEDBACK", "api_key", "x-api-key", "SERVICE_ROLE"):
         assert forbidden.lower() not in sources.lower(), forbidden
+
+
+# ---------------------------------------------------------------------------
+# Approved feedback -> intervention plan (M3). Only teacher-approved text of
+# the current decision may become a plan; a rejected draft never does.
+# ---------------------------------------------------------------------------
+
+PLAN_ACTION = "intervention_plan.created_from_ai_feedback"
+
+
+def post_plan(h, draft_id, **body):
+    payload = {"title": "Synthetic plan from reviewed feedback", **body}
+    return h["client"].post(f"/ai-feedback/drafts/{draft_id}/intervention-plan", json=payload)
+
+
+def ai_plans(h):
+    return [row for row in rows(h, "intervention_plans") if row.get("title", "").startswith("Synthetic plan")]
+
+
+def plan_audits(h):
+    return [row for row in rows(h, "audit_logs") if row.get("action") == PLAN_ACTION]
+
+
+def ready_draft(h):
+    h["provider"].completions = [good_output()]
+    return post_draft(h).json()
+
+
+def test_accepted_feedback_becomes_a_teacher_owned_draft_plan_with_provenance(harness):
+    draft = ready_draft(harness)
+    decided = post_decision(harness, draft["id"], decision="accepted", approved_text=draft["draft_text"]).json()
+
+    response = post_plan(harness, draft["id"], priority="high")
+
+    assert response.status_code == 201, response.json()
+    plan = response.json()
+    assert plan["summary"] == draft["draft_text"]
+    assert (plan["student_id"], plan["assessment_id"]) == (STUDENT_A, ASSESSMENT_A)
+    assert (plan["organization_id"], plan["created_by"]) == (ORG_A, USER_A)
+    assert (plan["status"], plan["priority"]) == ("draft", "high")
+    assert len(ai_plans(harness)) == 1
+    [audit] = plan_audits(harness)
+    assert audit["entity_type"] == "ai_feedback_decision"
+    assert audit["entity_id"] == decided["current_decision"]["id"]
+    assert audit["organization_id"] == ORG_A and audit["performed_by"] == USER_A
+    assert audit["metadata"] == {
+        "intervention_plan_id": plan["id"], "draft_id": draft["id"], "decision": "accepted",
+    }
+    # Identifiers only: no student or feedback text in the audit trail.
+    assert draft["draft_text"] not in json.dumps(audit)
+
+
+def test_revised_feedback_plan_uses_the_teachers_text_not_the_ai_draft(harness):
+    draft = ready_draft(harness)
+    post_decision(harness, draft["id"], decision="revised", approved_text="Teacher-written synthetic plan text.")
+
+    response = post_plan(harness, draft["id"], status="active")
+
+    assert response.status_code == 201, response.json()
+    assert response.json()["summary"] == "Teacher-written synthetic plan text."
+    assert response.json()["status"] == "active"
+    assert draft["draft_text"] not in json.dumps(ai_plans(harness))
+
+
+def test_rejected_draft_never_becomes_a_plan(harness):
+    draft = ready_draft(harness)
+    assert post_decision(harness, draft["id"], decision="rejected").status_code == 201
+
+    response = post_plan(harness, draft["id"])
+
+    assert response.status_code == 409
+    assert response.json()["detail"]["code"] == "plan_requires_approved_feedback"
+    assert ai_plans(harness) == [] and plan_audits(harness) == []
+
+
+def test_undecided_draft_never_becomes_a_plan(harness):
+    draft = ready_draft(harness)
+
+    response = post_plan(harness, draft["id"])
+
+    assert response.status_code == 409
+    assert response.json()["detail"]["code"] == "plan_requires_approved_feedback"
+    assert ai_plans(harness) == [] and plan_audits(harness) == []
+
+
+def test_latest_decision_governs_a_later_rejection_blocks_the_plan(harness):
+    draft = ready_draft(harness)
+    post_decision(harness, draft["id"], decision="accepted", approved_text=draft["draft_text"])
+    post_decision(harness, draft["id"], decision="rejected")
+
+    response = post_plan(harness, draft["id"])
+
+    assert response.status_code == 409
+    assert ai_plans(harness) == []
+
+
+def test_revising_after_a_rejection_allows_a_plan_from_the_revision(harness):
+    draft = ready_draft(harness)
+    post_decision(harness, draft["id"], decision="rejected")
+    post_decision(harness, draft["id"], decision="revised", approved_text="Teacher rewrite after rejecting.")
+
+    response = post_plan(harness, draft["id"])
+
+    assert response.status_code == 201
+    assert response.json()["summary"] == "Teacher rewrite after rejecting."
+
+
+def test_failed_draft_never_becomes_a_plan(harness):
+    harness["provider"].completions = [ProviderUnavailable()]
+    failed = post_draft(harness)
+    assert failed.status_code == 503
+    draft_id = failed.json()["detail"]["draft_id"]
+
+    response = post_plan(harness, draft_id)
+
+    assert response.status_code == 409
+    assert ai_plans(harness) == []
+
+
+def test_one_plan_per_approved_decision(harness):
+    draft = ready_draft(harness)
+    post_decision(harness, draft["id"], decision="accepted", approved_text=draft["draft_text"])
+    assert post_plan(harness, draft["id"]).status_code == 201
+
+    again = post_plan(harness, draft["id"])
+
+    assert again.status_code == 409
+    assert again.json()["detail"]["code"] == "plan_already_created"
+    assert len(ai_plans(harness)) == 1
+
+    # A new teacher decision is a new approval and may become its own plan.
+    post_decision(harness, draft["id"], decision="revised", approved_text="Second synthetic revision.")
+    assert post_plan(harness, draft["id"]).status_code == 201
+    assert len(ai_plans(harness)) == 2
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"student_id": STUDENT_A},
+        {"assessment_id": ASSESSMENT_B},
+        {"summary": "Client-supplied summary."},
+        {"organization_id": ORG_B},
+        {"created_by": USER_B},
+        {"status": "completed"},
+        {"priority": "urgent"},
+        {"title": "   "},
+        {"title": ""},
+        {"title": "x" * 201},
+    ],
+)
+def test_plan_request_rejects_authority_fields_and_bad_values(harness, changes):
+    draft = ready_draft(harness)
+    post_decision(harness, draft["id"], decision="accepted", approved_text=draft["draft_text"])
+
+    response = post_plan(harness, draft["id"], **changes)
+
+    assert response.status_code == 422
+    assert ai_plans(harness) == [] and plan_audits(harness) == []
+
+
+def test_only_the_deciding_teacher_can_turn_feedback_into_a_plan(harness):
+    draft = ready_draft(harness)
+    post_decision(harness, draft["id"], decision="accepted", approved_text=draft["draft_text"])
+
+    harness["actor"] = peer_teacher_a()
+    peer = post_plan(harness, draft["id"])
+    harness["actor"] = other_admin_a()
+    admin = post_plan(harness, draft["id"])
+    harness["actor"] = AuthenticatedActor(user_id=USER_B, organization_id=ORG_B, role="admin", auth_user_id="auth-user-b")
+    foreign = post_plan(harness, draft["id"])
+
+    assert peer.status_code == 404 and peer.json() == {"detail": "Draft not found"}
+    assert admin.status_code == 403 and admin.json()["detail"]["code"] == "not_draft_owner"
+    assert foreign.status_code == 404
+    assert ai_plans(harness) == [] and plan_audits(harness) == []
+
+
+def test_support_role_cannot_create_a_plan_from_feedback(harness, support_actor_a):
+    draft = ready_draft(harness)
+    post_decision(harness, draft["id"], decision="accepted", approved_text=draft["draft_text"])
+
+    harness["actor"] = support_actor_a
+    response = post_plan(harness, draft["id"])
+
+    assert response.status_code == 403
+    assert ai_plans(harness) == []
+
+
+def test_feature_flag_off_blocks_plan_creation(harness):
+    draft = ready_draft(harness)
+    post_decision(harness, draft["id"], decision="accepted", approved_text=draft["draft_text"])
+
+    harness["settings"] = settings(enabled=False)
+    response = post_plan(harness, draft["id"])
+
+    assert response.status_code == 503
+    assert ai_plans(harness) == []

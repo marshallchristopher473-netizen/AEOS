@@ -26,6 +26,7 @@ from app.models.ai_feedback import (
     AiFeedbackDecisionResponse,
     AiFeedbackDraftCreateRequest,
     AiFeedbackDraftResponse,
+    AiFeedbackPlanCreateRequest,
     provider_output_json_schema,
 )
 from app.models.schemas import AuthenticatedActor
@@ -46,9 +47,11 @@ from app.services.ai_feedback.rubrics import (
     get_approved_rubric,
 )
 from app.services.ai_feedback.validation import OutputRejected, validate_provider_output
+from app.services.audit_log import record_audit_event
 from app.services.tenant_scope import (
     assert_related_row_in_tenant,
     get_tenant_scoped_row,
+    insert_tenant_scoped_row,
     list_tenant_scoped_rows,
 )
 
@@ -64,6 +67,12 @@ RESERVE_FUNCTION = "aeos_reserve_ai_feedback_request"
 INPUT_OVERHEAD_TOKENS = 1000
 
 REVIEWABLE_STATUSES = ("ready", "abstained")
+
+# Provenance of a plan created from approved feedback. The audit row is keyed
+# on the decision so "was a plan already made from this decision?" is a plain
+# equality lookup, and it names the plan in metadata (identifiers only).
+PLAN_FROM_FEEDBACK_ACTION = "intervention_plan.created_from_ai_feedback"
+APPROVED_DECISIONS = ("accepted", "revised")
 
 DRAFT_NOT_FOUND = "Draft not found"
 
@@ -92,13 +101,17 @@ _MESSAGES = {
     "invalid_model_output": "The AI output failed safety validation and was discarded. Write feedback yourself or try again.",
     "draft_not_saved": "The draft could not be saved.",
     "draft_not_reviewable": "This draft has no reviewable output.",
-    "not_draft_owner": "Only the teacher who requested this draft can record a decision on it.",
+    "not_draft_owner": "Only the teacher who requested this draft can decide it or create a plan from it.",
     "accepted_text_mismatch": "Accepted text must match the draft exactly. Use 'revised' to save changes.",
     "accept_requires_ready_draft": "There is no AI draft text to accept. Revise with your own text or reject.",
     "revision_unchanged": "The revised text matches the draft. Use 'accepted' instead.",
     "review_flags_not_acknowledged": "Acknowledge the review flags before saving feedback.",
     "decision_key_reused": "This Idempotency-Key was already used for a different decision.",
     "decision_not_saved": "The decision could not be saved.",
+    "plan_requires_approved_feedback": (
+        "Accept or revise this draft before creating a plan. A rejected draft cannot become a plan."
+    ),
+    "plan_already_created": "An intervention plan was already created from this decision.",
 }
 
 
@@ -177,6 +190,14 @@ class AiFeedbackService:
     @staticmethod
     def _can_read(actor: AuthenticatedActor, request_row: Dict[str, Any]) -> bool:
         return request_row["created_by"] == actor.user_id or actor.role == "admin"
+
+    @staticmethod
+    def _require_owner(actor: AuthenticatedActor, request_row: Dict[str, Any]) -> None:
+        """Only the teacher who requested a draft may decide it or turn its
+        approved text into a plan. An admin can read another teacher's draft
+        for oversight but may not act on it for the teacher."""
+        if request_row["created_by"] != actor.user_id:
+            raise api_error(status.HTTP_403_FORBIDDEN, "not_draft_owner")
 
     def _load_readable(
         self, draft_id: str, actor: AuthenticatedActor
@@ -500,9 +521,7 @@ class AiFeedbackService:
     ) -> Tuple[AiFeedbackDraftResponse, bool]:
         self.ensure_available(actor)
         draft_row, request_row = self._load_readable(draft_id, actor)
-        # An admin can read another teacher's draft but may not decide it.
-        if request_row["created_by"] != actor.user_id:
-            raise api_error(status.HTTP_403_FORBIDDEN, "not_draft_owner")
+        self._require_owner(actor, request_row)
 
         payload_sha256 = canonical_sha256(
             {
@@ -560,3 +579,82 @@ class AiFeedbackService:
         return self._to_response(
             request_row, draft_row, self._decisions_for(actor.organization_id, draft_id)
         ), True
+
+    # -- approved feedback -> intervention plan ------------------------------
+
+    def _plan_for_decision(self, organization_id: str, decision_id: str) -> Optional[str]:
+        row = _first(
+            self.client.table("audit_logs")
+            .select("*")
+            .eq("organization_id", organization_id)
+            .eq("entity_type", "ai_feedback_decision")
+            .eq("entity_id", decision_id)
+            .eq("action", PLAN_FROM_FEEDBACK_ACTION)
+            .limit(1)
+            .execute()
+        )
+        if row is None:
+            return None
+        return (row.get("metadata") or {}).get("intervention_plan_id")
+
+    def create_plan_from_feedback(
+        self,
+        draft_id: str,
+        payload: AiFeedbackPlanCreateRequest,
+        actor: AuthenticatedActor,
+    ) -> Dict[str, Any]:
+        """Create an intervention plan whose summary is the teacher-approved
+        text of the draft's current decision.
+
+        Only the teacher who requested and decided the draft may do this, and
+        only while the current decision is accepted or revised. A draft with
+        no decision, or whose latest decision is a rejection, never becomes a
+        plan. Raw AI text is never copied: an accepted decision's approved
+        text equals the draft text only because the teacher accepted it as
+        written.
+        """
+        self.ensure_available(actor)
+        _draft_row, request_row = self._load_readable(draft_id, actor)
+        self._require_owner(actor, request_row)
+
+        decisions = self._decisions_for(actor.organization_id, draft_id)
+        current = decisions[-1] if decisions else None
+        approved_text = (current or {}).get("approved_text")
+        if (
+            current is None
+            or current["decision"] not in APPROVED_DECISIONS
+            or not approved_text
+            or not approved_text.strip()
+        ):
+            raise api_error(status.HTTP_409_CONFLICT, "plan_requires_approved_feedback")
+
+        if self._plan_for_decision(actor.organization_id, current["id"]) is not None:
+            raise api_error(status.HTTP_409_CONFLICT, "plan_already_created")
+
+        plan = insert_tenant_scoped_row(
+            self.client,
+            "intervention_plans",
+            {
+                "student_id": request_row["student_id"],
+                "assessment_id": request_row["assessment_id"],
+                "created_by": actor.user_id,
+                "title": payload.title,
+                "status": payload.status,
+                "priority": payload.priority,
+                "summary": approved_text,
+            },
+            actor.organization_id,
+        )
+        record_audit_event(
+            self.client,
+            actor,
+            entity_type="ai_feedback_decision",
+            entity_id=current["id"],
+            action=PLAN_FROM_FEEDBACK_ACTION,
+            metadata={
+                "intervention_plan_id": plan["id"],
+                "draft_id": draft_id,
+                "decision": current["decision"],
+            },
+        )
+        return plan

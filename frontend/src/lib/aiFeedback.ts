@@ -1,4 +1,5 @@
 import { apiFetch } from './api';
+import type { InterventionPlan, PlanPriority } from './interventionPlans';
 
 // The browser talks only to the AEOS backend. The provider, model, key and
 // system instructions live on the server; nothing here can choose them.
@@ -28,6 +29,8 @@ export type FeedbackDecision = {
 export type FeedbackDraft = {
   id: string;
   assessment_id: string;
+  student_id: string;
+  requested_by: string;
   status: 'ready' | 'abstained' | 'rejected_output' | 'provider_error' | 'provider_refused';
   feedback: { overall_abstention: string | null; criteria: CriterionFeedback[] } | null;
   draft_text: string | null;
@@ -95,6 +98,23 @@ export function recordFeedbackDecision(draftId: string, input: DecisionInput, id
       review_flags_acknowledged: input.review_flags_acknowledged,
       teacher_confirmed: true,
     }),
+    signal,
+  });
+}
+
+export type PlanFromFeedbackInput = {
+  title: string;
+  priority: PlanPriority;
+  status: 'draft' | 'active';
+};
+
+// Called only from an explicit teacher button press. The plan summary is the
+// approved text of the draft's current decision, read on the server; the
+// student, assessment and author are server-derived too, so none are sent.
+export function createPlanFromFeedback(draftId: string, input: PlanFromFeedbackInput, signal?: AbortSignal) {
+  return apiFetch<InterventionPlan>(`/ai-feedback/drafts/${encodeURIComponent(draftId)}/intervention-plan`, {
+    method: 'POST',
+    body: JSON.stringify({ title: input.title, priority: input.priority, status: input.status }),
     signal,
   });
 }
