@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, ConfigDict, Field
@@ -15,6 +15,11 @@ from app.services.tenant_scope import (
 
 router = APIRouter(prefix="/intervention-plans", tags=["intervention-plans"])
 
+# Mirrors the intervention_plan_status enum in 001_initial_schema.sql so an
+# unknown status is a 422 here instead of a database error.
+InterventionPlanStatus = Literal["draft", "active", "completed", "archived"]
+InterventionPlanPriority = Literal["low", "medium", "high"]
+
 
 class InterventionPlanCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -22,9 +27,9 @@ class InterventionPlanCreateRequest(BaseModel):
     student_id: str = Field(..., min_length=1)
     assessment_id: Optional[str] = None
     title: str = Field(..., min_length=1)
-    status: str = Field(default="draft", min_length=1)
+    status: InterventionPlanStatus = "draft"
     summary: Optional[str] = None
-    priority: str = Field(default="medium", min_length=1)
+    priority: InterventionPlanPriority = "medium"
 
 
 class InterventionPlanResponse(BaseModel):

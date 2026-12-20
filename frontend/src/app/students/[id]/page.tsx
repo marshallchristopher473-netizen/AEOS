@@ -4,6 +4,14 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import { apiFetch } from '@/lib/api';
+import {
+  InterventionPlan,
+  formatPlanLabel,
+  listInterventionPlans,
+  plansForStudent,
+} from '@/lib/interventionPlans';
+
 type Student = {
   id: string;
   first_name: string;
@@ -22,28 +30,13 @@ export default function StudentDetailPage() {
   const [student, setStudent] = useState<Student | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [plans, setPlans] = useState<InterventionPlan[]>([]);
+  const [plansError, setPlansError] = useState('');
 
   useEffect(() => {
     const loadStudent = async () => {
       try {
-        const token = localStorage.getItem('aeos_access_token');
-        if (!token) {
-          setError('Please sign in to view this student.');
-          setLoading(false);
-          return;
-        }
-
-        const res = await fetch(`http://127.0.0.1:8000/students/${params.id}`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        if (!res.ok) {
-          throw new Error(await res.text());
-        }
-
-        setStudent(await res.json());
+        setStudent(await apiFetch<Student>(`/students/${encodeURIComponent(params.id)}`));
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Unable to load student details.');
       } finally {
@@ -54,6 +47,21 @@ export default function StudentDetailPage() {
     if (params?.id) {
       loadStudent();
     }
+  }, [params?.id]);
+
+  useEffect(() => {
+    if (!params?.id) return;
+    const controller = new AbortController();
+    listInterventionPlans(controller.signal)
+      .then((rows) => {
+        if (!controller.signal.aborted) setPlans(plansForStudent(rows, params.id));
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          setPlansError(err instanceof Error ? err.message : 'Unable to load intervention plans.');
+        }
+      });
+    return () => controller.abort();
   }, [params?.id]);
 
   if (loading) {
@@ -89,6 +97,48 @@ export default function StudentDetailPage() {
           <div className="meta-box"><strong>IEP</strong><br />{student.iep_status ? 'Yes' : 'No'}</div>
           <div className="meta-box"><strong>Birth date</strong><br />{student.birth_date || '—'}</div>
         </div>
+      </div>
+
+      <div className="card review-section">
+        <div className="topbar">
+          <h2>Intervention plans</h2>
+          <Link
+            href={`/intervention-plans/new?student_id=${encodeURIComponent(student.id)}`}
+            className="primary-btn"
+          >
+            + New plan
+          </Link>
+        </div>
+        {plansError ? (
+          <div role="alert" className="error">{plansError}</div>
+        ) : plans.length === 0 ? (
+          <div className="empty-state">No intervention plans for this student yet.</div>
+        ) : (
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plans.map((plan) => (
+                <tr key={plan.id}>
+                  <td>{plan.title}</td>
+                  <td>{formatPlanLabel(plan.status)}</td>
+                  <td>{formatPlanLabel(plan.priority)}</td>
+                  <td>
+                    <Link href={`/intervention-plans/${encodeURIComponent(plan.id)}`} className="ghost-btn">
+                      Open
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </main>
   );

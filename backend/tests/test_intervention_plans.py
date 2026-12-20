@@ -119,3 +119,27 @@ def test_intervention_create_rejects_assessment_for_a_different_student(api_clie
     response = api_client.post("/intervention-plans", json=payload)
 
     assert response.status_code == 404
+
+
+def test_intervention_create_defaults_to_teacher_reviewable_draft(api_client, fake_db):
+    payload = valid_payload()
+    del payload["priority"]
+
+    response = api_client.post("/intervention-plans", json=payload)
+
+    assert response.status_code == 201
+    inserted = fake_db.queries[-1]["payload"]
+    assert inserted["status"] == "draft"
+    assert inserted["priority"] == "medium"
+
+
+def test_intervention_create_rejects_unknown_status_and_priority(api_client, fake_db):
+    for field, value in (("status", "approved"), ("status", ""), ("priority", "urgent")):
+        payload = valid_payload()
+        payload[field] = value
+        writes_before = len(fake_db.queries)
+
+        response = api_client.post("/intervention-plans", json=payload)
+
+        assert response.status_code == 422, (field, value)
+        assert len(fake_db.queries) == writes_before, (field, value)
