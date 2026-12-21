@@ -22,7 +22,6 @@ mindmap
       Behavioral health
       Social Security
       Colleges
-      Workforce centers
       Independent living centers
     IDEA rules
       Consent before invite

@@ -30,7 +30,6 @@ mindmap
       Interviews
       Observation
       Checklists
-      Portfolios
     Situational
       Real tasks
       Real settings
@@ -41,7 +40,6 @@ mindmap
     Uses
       PLAAFP
       Postsecondary goals
-      Annual goals
 ```
 
 ## Cornell notes

@@ -28,7 +28,6 @@ mindmap
       Goal setting
       Self advocacy
       Self regulation
-      Self awareness
     SDLMI
       Set a goal
       Take action
@@ -36,13 +35,11 @@ mindmap
     Student led IEP
       Attend
       Share a section
-      Co lead
       Lead
     Self advocacy
       Know yourself
       Know your rights
       Communication
-      Leadership
 ```
 
 ## Cornell notes

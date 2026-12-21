@@ -20,7 +20,6 @@ mindmap
       Four year college
       Community college
       Career and technical
-      Apprenticeship
       CTP programs
     Rights shift
       IDEA ends

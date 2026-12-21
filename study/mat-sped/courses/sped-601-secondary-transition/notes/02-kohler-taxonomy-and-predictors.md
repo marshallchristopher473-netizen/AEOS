@@ -15,7 +15,7 @@ Your department chair asks, "Is our transition program any good?" Without a fram
 ```mermaid
 mindmap
   root((Transition programming))
-    Kohler Taxonomy 2.0
+    Kohler Taxonomy version two
       Student focused planning
       Student development
       Interagency collaboration
