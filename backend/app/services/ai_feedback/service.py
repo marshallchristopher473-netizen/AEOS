@@ -47,11 +47,9 @@ from app.services.ai_feedback.rubrics import (
     get_approved_rubric,
 )
 from app.services.ai_feedback.validation import OutputRejected, validate_provider_output
-from app.services.audit_log import record_audit_event
 from app.services.tenant_scope import (
     assert_related_row_in_tenant,
     get_tenant_scoped_row,
-    insert_tenant_scoped_row,
     list_tenant_scoped_rows,
 )
 
@@ -68,10 +66,11 @@ INPUT_OVERHEAD_TOKENS = 1000
 
 REVIEWABLE_STATUSES = ("ready", "abstained")
 
-# Provenance of a plan created from approved feedback. The audit row is keyed
-# on the decision so "was a plan already made from this decision?" is a plain
-# equality lookup, and it names the plan in metadata (identifiers only).
-PLAN_FROM_FEEDBACK_ACTION = "intervention_plan.created_from_ai_feedback"
+# A plan created from approved feedback is written by this database function
+# (migration 010) together with its audit rows, in one transaction. Its
+# provenance row has entity_type "intervention_plan", entity_id = the plan,
+# and metadata {draft_id, decision_id, decision} (identifiers only).
+CREATE_PLAN_FUNCTION = "aeos_create_intervention_plan_from_ai_feedback"
 APPROVED_DECISIONS = ("accepted", "revised")
 
 DRAFT_NOT_FOUND = "Draft not found"
@@ -112,6 +111,7 @@ _MESSAGES = {
         "Accept or revise this draft before creating a plan. A rejected draft cannot become a plan."
     ),
     "plan_already_created": "An intervention plan was already created from this decision.",
+    "plan_not_saved": "The intervention plan could not be saved.",
 }
 
 
@@ -582,21 +582,6 @@ class AiFeedbackService:
 
     # -- approved feedback -> intervention plan ------------------------------
 
-    def _plan_for_decision(self, organization_id: str, decision_id: str) -> Optional[str]:
-        row = _first(
-            self.client.table("audit_logs")
-            .select("*")
-            .eq("organization_id", organization_id)
-            .eq("entity_type", "ai_feedback_decision")
-            .eq("entity_id", decision_id)
-            .eq("action", PLAN_FROM_FEEDBACK_ACTION)
-            .limit(1)
-            .execute()
-        )
-        if row is None:
-            return None
-        return (row.get("metadata") or {}).get("intervention_plan_id")
-
     def create_plan_from_feedback(
         self,
         draft_id: str,
@@ -612,6 +597,12 @@ class AiFeedbackService:
         plan. Raw AI text is never copied: an accepted decision's approved
         text equals the draft text only because the teacher accepted it as
         written.
+
+        The checks below give fast, specific errors. The database function
+        (migration 010) repeats them and then writes the plan, its create
+        audit row and its provenance audit row in one transaction, so a plan
+        never exists without its audit trail and one decision yields at most
+        one plan even under concurrent requests.
         """
         self.ensure_available(actor)
         _draft_row, request_row = self._load_readable(draft_id, actor)
@@ -628,33 +619,35 @@ class AiFeedbackService:
         ):
             raise api_error(status.HTTP_409_CONFLICT, "plan_requires_approved_feedback")
 
-        if self._plan_for_decision(actor.organization_id, current["id"]) is not None:
-            raise api_error(status.HTTP_409_CONFLICT, "plan_already_created")
+        try:
+            result = self.client.rpc(
+                CREATE_PLAN_FUNCTION,
+                {
+                    "p_organization_id": actor.organization_id,
+                    "p_actor_id": actor.user_id,
+                    "p_draft_id": draft_id,
+                    "p_decision_id": current["id"],
+                    "p_title": payload.title,
+                    "p_status": payload.status,
+                    "p_priority": payload.priority,
+                },
+            ).execute().data
+        except Exception:  # noqa: BLE001 - reported without content
+            logger.exception("ai_feedback plan creation failed draft_id=%s", draft_id)
+            raise api_error(status.HTTP_500_INTERNAL_SERVER_ERROR, "plan_not_saved")
+        if isinstance(result, list):
+            result = result[0] if result else {}
+        outcome = (result or {}).get("outcome")
 
-        plan = insert_tenant_scoped_row(
-            self.client,
-            "intervention_plans",
-            {
-                "student_id": request_row["student_id"],
-                "assessment_id": request_row["assessment_id"],
-                "created_by": actor.user_id,
-                "title": payload.title,
-                "status": payload.status,
-                "priority": payload.priority,
-                "summary": approved_text,
-            },
-            actor.organization_id,
-        )
-        record_audit_event(
-            self.client,
-            actor,
-            entity_type="ai_feedback_decision",
-            entity_id=current["id"],
-            action=PLAN_FROM_FEEDBACK_ACTION,
-            metadata={
-                "intervention_plan_id": plan["id"],
-                "draft_id": draft_id,
-                "decision": current["decision"],
-            },
-        )
-        return plan
+        if outcome == "created" and isinstance(result.get("plan"), dict):
+            return result["plan"]
+        if outcome == "already_created":
+            raise api_error(status.HTTP_409_CONFLICT, "plan_already_created")
+        if outcome == "not_approved":
+            raise api_error(status.HTTP_409_CONFLICT, "plan_requires_approved_feedback")
+        if outcome == "not_owner":
+            raise api_error(status.HTTP_403_FORBIDDEN, "not_draft_owner")
+        if outcome == "not_found":
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=DRAFT_NOT_FOUND)
+        logger.error("ai_feedback plan creation returned an unexpected outcome")
+        raise api_error(status.HTTP_500_INTERNAL_SERVER_ERROR, "plan_not_saved")

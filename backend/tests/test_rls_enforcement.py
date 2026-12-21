@@ -88,6 +88,7 @@ MIGRATIONS = (
     "007_ai_feedback_draft_ownership.sql",
     "008_revoke_maintain_and_anon_function_execute.sql",
     "009_primary_key_defaults.sql",
+    "010_intervention_plan_audit.sql",
 )
 
 # Set in CI to the PostgreSQL major version the job's service runs, so a job
@@ -1476,6 +1477,7 @@ SECURITY_DEFINER_TRIGGER_FUNCTIONS = (
     "public.aeos_ai_feedback_request_integrity()",
     "public.aeos_audit_ai_feedback_decision()",
     "public.aeos_audit_ai_feedback_draft()",
+    "public.aeos_audit_intervention_plan()",
 )
 
 
@@ -1942,13 +1944,19 @@ class TestNegativeControl:
         ).fetchone()
         assert restored == 1, "rollback did not restore organization A's row"
 
-    # The migration 006 tables are excluded from this UPDATE control only: an
-    # append-only trigger refuses every UPDATE on them, so with RLS disabled the
-    # write still fails rather than demonstrating a breach. That second layer
-    # has its own negative control in tests/test_ai_feedback_rls.py, and the
-    # DELETE control below still covers these tables.
+    # The migration 006 tables and audit_logs (migration 010) are excluded from
+    # this UPDATE control only: an append-only trigger refuses every UPDATE on
+    # them, so with RLS disabled the write still fails rather than
+    # demonstrating a breach. That second layer has its own negative controls
+    # in tests/test_ai_feedback_rls.py and tests/test_intervention_plan_audit_db.py,
+    # and the DELETE control below still covers these tables.
     @pytest.mark.parametrize(
-        "table", [t for t in PUBLIC_TABLES if t not in APPEND_ONLY_FEEDBACK_TABLES]
+        "table",
+        [
+            t
+            for t in PUBLIC_TABLES
+            if t not in (*APPEND_ONLY_FEEDBACK_TABLES, "audit_logs")
+        ],
     )
     def test_whereless_update_breach_is_observable_without_rls(
         self, privileged_session, table

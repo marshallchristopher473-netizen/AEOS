@@ -56,7 +56,7 @@ pip install -r requirements-dev.txt
 # 2. Unmodified baseline — must be green before anything else means anything
 python -m pytest tests/ -q
 
-# 3. Complete M01-M22 mutation contract
+# 3. Complete M01-M23 mutation contract
 python -m tests.security_mutations --json mutation-matrix.json
 
 ```
@@ -75,7 +75,7 @@ its service is not actually 17.
 than a silent skip, because a security test that skips quietly is worse than no
 test: CI stays green while proving nothing.
 
-## The M01–M22 contract
+## The M01–M23 contract
 
 | ID | Security boundary | Mutation | Primary killing test |
 | --- | --- | --- | --- |
@@ -131,6 +131,19 @@ Added with migration 007 ([repair record](DRAFT_OWNERSHIP_REPAIR_2026_10_17.md))
 | M21e | Peer cannot read another teacher's draft | `ai_feedback_drafts_select` → 006 org-wide policy | `test_only_the_requester_and_org_admins_read_a_feedback_chain[ai_feedback_drafts]` |
 | M21f | Peer cannot read another teacher's decisions | `ai_feedback_decisions_select` → 006 org-wide policy | `test_only_the_requester_and_org_admins_read_a_feedback_chain[ai_feedback_decisions]` |
 | M21g | Database refuses a decision by anyone but the requester | trigger's `decided_by = created_by` check removed | `test_ai_feedback_rls.py::test_only_the_requesting_teacher_can_decide_a_draft` |
+
+### M23 — Intervention plan audit trail
+
+Added with migration 010 ([audit logging record](INTERVENTION_PLAN_AUDIT.md)). Every plan create and update is audited in the same transaction, audit rows cannot be rewritten, and a plan from AI feedback needs the latest decision to be an approval.
+
+| ID | Security boundary | Mutation | Primary killing test |
+| --- | --- | --- | --- |
+| M23a | Every plan create leaves an audit row | `intervention_plans_audit_insert` trigger removed | `test_intervention_plan_audit_db.py::test_api_plan_create_writes_one_create_audit_row_with_identifiers_only` |
+| M23b | Every plan change is attributed to who made it | `intervention_plans_audit_update` trigger removed | `test_data_api_insert_and_update_are_audited_with_the_signed_in_actor` |
+| M23c | Audit rows cannot be rewritten by any role | `audit_logs_append_only` trigger removed | `test_no_role_can_rewrite_an_audit_row[*]` |
+| M23d | An approval later rejected cannot become a plan | "later decision exists" check removed from the plan function | `test_an_earlier_approval_cannot_be_used_after_a_later_rejection` |
+| M23e | A rejected decision cannot become a plan | decision-kind and approved-text checks removed from the plan function | `test_database_refuses_unapproved_or_foreign_requests[*-not_approved]` |
+| M23f | One approval yields at most one plan | `audit_logs_one_plan_per_ai_feedback_decision` unique index removed | `test_one_provenance_row_per_decision_is_enforced_by_a_unique_index` |
 
 ### On M18e and M18f
 

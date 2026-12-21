@@ -118,6 +118,16 @@ class _Query:
         )
 
 
+class _Rpc:
+    def __init__(self, client, name, params):
+        self.client = client
+        self.name = name
+        self.params = dict(params)
+
+    def execute(self):
+        return SimpleNamespace(data=self.client.call(self.name, self.params))
+
+
 class RealDbClient:
     """Service-role stand-in for the supabase-py client, backed by PostgreSQL."""
 
@@ -141,6 +151,21 @@ class RealDbClient:
             sql.SQL(", ").join([sql.Placeholder()] * len(columns)),
         )
         return _as_json(self.conn.execute(statement, values).fetchone())
+
+    def rpc(self, name, params):
+        """`client.rpc(name, params).execute()`: named arguments, the
+        function's return value as `data`, as PostgREST returns it."""
+        return _Rpc(self, name, params)
+
+    def call(self, name, params):
+        statement = sql.SQL("SELECT public.{}({}) AS result").format(
+            sql.Identifier(name),
+            sql.SQL(", ").join(
+                sql.SQL("{} => %s").format(sql.Identifier(key)) for key in params
+            ),
+        )
+        values = [Jsonb(v) if isinstance(v, (dict, list)) else v for v in params.values()]
+        return self.conn.execute(statement, values).fetchone()["result"]
 
     def select(self, table, columns, filters, row_limit):
         if columns.strip() == "*":

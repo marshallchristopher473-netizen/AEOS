@@ -22,6 +22,7 @@ from tests.fakes import ASSESSMENT_A, ASSESSMENT_RESULT_A, PLAN_A, STUDENT_A
         ),
         ("get", "/intervention-plans", None),
         ("get", f"/intervention-plans/{PLAN_A}", None),
+        ("get", f"/intervention-plans/{PLAN_A}/audit-events", None),
         (
             "post",
             "/intervention-plans",

@@ -106,3 +106,4 @@ def require_role(*allowed_roles: str):
 
 
 require_privileged_write = require_role(*PRIVILEGED_WRITE_ROLES)
+require_admin = require_role("admin")

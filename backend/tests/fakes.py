@@ -128,6 +128,82 @@ def fake_reserve_ai_feedback_request(client: "FakeClient", params: Dict[str, Any
     return {"outcome": "reserved", "request_id": request["id"]}
 
 
+def fake_create_intervention_plan_from_ai_feedback(client: "FakeClient", params: Dict[str, Any]):
+    """Mirror of public.aeos_create_intervention_plan_from_ai_feedback
+    (migration 010): the same checks and outcomes, then the plan and its
+    provenance audit row. The database also writes an
+    'intervention_plan.create' row through a trigger; that trigger and the
+    single-transaction guarantee are exercised against PostgreSQL in
+    test_intervention_plan_audit_db.py.
+    """
+    org, actor = params["p_organization_id"], params["p_actor_id"]
+    draft_id, decision_id = params["p_draft_id"], params["p_decision_id"]
+    draft = next(
+        (row for row in client.tables.get("ai_feedback_drafts", [])
+         if row["id"] == draft_id and row["organization_id"] == org),
+        None,
+    )
+    request = draft and next(
+        (row for row in client.tables.get("ai_feedback_requests", [])
+         if row["id"] == draft["request_id"] and row["organization_id"] == org),
+        None,
+    )
+    if request is None:
+        return {"outcome": "not_found"}
+    if request["created_by"] != actor:
+        return {"outcome": "not_owner"}
+
+    decisions = [
+        row for row in client.tables.get("ai_feedback_decisions", [])
+        if row["draft_id"] == draft_id and row["organization_id"] == org
+    ]
+    latest = decisions[-1] if decisions else None
+    text = (latest or {}).get("approved_text")
+    if (
+        latest is None
+        or latest["id"] != decision_id
+        or latest["decision"] not in ("accepted", "revised")
+        or not text
+        or not text.strip()
+        or latest["decided_by"] != actor
+    ):
+        return {"outcome": "not_approved"}
+
+    audits = client.tables.setdefault("audit_logs", [])
+    for row in audits:
+        if (
+            row["organization_id"] == org
+            and row["action"] == "intervention_plan.created_from_ai_feedback"
+            and (row.get("metadata") or {}).get("decision_id") == decision_id
+        ):
+            return {"outcome": "already_created", "intervention_plan_id": row["entity_id"]}
+
+    plan = {
+        "id": client.next_id(),
+        "organization_id": org,
+        "student_id": request["student_id"],
+        "assessment_id": request["assessment_id"],
+        "created_by": actor,
+        "title": params["p_title"],
+        "status": params["p_status"],
+        "priority": params["p_priority"],
+        "summary": text,
+    }
+    client.tables.setdefault("intervention_plans", []).append(deepcopy(plan))
+    audits.append(
+        {
+            "id": client.next_id(),
+            "organization_id": org,
+            "entity_type": "intervention_plan",
+            "entity_id": plan["id"],
+            "action": "intervention_plan.created_from_ai_feedback",
+            "performed_by": actor,
+            "metadata": {"draft_id": draft_id, "decision_id": decision_id, "decision": latest["decision"]},
+        }
+    )
+    return {"outcome": "created", "plan": plan}
+
+
 class FakeClient:
     def __init__(self, tables: Optional[Dict[str, List[Dict[str, Any]]]] = None):
         self.tables = deepcopy(tables or {})
@@ -135,6 +211,7 @@ class FakeClient:
         self._id_counter = 0
         self.rpc_handlers = {
             "aeos_reserve_ai_feedback_request": fake_reserve_ai_feedback_request,
+            "aeos_create_intervention_plan_from_ai_feedback": fake_create_intervention_plan_from_ai_feedback,
         }
 
     def table(self, name: str) -> FakeQuery:
