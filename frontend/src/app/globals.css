@@ -180,6 +180,8 @@ button, input, select, textarea {
 .review-actions { margin-top: 20px; }
 .review-list { list-style: none; padding: 0; display: grid; gap: 12px; }
 .review-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.audit-list { padding-left: 20px; display: grid; gap: 10px; }
+.audit-list .muted { color: #64748b; font-size: 0.9em; overflow-wrap: anywhere; }
 .form-grid textarea { resize: vertical; }
 button:disabled { cursor: wait; opacity: 0.65; }
 

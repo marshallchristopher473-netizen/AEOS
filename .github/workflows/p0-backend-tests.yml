@@ -113,12 +113,12 @@ jobs:
       # NAME intact while removing its effect — e.g. students_select becoming
       # USING (true) — which every string- and regex-based test would accept.
       #
-      # Covers the full M01-M22 contract: authentication, JWT validation
+      # Covers the full M01-M23 contract: authentication, JWT validation
       # (including key-type pinning, expiry presence, key-set freshness and
       # the forced-refresh bound), actor and organization authority, RLS tenant
       # isolation, lifecycle, write authority, service-role exposure, AI
-      # feedback draft ownership, RLS-blind table privileges (MAINTAIN on 17)
-      # and anon EXECUTE on the helpers. Each mutant is byte-compiled (or its
+      # feedback draft ownership, RLS-blind table privileges (MAINTAIN on 17),
+      # anon EXECUTE on the helpers and the intervention plan audit trail. Each mutant is byte-compiled (or its
       # migrations applied) before any test runs, so a mutant that does not
       # build is reported INVALID rather than counted as killed. On 16 the
       # MAINTAIN mutants are reported NOT APPLICABLE; the 17 leg must kill them.

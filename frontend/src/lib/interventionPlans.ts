@@ -64,3 +64,40 @@ export function plansForStudent(plans: InterventionPlan[], studentId: string) {
 export function formatPlanLabel(value: string) {
   return value ? value.charAt(0).toUpperCase() + value.slice(1) : '—';
 }
+
+// One row of a plan's audit trail (admins only; the backend returns 403 to
+// everyone else). metadata holds identifiers and enum values, never plan text.
+export type PlanAuditEvent = {
+  id: string;
+  action: string;
+  performed_by: string;
+  metadata: Record<string, unknown>;
+  created_at: string | null;
+};
+
+export function listPlanAuditEvents(id: string, signal?: AbortSignal) {
+  return apiFetch<PlanAuditEvent[]>(
+    `/intervention-plans/${encodeURIComponent(id)}/audit-events`,
+    { signal },
+  );
+}
+
+export function describeAuditEvent(event: PlanAuditEvent) {
+  const meta = event.metadata || {};
+  switch (event.action) {
+    case 'intervention_plan.create':
+      return 'Plan created';
+    case 'intervention_plan.created_from_ai_feedback':
+      return `Created from teacher-approved AI feedback (${String(meta.decision ?? 'approved')})`;
+    case 'intervention_plan.update': {
+      const fields = Array.isArray(meta.changed_fields) ? meta.changed_fields.join(', ') : 'plan';
+      const statusChange =
+        meta.status_from !== meta.status_to && typeof meta.status_to === 'string'
+          ? ` (${formatPlanLabel(String(meta.status_from))} → ${formatPlanLabel(meta.status_to)})`
+          : '';
+      return `Updated: ${fields}${statusChange}`;
+    }
+    default:
+      return event.action;
+  }
+}

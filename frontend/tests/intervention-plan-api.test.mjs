@@ -118,3 +118,35 @@ test('frontend status and priority options match the backend contract', async ()
   assert.deepEqual([...plans.PLAN_PRIORITIES], literal('InterventionPlanPriority'));
   for (const status of plans.CREATABLE_PLAN_STATUSES) assert.ok(plans.PLAN_STATUSES.includes(status));
 });
+
+test('audit history is read from the plan-scoped endpoint with an encoded ID', async () => {
+  const { plans, requests } = await client({ reply: () => Response.json([]) });
+  await plans.listPlanAuditEvents('plan/a?b');
+
+  assert.equal(requests[0].url, '/api/intervention-plans/plan%2Fa%3Fb/audit-events');
+  assert.equal(requests[0].options.headers.Authorization, 'Bearer synthetic-session');
+});
+
+test('audit events are described from identifiers and enum values only', async () => {
+  const { plans } = await client();
+  const event = (action, metadata = {}) => ({ id: 'e', action, performed_by: 'u', metadata, created_at: null });
+
+  assert.equal(plans.describeAuditEvent(event('intervention_plan.create')), 'Plan created');
+  assert.equal(
+    plans.describeAuditEvent(event('intervention_plan.created_from_ai_feedback', { decision: 'revised' })),
+    'Created from teacher-approved AI feedback (revised)',
+  );
+  assert.equal(
+    plans.describeAuditEvent(event('intervention_plan.update', {
+      changed_fields: ['status', 'title'], status_from: 'draft', status_to: 'active',
+    })),
+    'Updated: status, title (Draft → Active)',
+  );
+  assert.equal(
+    plans.describeAuditEvent(event('intervention_plan.update', {
+      changed_fields: ['priority'], status_from: 'draft', status_to: 'draft',
+    })),
+    'Updated: priority',
+  );
+  assert.equal(plans.describeAuditEvent(event('something.else')), 'something.else');
+});

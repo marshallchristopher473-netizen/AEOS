@@ -1009,11 +1009,11 @@ def test_accepted_feedback_becomes_a_teacher_owned_draft_plan_with_provenance(ha
     assert (plan["status"], plan["priority"]) == ("draft", "high")
     assert len(ai_plans(harness)) == 1
     [audit] = plan_audits(harness)
-    assert audit["entity_type"] == "ai_feedback_decision"
-    assert audit["entity_id"] == decided["current_decision"]["id"]
+    assert audit["entity_type"] == "intervention_plan"
+    assert audit["entity_id"] == plan["id"]
     assert audit["organization_id"] == ORG_A and audit["performed_by"] == USER_A
     assert audit["metadata"] == {
-        "intervention_plan_id": plan["id"], "draft_id": draft["id"], "decision": "accepted",
+        "draft_id": draft["id"], "decision_id": decided["current_decision"]["id"], "decision": "accepted",
     }
     # Identifiers only: no student or feedback text in the audit trail.
     assert draft["draft_text"] not in json.dumps(audit)
@@ -1165,3 +1165,79 @@ def test_feature_flag_off_blocks_plan_creation(harness):
 
     assert response.status_code == 503
     assert ai_plans(harness) == []
+
+
+# ---------------------------------------------------------------------------
+# M4: the plan and its audit rows are written by one database function. The
+# service maps its outcomes; PostgreSQL behavior is in
+# test_intervention_plan_audit_db.py.
+# ---------------------------------------------------------------------------
+
+
+def accepted_draft(h):
+    draft = ready_draft(h)
+    post_decision(h, draft["id"], decision="accepted", approved_text=draft["draft_text"])
+    return draft
+
+
+def test_plan_is_created_only_through_the_atomic_database_function(harness):
+    draft = accepted_draft(harness)
+
+    assert post_plan(harness, draft["id"]).status_code == 201
+
+    plan_writes = [
+        q for q in harness["db"].queries
+        if q["operation"] == "insert" and q["table"] in ("intervention_plans", "audit_logs")
+    ]
+    assert plan_writes == [], "plan and provenance must not be written outside the database function"
+    [call] = [q for q in harness["db"].queries if q["operation"] == "rpc" and q["payload"]["name"].startswith("aeos_create")]
+    assert call["payload"]["p_organization_id"] == ORG_A
+    assert call["payload"]["p_actor_id"] == USER_A
+    assert call["payload"]["p_draft_id"] == draft["id"]
+
+
+@pytest.mark.parametrize(
+    ("outcome", "http_status", "code"),
+    [
+        ({"outcome": "not_approved"}, 409, "plan_requires_approved_feedback"),
+        ({"outcome": "already_created", "intervention_plan_id": "x"}, 409, "plan_already_created"),
+        ({"outcome": "not_owner"}, 403, "not_draft_owner"),
+        ({"outcome": "surprise"}, 500, "plan_not_saved"),
+        ({"outcome": "created"}, 500, "plan_not_saved"),
+    ],
+)
+def test_database_refusals_after_the_python_checks_map_to_fixed_codes(harness, outcome, http_status, code):
+    """A concurrent rejection or a racing duplicate request is caught by the
+    database even after the Python pre-checks passed."""
+    draft = accepted_draft(harness)
+    harness["db"].rpc_handlers["aeos_create_intervention_plan_from_ai_feedback"] = lambda _c, _p: outcome
+
+    response = post_plan(harness, draft["id"])
+
+    assert response.status_code == http_status
+    assert response.json()["detail"]["code"] == code
+    assert ai_plans(harness) == []
+
+
+def test_database_not_found_after_the_python_checks_is_404(harness):
+    draft = accepted_draft(harness)
+    harness["db"].rpc_handlers["aeos_create_intervention_plan_from_ai_feedback"] = (
+        lambda _c, _p: {"outcome": "not_found"}
+    )
+
+    assert post_plan(harness, draft["id"]).status_code == 404
+
+
+def test_database_function_failure_is_a_500_without_details(harness):
+    draft = accepted_draft(harness)
+
+    def explode(_client, _params):
+        raise RuntimeError("insert failed: Teacher-written synthetic text")
+
+    harness["db"].rpc_handlers["aeos_create_intervention_plan_from_ai_feedback"] = explode
+
+    response = post_plan(harness, draft["id"])
+
+    assert response.status_code == 500
+    assert response.json()["detail"]["code"] == "plan_not_saved"
+    assert "synthetic" not in json.dumps(response.json())

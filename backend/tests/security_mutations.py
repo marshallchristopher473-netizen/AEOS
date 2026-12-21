@@ -77,6 +77,7 @@ MIGRATION_FILES = (
     "007_ai_feedback_draft_ownership.sql",
     "008_revoke_maintain_and_anon_function_execute.sql",
     "009_primary_key_defaults.sql",
+    "010_intervention_plan_audit.sql",
 )
 
 # Target suites. DB-backed mutations must be checked against the enforcement
@@ -104,6 +105,7 @@ APP_SUITE = (
 FULL_SUITE = ("tests/",)
 AI_FEEDBACK_SUITE = ("tests/test_ai_feedback.py",)
 AI_FEEDBACK_RLS_SUITE = ("tests/test_ai_feedback_rls.py",)
+PLAN_AUDIT_DB_SUITE = ("tests/test_intervention_plan_audit_db.py",)
 
 
 class Mutation:
@@ -1032,6 +1034,93 @@ MUTATIONS = [
         "    FROM anon;\n",
         "",
         RLS_SUITE,
+        True,
+    ),
+    # =====================================================================
+    # M23 — intervention plan audit trail (migration 010)
+    # =====================================================================
+    Mutation(
+        "M23a",
+        "plan create no longer writes an audit row",
+        "Every intervention plan created through any path leaves an audit row "
+        "in the same transaction.",
+        f"{MIGRATIONS}/010_intervention_plan_audit.sql",
+        "CREATE TRIGGER intervention_plans_audit_insert\n"
+        "AFTER INSERT ON public.intervention_plans\n"
+        "FOR EACH ROW\n"
+        "EXECUTE FUNCTION public.aeos_audit_intervention_plan();\n",
+        "",
+        PLAN_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M23b",
+        "plan update no longer writes an audit row",
+        "A change to a plan through the data API is attributed to the "
+        "signed-in member who made it.",
+        f"{MIGRATIONS}/010_intervention_plan_audit.sql",
+        "CREATE TRIGGER intervention_plans_audit_update\n"
+        "AFTER UPDATE ON public.intervention_plans\n"
+        "FOR EACH ROW\n"
+        "EXECUTE FUNCTION public.aeos_audit_intervention_plan();\n",
+        "",
+        PLAN_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M23c",
+        "audit rows can be rewritten",
+        "No role, the service role included, may change an audit row after "
+        "it is written.",
+        f"{MIGRATIONS}/010_intervention_plan_audit.sql",
+        "CREATE TRIGGER audit_logs_append_only\n"
+        "BEFORE UPDATE ON public.audit_logs\n"
+        "FOR EACH ROW\n"
+        "EXECUTE FUNCTION public.aeos_reject_audit_log_update();\n",
+        "",
+        PLAN_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M23d",
+        "an approval superseded by a later rejection still becomes a plan",
+        "Only the draft's latest decision counts; a teacher who rejected the "
+        "feedback after approving it has withdrawn the approval.",
+        f"{MIGRATIONS}/010_intervention_plan_audit.sql",
+        "        OR EXISTS (\n"
+        "            SELECT 1\n"
+        "            FROM public.ai_feedback_decisions AS later\n"
+        "            WHERE later.draft_id = p_draft_id\n"
+        "              AND later.organization_id = p_organization_id\n"
+        "              AND later.created_at > current_decision.created_at\n"
+        "        )\n",
+        "",
+        PLAN_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M23e",
+        "a rejected decision becomes a plan",
+        "Only accepted or revised feedback, with teacher-approved text, may "
+        "become an intervention plan.",
+        f"{MIGRATIONS}/010_intervention_plan_audit.sql",
+        "    IF current_decision.id IS NULL\n"
+        "        OR current_decision.decision NOT IN ('accepted', 'revised')\n"
+        "        OR current_decision.approved_text IS NULL\n",
+        "    IF current_decision.id IS NULL\n",
+        PLAN_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M23f",
+        "one decision can produce several plans",
+        "Concurrent requests must not create two plans from one approval.",
+        f"{MIGRATIONS}/010_intervention_plan_audit.sql",
+        "CREATE UNIQUE INDEX audit_logs_one_plan_per_ai_feedback_decision\n"
+        "    ON public.audit_logs (organization_id, (metadata ->> 'decision_id'))\n"
+        "    WHERE action = 'intervention_plan.created_from_ai_feedback';\n",
+        "",
+        PLAN_AUDIT_DB_SUITE,
         True,
     ),
 ]
