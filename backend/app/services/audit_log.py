@@ -11,6 +11,7 @@ without a trace of who read it.
 """
 
 import logging
+from typing import Any, Dict, Optional
 
 from fastapi import HTTPException, status
 
@@ -27,19 +28,19 @@ def record_audit_event(
     entity_type: str,
     entity_id: str,
     action: str,
+    metadata: Optional[Dict[str, Any]] = None,
 ) -> None:
+    """``metadata`` holds identifiers only. Never put student text in it."""
+    row: Dict[str, Any] = {
+        "entity_type": entity_type,
+        "entity_id": entity_id,
+        "action": action,
+        "performed_by": actor.user_id,
+    }
+    if metadata is not None:
+        row["metadata"] = metadata
     try:
-        insert_tenant_scoped_row(
-            client,
-            "audit_logs",
-            {
-                "entity_type": entity_type,
-                "entity_id": entity_id,
-                "action": action,
-                "performed_by": actor.user_id,
-            },
-            actor.organization_id,
-        )
+        insert_tenant_scoped_row(client, "audit_logs", row, actor.organization_id)
     except Exception as exc:
         # Log the error class only: database errors can echo the failing row.
         logger.error("audit write failed: action=%s error=%s", action, type(exc).__name__)

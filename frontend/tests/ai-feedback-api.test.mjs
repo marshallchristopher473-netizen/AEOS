@@ -108,3 +108,32 @@ test('a new idempotency key comes from the platform UUID generator', async () =>
   const { feedback } = await client();
   assert.equal(feedback.newIdempotencyKey(), '00000000-0000-4000-8000-00000000abcd');
 });
+
+test('plan from feedback sends only title, priority and status; the server supplies the rest', async () => {
+  const { feedback, requests } = await client({
+    reply: () => Response.json({ id: 'plan-1' }, { status: 201 }),
+  });
+  const plan = await feedback.createPlanFromFeedback('draft/../students', {
+    title: 'Synthetic plan', priority: 'high', status: 'draft',
+  });
+  const [{ url, options }] = requests;
+  assert.equal(plan.id, 'plan-1');
+  // The draft id stays one encoded path segment.
+  assert.equal(url, '/api/ai-feedback/drafts/draft%2F..%2Fstudents/intervention-plan');
+  assert.equal(options.method, 'POST');
+  assert.equal(options.headers.Authorization, 'Bearer synthetic-session');
+  assert.deepEqual(JSON.parse(options.body), { title: 'Synthetic plan', priority: 'high', status: 'draft' });
+});
+
+test('plan from a rejected draft surfaces the server refusal code', async () => {
+  const { api, feedback } = await client({
+    reply: () => Response.json(
+      { detail: { code: 'plan_requires_approved_feedback', message: 'Accept or revise this draft before creating a plan.' } },
+      { status: 409 },
+    ),
+  });
+  await assert.rejects(
+    feedback.createPlanFromFeedback('draft-1', { title: 'Synthetic plan', priority: 'medium', status: 'draft' }),
+    (err) => err instanceof api.ApiError && err.status === 409 && err.code === 'plan_requires_approved_feedback',
+  );
+});

@@ -17,10 +17,13 @@ synthetic response ─▶ POST /ai-feedback/drafts ─▶ immutable AI draft (or
  explicit button press ─▶ POST /ai-feedback/drafts/{id}/decisions ─▶ accepted | revised | rejected
                                                           │            (append-only; latest row is current)
                                                           ▼
-                                     teacher-approved text lives ONLY in ai_feedback_decisions
+                                     teacher-approved text lives in ai_feedback_decisions
+                                                          │
+ explicit button press ─▶ POST /ai-feedback/drafts/{id}/intervention-plan ─▶ intervention plan (M3)
+   (only while the current decision is accepted or revised; summary = that decision's approved text)
 ```
 
-Nothing writes to `assessment_results`, intervention plans, a gradebook, an IEP, or any outbound message.
+The only record approved feedback can reach is an intervention plan, and only through that second explicit teacher action. A draft with no decision, a failed draft, or a draft whose latest decision is `rejected` never becomes a plan. Nothing writes to `assessment_results`, a gradebook, an IEP, or any outbound message.
 
 ## What was inspected first, and the decision
 
@@ -84,9 +87,10 @@ Database guarantees (all executed against PostgreSQL 16 in tests): RLS enabled a
 | Duplicate requests and saves | Required `Idempotency-Key` (UUID); same key + payload replays the stored outcome without calling the provider (even while it is down); different payload → 409; unique constraints in the DB | `test_duplicate_draft_request_replays_*`, `test_replay_returns_the_stored_draft_even_while_the_provider_is_down`, `test_duplicate_decision_save_is_bounded_to_one_row`, DB `test_duplicate_key_returns_the_original_request` |
 | Foreign IDs | Every lookup scoped by server-derived organization → 404; DB integrity triggers + composite FKs | `test_foreign_assessment_*`, `test_foreign_draft_cannot_be_read_listed_or_decided`, DB `test_requests_must_stay_inside_one_organization_*` |
 | Draft ownership inside one organization | Only the requesting teacher and org admins read a draft (others get the same 404 as a missing draft); only the requesting teacher decides it (admin → 403 `not_draft_owner`); same rule in RLS and the decision trigger (007) | `test_peer_teacher_cannot_read_list_or_decide_another_teachers_draft`, `test_admin_can_read_but_not_decide_another_teachers_draft`, `test_each_teacher_sees_only_their_own_drafts_and_admin_sees_all`, DB `test_only_the_requester_and_org_admins_read_a_feedback_chain[3]`, `test_only_the_requesting_teacher_can_decide_a_draft` + negative control; mutations M21a–g |
-| Unauthenticated access | Existing bearer dependency on all four routes | `test_every_business_route_requires_authentication` (+4 routes) |
+| Unauthenticated access | Existing bearer dependency on all five routes | `test_every_business_route_requires_authentication` (+5 routes) |
 | Human approval required | Draft never creates a decision; decisions need `teacher_confirmed: true`, teacher/admin role, exact text for `accepted`, changed text for `revised`, flag acknowledgement when flagged; abstentions cannot be accepted | `test_draft_alone_never_creates_a_decision_*`, `test_decision_requires_an_explicit_well_formed_teacher_action[6]`, `test_accepting_altered_text_*`, `test_flagged_draft_requires_flag_acknowledgement_*`, `test_support_role_cannot_request_or_decide`, DB `test_decisions_require_reviewable_drafts_*` |
 | AI draft separate from teacher text | Draft row immutable; decision rows separate; DB refuses UPDATE for all roles | `test_teacher_accept_persists_separately_*`, DB `test_owner_cannot_rewrite_the_ai_draft_into_teacher_text` + negative control |
+| Approved feedback → intervention plan (M3) | `POST /ai-feedback/drafts/{id}/intervention-plan` takes only `title`, `priority`, `status` (`draft`/`active`); student, assessment, author and summary come from the server, and the summary is the approved text of the **current** decision. 409 `plan_requires_approved_feedback` with no decision or a latest `rejected`; 409 `plan_already_created` for a second plan from the same decision; only the requesting teacher (admin → 403, peer → 404); feature flag and allowlist apply. Provenance: an application audit row (`entity_type` `ai_feedback_decision`, action `intervention_plan.created_from_ai_feedback`, metadata = plan, draft and decision ids only) | `test_rejected_draft_never_becomes_a_plan`, `test_undecided_draft_never_becomes_a_plan`, `test_failed_draft_never_becomes_a_plan`, `test_latest_decision_governs_*`, `test_revised_feedback_plan_uses_the_teachers_text_not_the_ai_draft`, `test_one_plan_per_approved_decision`, `test_plan_request_rejects_authority_fields_and_bad_values[10]`, `test_only_the_deciding_teacher_can_turn_feedback_into_a_plan`; mutation M21b |
 | Audit accountability | Same-transaction audit triggers; metadata carries versions and ids, never student text | DB `test_draft_and_decision_saves_write_audit_rows_without_student_text`, `test_a_save_fails_when_its_audit_row_cannot_be_written` |
 
 ## Contract examples
@@ -156,6 +160,16 @@ Idempotency-Key: 66666666-7777-4888-8999-000000000000
 
 `201 Created` returns the same draft with `decisions[0].decision = "accepted"` and `current_decision` set. `revised` requires changed `approved_text`; `rejected` must omit it.
 
+**Turn approved feedback into an intervention plan**
+
+```http
+POST /ai-feedback/drafts/dfa8e18a-8dfc-460b-af8a-ba0ffe70e410/intervention-plan
+
+{"title": "Evidence-sentence practice", "priority": "medium", "status": "draft"}
+```
+
+`201 Created` returns the intervention plan (same shape as `POST /intervention-plans`) with `student_id` and `assessment_id` from the draft's request and `summary` equal to the current decision's `approved_text`.
+
 **Errors** always use `{"detail": {"code": "...", "message": "..."}}` (plus `draft_id` when an attempt was recorded):
 
 | HTTP | `code` |
@@ -163,7 +177,7 @@ Idempotency-Key: 66666666-7777-4888-8999-000000000000
 | 400 | `idempotency_key_required` |
 | 403 | `organization_not_enabled`, `not_draft_owner` (an admin deciding another teacher's draft), and the existing role 403 for support users |
 | 404 | existing tenant "not found" for foreign or missing ids, and for a same-organization draft the actor did not request (unless they are an admin) |
-| 409 | `idempotency_key_reused`, `request_in_progress`, `decision_key_reused`, `draft_not_reviewable` |
+| 409 | `idempotency_key_reused`, `request_in_progress`, `decision_key_reused`, `draft_not_reviewable`, `plan_requires_approved_feedback`, `plan_already_created` |
 | 422 | `rubric_not_found`, `rubric_not_approved`, `accepted_text_mismatch`, `revision_unchanged`, `accept_requires_ready_draft`, `review_flags_not_acknowledged`, request validation |
 | 429 | `user_rate_limited`, `org_rate_limited`, `user_budget_exceeded`, `org_budget_exceeded` |
 | 502 | `invalid_model_output` (with `reason`: `malformed_output`, `schema_violation`, `criteria_mismatch`, `prohibited_inference`, `truncated_output`), `provider_refused`, `provider_rejected_request`, `provider_error` |

@@ -2,10 +2,12 @@ from fastapi import APIRouter, Depends, Header, Query, Response, status
 
 from app.core.ai_feedback_settings import AiFeedbackSettings, get_ai_feedback_settings
 from app.core.dependencies import get_current_actor, require_privileged_write
+from app.api.intervention_plans import InterventionPlanResponse
 from app.models.ai_feedback import (
     AiFeedbackDecisionCreateRequest,
     AiFeedbackDraftCreateRequest,
     AiFeedbackDraftResponse,
+    AiFeedbackPlanCreateRequest,
 )
 from app.models.schemas import AuthenticatedActor
 from app.services.ai_feedback.provider import get_feedback_provider_factory
@@ -90,3 +92,24 @@ def record_feedback_decision(
     if not created:
         response.status_code = status.HTTP_200_OK
     return draft
+
+
+@router.post(
+    "/drafts/{draft_id}/intervention-plan",
+    response_model=InterventionPlanResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def create_plan_from_feedback(
+    draft_id: str,
+    payload: AiFeedbackPlanCreateRequest,
+    actor: AuthenticatedActor = Depends(require_privileged_write),
+    client=Depends(get_supabase_admin_client),
+    settings: AiFeedbackSettings = Depends(get_ai_feedback_settings),
+):
+    """Create an intervention plan from the teacher-approved feedback of a
+    draft's current decision. 409 when there is no accepted or revised
+    decision (a rejected draft never becomes a plan) or when a plan was
+    already created from that decision."""
+    service = AiFeedbackService(client, settings)
+    service.ensure_available(actor)
+    return InterventionPlanResponse(**service.create_plan_from_feedback(draft_id, payload, actor))

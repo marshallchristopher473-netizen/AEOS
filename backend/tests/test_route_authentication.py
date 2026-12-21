@@ -52,6 +52,11 @@ from tests.fakes import ASSESSMENT_A, ASSESSMENT_RESULT_A, PLAN_A, STUDENT_A
             "/ai-feedback/drafts/00000000-0000-4000-8000-000000000001/decisions",
             {"decision": "rejected", "teacher_confirmed": True},
         ),
+        (
+            "post",
+            "/ai-feedback/drafts/00000000-0000-4000-8000-000000000001/intervention-plan",
+            {"title": "Plan"},
+        ),
     ],
 )
 def test_every_business_route_requires_authentication(public_client, method, path, payload):
