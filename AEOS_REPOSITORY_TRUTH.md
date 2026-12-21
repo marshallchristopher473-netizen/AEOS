@@ -105,9 +105,11 @@ returned no paths; and the branch diff was empty.
 
 - **This B01 block:** no backend, frontend, database, build, or security tests
   were run. Do not interpret that as PASS.
-- **Current PR #82:** Actions run `50784940256` for
-  `ff37cdc649afcac9e39c3d242e6843f2bb42c1fa` concluded `action_required`;
-  GitHub returned zero jobs. This supplies no test result.
+- **PR #82 workflow evidence:** the latest run available while preparing this
+  report was `50784940256` for the preceding head
+  `ff37cdc649afcac9e39c3d242e6843f2bb42c1fa`; it concluded `action_required`
+  and GitHub returned zero jobs. No run was available for the final report
+  commit, so this supplies no test result for that commit.
 - **Current `main`:** the queried `P0 Security Candidate` workflow returned
   zero runs filtered to branch `main`.
 - **Earlier PR #79 head:** Actions run
