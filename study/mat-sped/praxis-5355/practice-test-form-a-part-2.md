@@ -1148,3 +1148,196 @@ D. On-task behavior shows an immediate increase in level and an upward trend dur
 
 **Concept to review:** Visual analysis of single-case data (level, trend, variability)
 <!-- /ANSWER -->
+
+---
+
+## Answer key (Items 1–120)
+
+Check Part 1 and Part 2 here after you finish **both** parts. The blank copy hides this key.
+
+<!-- COMPLETED-ONLY -->
+
+| Item | Correct | Category | Outline topic |
+|---|---|---|---|
+| 1 | C | II | II.A.1 |
+| 2 | A | I | I.A.2.a |
+| 3 | B | IV | IV.A.3 |
+| 4 | C | III | III.A.1.b |
+| 5 | D | I | I.B.3 |
+| 6 | C | II | II.B.1 |
+| 7 | B | II | II.A.4.a |
+| 8 | B | III | III.B.2.a |
+| 9 | C | II | II.A.6.a |
+| 10 | B | III | III.A.2 |
+| 11 | A | II | II.A.3 |
+| 12 | C | III | III.B.1 |
+| 13 | A | II | II.A.2.a |
+| 14 | C | IV | IV.A.2 |
+| 15 | B | III | III.B.3.b |
+| 16 | B | I | I.A.1.a |
+| 17 | C | IV | IV.A.4 |
+| 18 | A | I | I.B.1 |
+| 19 | D | IV | IV.B.3.a |
+| 20 | B | I | I.A.3 |
+| 21 | A | IV | IV.A.5 |
+| 22 | C | II | II.A.5 |
+| 23 | A | IV | IV.A.4.c |
+| 24 | D | III | III.A.1 |
+| 25 | B | I | I.A.2.c |
+| 26 | D | II | II.B.3.c |
+| 27 | B | I | I.B.5.a |
+| 28 | C | III | III.B.2.d |
+| 29 | D | III | III.A.1.a |
+| 30 | D | II | II.A.4.d |
+| 31 | B | IV | IV.B.2 |
+| 32 | D | I | I.A.2.d |
+| 33 | D | I | I.B.2 |
+| 34 | B | II | II.A.5.a |
+| 35 | D | I | I.A.1 |
+| 36 | D | III | III.B.3.a |
+| 37 | A | II | II.A.3.a |
+| 38 | D | I | I.B.4 |
+| 39 | A | II | II.B.2 |
+| 40 | B | I | I.A.2.b |
+| 41 | C | I | I.B.3 |
+| 42 | A | IV | IV.A.1 |
+| 43 | C | II | II.A.4.b |
+| 44 | D | IV | IV.B.1.b |
+| 45 | D | III | III.A.2.a |
+| 46 | B | II | II.A.7 |
+| 47 | A | III | III.B.2.b |
+| 48 | D | IV | IV.A.4.b |
+| 49 | D | II | II.A.5.b |
+| 50 | A | IV | IV.B.1.a |
+| 51 | B | III | III.B.1 |
+| 52 | C | I | I.A.3 |
+| 53 | B | II | II.A.2 |
+| 54 | C | III | III.B.2 |
+| 55 | C | II | II.A.4.c |
+| 56 | A | II | II.B.3.a |
+| 57 | D | I | I.B.5.b |
+| 58 | C | I | I.B.1 |
+| 59 | A | II | II.A.6.b |
+| 60 | C | IV | IV.B.3 |
+| 61 | A | II | II.A.4.a |
+| 62 | C | IV | IV.A.3 |
+| 63 | D | III | III.A.1.b |
+| 64 | B | III | III.B.2.c |
+| 65 | B | II | II.A.2.b |
+| 66 | A | I | I.A.2.c |
+| 67 | C | IV | IV.B.3.b |
+| 68 | B | I | I.B.5.a |
+| 69 | B | III | III.A.2.a |
+| 70 | A | II | II.A.1 |
+| 71 | D | I | I.A.1.a |
+| 72 | B | III | III.B.3 |
+| 73 | C | II | II.A.6 |
+| 74 | A | I | I.B.2 |
+| 75 | C | IV | IV.A.2 |
+| 76 | B | III | III.B.1 |
+| 77 | D | IV | IV.A.4.a |
+| 78 | B | II | II.A.3.b |
+| 79 | C | IV | IV.A.1 |
+| 80 | D | III | III.A.1.a |
+| 81 | B | II | II.A.5.a |
+| 82 | B | II | II.B.3.d |
+| 83 | A | IV | IV.B.1.c |
+| 84 | C | II | II.A.4.b |
+| 85 | C | II | II.A.7 |
+| 86 | A | I | I.A.2.a |
+| 87 | D | I | I.B.4 |
+| 88 | A | II | II.A.2.a |
+| 89 | A | III | III.B.2.b |
+| 90 | C | I | I.A.3 |
+| 91 | C | I | I.B.5 |
+| 92 | A | IV | IV.A.5 |
+| 93 | A | I | I.A.2.b |
+| 94 | D | IV | IV.B.2 |
+| 95 | C | II | II.A.4 |
+| 96 | C | I | I.B.3 |
+| 97 | D | III | III.B.3.b |
+| 98 | D | III | III.A.2 |
+| 99 | C | IV | IV.B.3.c |
+| 100 | A | II | II.B.1 |
+| 101 | D | II | II.A.5.b |
+| 102 | B | I | I.A.2.d |
+| 103 | A | II | II.A.3.a |
+| 104 | A | IV | IV.B.1 |
+| 105 | C | II | II.A.4.d |
+| 106 | B | II | II.B.3.b |
+| 107 | B | IV | IV.B.1.d |
+| 108 | A | I | I.B.1 |
+| 109 | A | III | III.B.2.a |
+| 110 | D | II | II.B.2 |
+| 111 | C | II | II.B.3 |
+| 112 | B | I | I.B.5.b |
+| 113 | D | II | II.A.6.a |
+| 114 | A | III | III.B.3.a |
+| 115 | B | I | I.A.1 |
+| 116 | D | III | III.B.2.d |
+| 117 | D | I | I.B.5 |
+| 118 | A | III | III.A.1 |
+| 119 | B | I | I.B.2 |
+| 120 | D | III | III.B.2 |
+
+**Letter balance:** A 30 · B 30 · C 30 · D 30. **Category totals:** I 32 · II 38 · III 27 · IV 23 (matches the ETS blueprint).
+
+<!-- /COMPLETED-ONLY -->
+
+---
+
+## Score yourself
+
+1. Mark each item right or wrong (green pen), using the answer blocks or the key above.
+2. Count your correct answers **per category** with the item lists below, then fill in the table.
+3. Divide: **% = your correct ÷ items × 100.** Put ✔ or ✘ in the last column.
+
+| Category | Items | Your correct | % | ≥70%? |
+|---|---|---|---|---|
+| I Human Development & Individual Learning Differences | 32 |  |  |  |
+| II Effective Planning & Instruction & Productive Learning Environments | 38 |  |  |  |
+| III Assessment | 27 |  |  |  |
+| IV Professional Learning, Practice & Collaboration | 23 |  |  |  |
+| **Total** | **120** |  |  |  |
+
+**Which items belong to each category:**
+
+- **I** (32): 2, 5, 16, 18, 20, 25, 27, 32, 33, 35, 38, 40, 41, 52, 57, 58, 66, 68, 71, 74, 86, 87, 90, 91, 93, 96, 102, 108, 112, 115, 117, 119
+- **II** (38): 1, 6, 7, 9, 11, 13, 22, 26, 30, 34, 37, 39, 43, 46, 49, 53, 55, 56, 59, 61, 65, 70, 73, 78, 81, 82, 84, 85, 88, 95, 100, 101, 103, 105, 106, 110, 111, 113
+- **III** (27): 4, 8, 10, 12, 15, 24, 28, 29, 36, 45, 47, 51, 54, 63, 64, 69, 72, 76, 80, 89, 97, 98, 109, 114, 116, 118, 120
+- **IV** (23): 3, 14, 17, 19, 21, 23, 31, 42, 44, 48, 50, 60, 62, 67, 75, 77, 79, 83, 92, 94, 99, 104, 107
+
+**Honest note on scoring.** ETS reports a scaled score (Maryland's passing score for 5355 is 145) and does **not** publish a raw-to-scaled conversion, and these are original practice items, not calibrated ETS items. So no raw score here predicts your scaled score. Treat **≥70% in every category** as a personal minimum readiness signal, and aim higher (about 80%) before you book the test `[I]`. A weak category can sink you even when the total looks fine, because category II alone is about a third of the test.
+
+### Log every category below 70% (gap log, Level A)
+
+Use [Level A — Learning gap analysis](../system/05-gap-analysis-without-technology.md#level-a--learning-gap-analysis-30-minutes-weekly) in `system/05`:
+
+1. **Standard:** write the category as the target, for example "Praxis 5355 category III (Assessment)."
+2. **Evidence:** list every missed or `?` item in that category by number and outline topic (from the answer key).
+3. **Classify** each miss in red with one gap type: knowledge, application, vocabulary, legal-detail, careless/misread, or calibration ("overthinking" counts as careless/misread when you talked yourself out of the right answer).
+4. **Calibration first:** any item you marked high-confidence but got wrong is a misconception. Fix it before anything else.
+5. **Prioritize** your index cards by Praxis weight × frequency (II 32% > I 26% > III 23% > IV 19%).
+6. **Act and verify:** the top 3 cards become next week's study tasks; retest those exact items **at least 7 days later**, and close a card only when you get it right with high confidence.
+
+## Error-analysis log
+
+Gap types: **knowledge** · **application** · **vocabulary** · **legal-detail** · **careless/misread** · **overthinking** · **calibration**.
+
+| Item | Outline code | Error type | Fix (what I will do) | Retest date |
+|---|---|---|---|---|
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |

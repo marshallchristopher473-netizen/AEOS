@@ -35,7 +35,7 @@ mindmap
     Courses
       Fall 2026: 637, 730, 607
       Mini 2027: 641
-      Spring 2027: 646, 525, 632 or 601
+      Spring 2027: 646, 525, 601
       Fall 2027: 647, 797
       Mini 2028: 605
       Spring 2028: 649, 798 and 799
@@ -71,15 +71,14 @@ Every pack in `courses/<course>/` and `praxis-5355/` has the same shape.
 | Mini 2027 | SPED 641 Methods of Instruction for SWD | [courses/sped-641-methods-of-instruction](courses/sped-641-methods-of-instruction/README.md) |
 | Spring 2027 | SPED 646 Variability, Assistive Technology & EBPs | [courses/sped-646-assistive-technology-udl](courses/sped-646-assistive-technology-udl/README.md) |
 | Spring 2027 | SPED 525 Formal Tests & Measurements | [courses/sped-525-formal-tests](courses/sped-525-formal-tests/README.md) |
-| Spring 2027 | SPED 632 Assessment Issues for CLD Students *(Infant/Primary & Elementary track)* | [courses/sped-632-cld-assessment](courses/sped-632-cld-assessment/README.md) |
-| Spring 2027 | SPED 601 Secondary Transition *(Secondary track)* | [courses/sped-601-secondary-transition](courses/sped-601-secondary-transition/README.md) |
+| Spring 2027 | SPED 601 Secondary Transition *(your track: Secondary)* | [courses/sped-601-secondary-transition](courses/sped-601-secondary-transition/README.md) |
 | Fall 2027 | SPED 647 Literacy I | [courses/sped-647-literacy-1](courses/sped-647-literacy-1/README.md) |
 | Fall 2027 / Spring 2028 | SPED 797 Internship I; SPED 798 Internship II + SPED 799 Seminar | [courses/sped-797-799-clinical-experience](courses/sped-797-799-clinical-experience/README.md) |
 | Mini 2028 | SPED 605 Working with Families | [courses/sped-605-families](courses/sped-605-families/README.md) |
 | Spring 2028 | SPED 648/649 Literacy II | [courses/sped-649-literacy-2](courses/sped-649-literacy-2/README.md) |
 | Licensure | Praxis 5355 Special Education: Foundational Knowledge | [praxis-5355](praxis-5355/README.md) |
 
-You take **either** SPED 632 **or** SPED 601, depending on your certification track. Study only the one on your plan.
+The program's Spring 2027 track course is SPED 632 (Infant/Primary & Elementary) **or** SPED 601 (Secondary). You are on the **Secondary** track, so this folder includes SPED 601 only. Content on assessing culturally and linguistically diverse students is still covered in the Praxis 5355 pack (Category III) and SPED 525.
 
 ---
 
