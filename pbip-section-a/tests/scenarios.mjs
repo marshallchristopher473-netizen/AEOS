@@ -76,6 +76,22 @@ const check = (name, ok, detail = '') => {
   else { fail++; console.log('  FAIL  ' + name + (detail ? '  -> ' + detail : '')) }
 }
 const view = els => (els.get('view') || { innerHTML: '' }).innerHTML
+// Which option a named <select> is actually DISPLAYING.
+//
+// Never assert this by matching from a field marker across `[\s\S]*?` to an
+// <option>: that span is unbounded, so it crosses into the NEXT control and the
+// assertion passes on a build where this select still shows something else.
+// Measured on the pre-fix build: the loose form matched an option 1147
+// characters further down the page while w-status itself still displayed
+// `verified`, so both selector checks passed with the bug live. Confine the
+// match to the select's own body — this is the third time in this module that a
+// scenario passed while the behaviour it names was broken.
+const selectedIn = (html, field) => {
+  const sel = html.match(new RegExp('<select[^>]*data-f="' + field + '"[^>]*>([\\s\\S]*?)<\\/select>'))
+  if (!sel) return '(no such select)'
+  const opt = sel[1].match(/<option value="([^"]+)" selected>/)
+  return opt ? opt[1] : '(nothing selected)'
+}
 async function section(label, fn) { console.log('\n' + label); try { await fn() } catch (e) { check(label + ' (threw)', false, e.message) } }
 
 await section('1. corrupt persisted state must not brick the app', async () => {
@@ -367,8 +383,8 @@ await section('23. a lifecycle flush reports and redraws demoted statuses', asyn
   fire('visibilitychange', 'document')
   check('both statuses are demoted in memory', ctx.__S().writing.status === 'unresolved' && ctx.__S().submission.status === 'unresolved')
   const html = view(els)
-  check('the writing selector shows its demotion', /data-f="w-status"[\s\S]*?<option value="unresolved" selected>Unresolved<\/option>/.test(html))
-  check('the submission selector shows its demotion', /data-f="s-status"[\s\S]*?<option value="unresolved" selected>Unresolved<\/option>/.test(html))
+  check('the writing selector shows its demotion', selectedIn(html, 'w-status') === 'unresolved', selectedIn(html, 'w-status'))
+  check('the submission selector shows its demotion', selectedIn(html, 's-status') === 'unresolved', selectedIn(html, 's-status'))
   const said = ctx.document.getElementById('announce').textContent || ''
   check('the demotions are announced', /Writing status/.test(said) && /Submission status/.test(said), said)
 })

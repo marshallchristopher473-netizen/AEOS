@@ -103,6 +103,16 @@ Section A evidence they actually have. It generates **no** case data and holds
 13. **Destructive actions are confirmed and named.** Removal says which item, and
    warns that dependent criteria may be demoted.
 
+14. **An assertion must pin its subject.** Never match from a marker across
+   `[\s\S]*?` to the thing you are checking: that span is unbounded, so it
+   crosses into the next control and finds agreement there. Extract the element
+   you mean — `selectedIn(html, 'w-status')` — and compare its value, so a
+   failure reports what was really displayed. Three defects in this module were
+   tests that passed while the behaviour they named was broken: a stub that
+   reused elements, a flush that ran timers synchronously, and this. Each time,
+   the test's subject was not pinned down. **Every new regression test must be
+   run against the build it was written to catch, and must fail there.**
+
 ## Domain model
 
 ```

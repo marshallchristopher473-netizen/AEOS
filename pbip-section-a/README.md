@@ -241,17 +241,46 @@ which recorded state and displayed state disagree, and anything that *leaves* th
 app during that window carries the disagreement with it. The exports are the
 worst case, because the file outlives the session.
 
+A seventh round found that the page-exit flush fixed in the third round was
+only half a fix:
+
+| Severity | Defect | Fix |
+| --- | --- | --- |
+| P2 | **The lifecycle flush demoted silently.** `flushSettle()` re-validated and persisted on `pagehide` and `visibilitychange` → hidden, and returned what it demoted — but the listeners discarded that return value. Clearing a verified draft reference and switching tabs within 400 ms left the selector displaying **Verified** beside an empty reference until some unrelated action redrew the page | `flushLifecycle()` wraps the flush: it announces each demotion with its reason and re-renders. `visibilitychange` is also bound on `document`, which is where it is specified to fire |
+
+Reproduced before fixing: on the pre-fix build, firing its own listener demotes
+`writing.status` to `unresolved` in memory while the rendered `w-status` select
+still carries `<option value="verified" selected>` and the announcement is empty.
+That is golden rule 9 again — a debounce is a window where recorded and
+displayed state disagree — but applied to the *display*, which the original fix
+left out: it corrected the record and the file, and left the screen lying.
+
+**The regression test for it was partly vacuous, and this is the third time.**
+Two of its five checks matched from a field marker across `[\s\S]*?` to an
+`<option>`. That span is unbounded, so it crosses into the next control: on the
+pre-fix build both checks passed while `w-status` itself still displayed
+`verified`, matching an option **1147 characters further down the page**. The
+assertions are now confined to the named `<select>` and report the value it is
+actually displaying, so they fail on the pre-fix build where they used to pass.
+The pattern across all three instances is the same — the test's *subject* was
+never pinned down, so it was free to find agreement somewhere else.
+
 ### Does the suite actually fail?
 
-A suite that passes against the broken original would prove nothing. The same
-scenario harness was previously run against the original prototype. The current
-build includes five additional lifecycle-flush checks:
+A suite that passes against the broken original would prove nothing. Every row
+below was measured with the harness exactly as it stands now, including the five
+lifecycle-flush checks:
 
 | Target | Result |
 | --- | --- |
-| Original prototype (earlier harness) | **27 passed, 29 failed** |
-| Current build (extended harness) | **66 passed, 0 failed** |
+| Original prototype (`c77f816`) | **28 passed, 33 failed** |
+| Build before the lifecycle-flush fix (`c4c0b4d`) | **62 passed, 4 failed** |
+| Current build | **66 passed, 0 failed** |
 | `tests/logic.test.mjs` | **50 passed, 0 failed** |
+
+The middle row is the one that matters: with the loose assertions it read
+*64 passed, 2 failed*, because two checks agreed with a build that had the
+defect.
 
 ---
 
