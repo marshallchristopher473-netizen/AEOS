@@ -37,8 +37,6 @@ mindmap
       Reliability
       Validity
       Floors and ceilings
-      Qualifications
-      Fairness
     Critique sources
       Technical manual
       Mental Measurements Yearbook

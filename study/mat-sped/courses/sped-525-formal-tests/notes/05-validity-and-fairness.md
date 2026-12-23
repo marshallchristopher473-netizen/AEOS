@@ -28,18 +28,14 @@ mindmap
       Test content
       Response processes
       Internal structure
-      Relations to other variables
-      Consequences
     Bias
       Irrelevant variance
       Underrepresentation
       Item functioning
-      Prediction
     Fairness
       Access
       Accommodations
       Norm samples
-      Language and culture
     Screening accuracy
       Sensitivity
       Specificity

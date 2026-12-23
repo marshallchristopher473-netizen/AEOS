@@ -20,12 +20,10 @@ mindmap
       Exact directions
       Timing
       Environment
-      Examiner skill
     Item rules
       Start point
       Basal
       Ceiling
-      Reversal
     Access
       Accommodations
       Invalidating changes
@@ -34,17 +32,14 @@ mindmap
       Attention
       Effort
       Strategies
-      Validity statement
     Reporting
       Plain language
       Strengths first
       Confidence intervals
-      Recommendations
     Sharing
       Families first
       Team decisions
       Confidentiality
-      Test security
 ```
 
 ## Cornell notes

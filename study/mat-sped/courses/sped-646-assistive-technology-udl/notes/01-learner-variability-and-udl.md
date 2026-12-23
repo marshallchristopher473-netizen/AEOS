@@ -20,7 +20,6 @@ mindmap
       Jaggedness
       Context
       Pathways
-      Neurodiversity
     UDL principles
       Engagement
       Representation

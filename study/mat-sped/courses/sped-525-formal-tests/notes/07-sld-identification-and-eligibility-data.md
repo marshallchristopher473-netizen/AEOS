@@ -20,7 +20,6 @@ mindmap
       State sets criteria
       No required discrepancy
       Must permit RTI
-      May permit other methods
     Models
       Discrepancy
       Response to intervention
@@ -31,7 +30,6 @@ mindmap
       Exclusions
       Appropriate instruction
       Observation
-      Written report
     Evidence debate
       Wait to fail
       Unstable cut points
@@ -42,7 +40,6 @@ mindmap
       Emotional disturbance
       Autism
       Other health impairment
-      Speech or language
 ```
 
 ## Cornell notes

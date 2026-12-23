@@ -35,7 +35,6 @@ mindmap
       IEP documentation
       Implementation
       Evaluation of effectiveness
-      Transition
     Documentation
       Accommodations
       Supplementary aids

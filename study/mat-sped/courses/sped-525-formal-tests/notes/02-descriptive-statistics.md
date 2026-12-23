@@ -20,12 +20,10 @@ mindmap
       Nominal
       Ordinal
       Interval
-      Ratio
     Distributions
       Frequency table
       Histogram
       Skew
-      Kurtosis
     Central tendency
       Mean
       Median

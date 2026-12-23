@@ -33,43 +33,27 @@ mindmap
     Purposes
       Screening
       Eligibility
-      Planning
-      Progress monitoring
-      IDEA evaluation rules
     Statistics
       Distributions
       Mean and SD
-      Normal curve
     Scores
       z and T
       Standard and scaled
-      Percentile ranks
-      Stanines and NCE
-      Grade equivalents mislead
     Technical quality
       Reliability
       SEM
-      Confidence intervals
-      Validity
-      Fairness
     Instruments
       Cognitive
       Achievement
       Adaptive
-      Behavior
-      Language
-      Test critique
     Eligibility
       Discrepancy
       RTI
       Strengths and weaknesses
-      Other categories
     Practice
       Standardization
       Basal and ceiling
       Accommodations
-      Observation
-      Family friendly reports
 ```
 
 ---

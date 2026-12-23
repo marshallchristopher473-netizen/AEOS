@@ -60,7 +60,6 @@ mindmap
       Screening
       Eligibility
       Planning
-      Progress monitoring
     Reference points
       Norm referenced
       Criterion referenced
@@ -69,10 +68,6 @@ mindmap
       Raw score
       z score
       Standard score
-      Scaled score
-      T score
-      Percentile rank
-      Stanine
     Error
       Reliability
       SEM
