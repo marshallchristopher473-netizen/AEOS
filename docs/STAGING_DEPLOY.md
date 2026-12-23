@@ -1,7 +1,8 @@
 # M5 — Staging deploy runbook
 
-Status: **config ready, not yet deployed.** Nothing in this file has been
-done on a hosted service until the record at the bottom says so.
+Status: **staging database migrated; sign-in accounts, seed, backend and
+frontend not done yet.** Nothing in this file has been done on a hosted service
+until the record at the bottom says so.
 
 ## Definition of done
 
@@ -149,4 +150,35 @@ Redeploy `aeos-api` after changing them.
 
 | Date | Step | Result | By |
 | --- | --- | --- | --- |
-| — | — | not started | — |
+| 2026-12-22 | 1.1 Create `aeos-staging` | Done: free plan, us-east-1, PostgreSQL 17.12, empty before migrating | Claude |
+| 2026-12-23 | 1.2 Migrations `001`–`010` | Done: all ten applied in order | Claude |
+| 2026-12-23 | Schema matches the repository | Pass: see below | Claude |
+| 2026-12-23 | Ownership gate (`public_ownership_guard.sql`) | Pass: no public object owned by a role other than `postgres` | Claude |
+| 2026-12-23 | Supabase security advisors | 0 errors, 12 warnings, triaged below | Claude |
+| — | 1.3 Sign-in accounts | **not started** (0 auth users) | You |
+| — | 1.4 Seed | **BLOCKED** on 1.3 | Claude |
+| — | 2–5 Backend, frontend, AI feedback, end-to-end check | not started | — |
+
+The project reference is left out on purpose: the README forbids committing the
+Supabase URL.
+
+### How the schema was compared
+
+The migrations were sent with full-line comments removed (outside function
+bodies) and no other change. A read-only catalog query then hashed the columns,
+constraints, indexes, policies, triggers, function definitions, enums, row-level
+security flags, and table and function privileges. All 10 hashes on staging
+equal those of a local database built from the original files. `MAINTAIN`, which
+exists only on PostgreSQL 17, was checked separately: `anon` and `authenticated`
+hold it on no table.
+
+This shows the hosted schema is the reviewed one. It does not replace the
+end-to-end check in step 5.
+
+### Security advisor warnings
+
+| Warning | Count | Assessment |
+| --- | --- | --- |
+| Signed-in users can execute a `SECURITY DEFINER` function: access helpers (`aeos_has_org_access` and similar) | 6 | Intended. The row-level security policies call them, and each answers only about the caller, from `auth.uid()` |
+| Same warning: trigger functions | 5 | Low risk. PostgreSQL refuses to run a trigger function outside a trigger. Revoking the unused grant would be a tidy follow-up |
+| `set_updated_at` has no fixed `search_path` | 1 | Low risk. It is not `SECURITY DEFINER` and only sets a timestamp. Follow-up migration |
