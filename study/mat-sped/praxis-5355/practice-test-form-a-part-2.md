@@ -575,3 +575,576 @@ D. Have staff complete the purchases while Jade watches
 
 **Concept to review:** Community-based instruction for adaptive skills
 <!-- /ANSWER -->
+
+### 91.
+Lucia, a fourth grader with low vision, uses large print and a handheld magnifier. In her general-education classroom, window glare washes out the whiteboard and backpacks often clutter the walkways. Which environmental adaptation is most appropriate?
+
+A. Seat Lucia at the back of the room so she can see the whole class
+B. Move Lucia to a resource room for any task that involves reading
+C. Work with the teacher of students with visual impairments to arrange seating with reduced glare, high-contrast materials, consistently clear pathways, and digital copies she can enlarge
+D. Ask classmates to describe everything on the board to her
+
+<!-- ANSWER -->
+**Correct: C** · Outline: I.B.5 · Category I
+
+**Why C:** **Adapting the environment** for low vision means controlling glare and lighting, increasing contrast, keeping the physical layout predictable and safe, and providing accessible formats, planned with the vision specialist [X].
+
+**Why not A:** Distance makes visual access worse. **Why not B:** Removal is more restrictive than needed when environmental changes can provide access. **Why not D:** Peer description is unreliable and builds dependence instead of independent access.
+
+**Concept to review:** Environmental adaptations for visual impairment
+<!-- /ANSWER -->
+
+### 92.
+At a student support team meeting, a third-grade teacher asks for an evaluation of Darnell for emotional disturbance, citing "loud, disrespectful talk" and "too much movement." Classroom data show the behaviors occur mainly during long periods of silent seatwork; Darnell is engaged and on task during discussions and hands-on activities. A team member notes that Darnell's communication style differs from the teacher's expectations. What is the most appropriate response?
+
+A. Examine whether cultural expectations and the instructional context are shaping perceptions of his behavior, add culturally responsive Tier 1 and Tier 2 supports (more active engagement, explicit teaching of expectations), and collect objective data across settings
+B. Proceed with the emotional disturbance evaluation immediately, since the teacher is concerned
+C. Dismiss all of the teacher's concerns as cultural differences
+D. Seat Darnell apart from his classmates during seatwork
+
+<!-- ANSWER -->
+**Correct: A** · Outline: IV.A.5 · Category IV
+
+**Why A:** **Cultural mismatch** between student communication styles and teacher expectations can contribute to biased referrals and overidentification [Em]. Culturally responsive teaching (Gay; Ladson-Billings) and objective data across contexts separate a disability from a mismatch [X]. If a disability is still suspected after this review, an evaluation should not be delayed [L].
+
+**Why not B:** The data point to context, not a pervasive emotional condition. **Why not C:** Concerns deserve a data-based response, not dismissal. **Why not D:** Isolation is exclusionary and does not address the instructional context.
+
+**Concept to review:** Cultural bias in referral and disproportionality
+<!-- /ANSWER -->
+
+### 93.
+Wes, a second grader, has Duchenne muscular dystrophy. This year he falls more often, has trouble climbing stairs, and pushes on his thighs with his hands to stand up. What should the school team anticipate and plan for?
+
+A. A progressive loss of muscle strength over time, so the team should plan proactively with physical and occupational therapists and the family for mobility, fatigue, energy conservation, and accessibility, and revisit supports as his needs change
+B. Steady improvement in motor skills if he does daily strength training
+C. Primarily cognitive decline, since Duchenne muscular dystrophy mainly affects thinking
+D. Exclusion from physical education to protect him from injury
+
+<!-- ANSWER -->
+**Correct: A** · Outline: I.A.2.b · Category I
+
+**Why A:** Duchenne muscular dystrophy is a **progressive** genetic neuromuscular condition: physical skills decline over time [E]. Planning ahead (accessible routes, mobility devices, rest, adapted PE) prevents crises and supports participation.
+
+**Why not B:** Strength training does not reverse the disease, and overexertion can be harmful. **Why not C:** The primary effects are on muscle; learning profiles vary. **Why not D:** He should participate in PE with adaptations (adapted PE), not be excluded.
+
+**Concept to review:** Progressive physical conditions (muscular dystrophy)
+<!-- /ANSWER -->
+
+### 94.
+A special educator notices that students in her middle school's self-contained program are scheduled so that they cannot take the electives or join the clubs that other students attend. What is the most appropriate advocacy action?
+
+A. Accept the schedule, because the program is designed to be separate
+B. Tell parents that the administration is discriminating against their children
+C. Tell the students they can probably join next year
+D. Gather data on access, collaborate with administrators and elective teachers to propose schedule changes and supports, and involve students and families in planning
+
+<!-- ANSWER -->
+**Correct: D** · Outline: IV.B.2 · Category IV
+
+**Why D:** Students with disabilities must have an **equal opportunity** to take part in nonacademic and extracurricular activities [L]. Professional advocacy uses data and collaboration to fix the barrier and brings in student and family voice [X].
+
+**Why not A:** A separate program does not justify denying access to electives and clubs. **Why not B:** Inflammatory messages damage collaboration and skip internal problem solving. **Why not C:** Deferring access does not address the inequity.
+
+**Concept to review:** Advocacy for equitable access (nonacademic activities)
+<!-- /ANSWER -->
+
+### 95.
+A general-education teacher asks, "What actually makes a student's instruction *specially designed*?" Which answer best reflects IDEA?
+
+A. Any instruction that is delivered in a separate special education classroom
+B. Providing accommodations such as extended time and preferential seating
+C. Adapting, as appropriate, the content, methodology, or delivery of instruction to address the student's unique disability-related needs and to ensure access to the general curriculum, so the student can meet the standards that apply to all children
+D. Teaching from a different curriculum that is not connected to grade-level standards
+
+<!-- ANSWER -->
+**Correct: C** · Outline: II.A.4 · Category II
+
+**Why C:** This is IDEA's definition of **specially designed instruction (SDI)** [L]. SDI is defined by *what* is adapted (content, method, delivery), not *where* it happens, and it aims at access to the general curriculum.
+
+**Why not A:** SDI can be delivered in any setting, including general education. **Why not B:** Accommodations alone do not make instruction specially designed. **Why not D:** SDI connects to the general curriculum rather than replacing it.
+
+**Concept to review:** IDEA definition of specially designed instruction
+<!-- /ANSWER -->
+
+### 96.
+Hazel, a first grader, passed her hearing screening. She has difficulty telling similar sounds apart (/f/ and /th/, /b/ and /p/), struggles with rhyming and blending, and misunderstands oral directions in the noisy cafeteria. Which response is most appropriate?
+
+A. Refer her to the speech-language pathologist and stop phonics instruction until the results come back
+B. Teach her to memorize whole words so she does not need to process sounds
+C. Provide explicit phonological awareness instruction with visual and articulatory cues (mouth position, letter tiles), reduce background noise when giving directions, and check her understanding
+D. Repeat directions more slowly and loudly, with no other changes
+
+<!-- ANSWER -->
+**Correct: C** · Outline: I.B.3 · Category I
+
+**Why C:** Difficulties with **auditory discrimination and phonological processing** directly affect early reading [E]. Explicit phonological instruction with visual and articulatory supports, plus a better listening environment, addresses both the learning and the access problem.
+
+**Why not A:** A referral may be reasonable, but stopping instruction wastes critical time. **Why not B:** Whole-word memorization avoids the skill she needs and is inconsistent with the science of reading. **Why not D:** Slower, louder speech alone does not teach sound discrimination.
+
+**Concept to review:** Auditory and phonological processing in early reading
+<!-- /ANSWER -->
+
+### 97.
+A first-grade team reviews ten weeks of Tier 2 math intervention data. The target rate of improvement is 1.0 digit correct per week.
+
+| Student | Fall screening percentile | Winter screening percentile | Tier 2 growth (digits per week) | Intervention fidelity |
+|---|---|---|---|---|
+| Rosa | 12 | 35 | 1.4 | 95% |
+| Paul | 15 | 18 | 0.3 | 40% |
+| Sami | 18 | 30 | 1.1 | 92% |
+| Quinn | 10 | 11 | 0.2 | 95% |
+
+Which student is the best candidate for more intensive Tier 3 intervention?
+
+A. Rosa
+B. Paul
+C. Sami
+D. Quinn
+
+<!-- ANSWER -->
+**Correct: D** · Outline: III.B.3.b · Category III
+
+**Why D:** Quinn shows **low performance and low growth despite high-fidelity intervention**, the clearest signal of inadequate response that calls for intensification (and possibly an evaluation if a disability is suspected) [X].
+
+**Why not A:** Rosa is responding well. **Why not B:** Paul's poor growth cannot be interpreted because the intervention was delivered with only 40% fidelity; fix delivery first. **Why not C:** Sami is on target.
+
+**Concept to review:** RTI decisions: response, growth, and fidelity
+<!-- /ANSWER -->
+
+### 98.
+A team must evaluate Minh, a fifth grader whose dominant language is Vietnamese. No Vietnamese-speaking evaluator is available, and the standardized tests the team usually uses have no Vietnamese version. What is the most appropriate approach?
+
+A. Have Minh's older sibling translate test items during the session
+B. Give the English-normed tests and report the scores the usual way
+C. Skip the evaluation, since valid testing is not possible
+D. Use a trained interpreter who has been briefed on the assessment, draw on multiple sources (dynamic assessment, observation, a parent interview about his development in Vietnamese, work samples), and report any standardized results cautiously and descriptively with their limitations
+
+<!-- ANSWER -->
+**Correct: D** · Outline: III.A.2 · Category III
+
+**Why D:** IDEA requires evaluations that are **not discriminatory** on a racial or cultural basis and that are given in the language most likely to yield accurate information, using **a variety of tools** [L]. Trained interpreters, multiple data sources, and cautious reporting are best practice when ideal tools do not exist [X].
+
+**Why not A:** Untrained family interpreters compromise accuracy, neutrality, and confidentiality. **Why not B:** English-normed scores for a student still learning English are likely invalid. **Why not C:** Child Find obligations do not disappear because assessment is difficult.
+
+**Concept to review:** Culturally and linguistically appropriate evaluation
+<!-- /ANSWER -->
+
+### 99.
+Eva, a third grader with multiple disabilities (cerebral palsy and a moderate intellectual disability), receives occupational and physical therapy in a separate therapy room. Skills she shows in therapy rarely carry over to the classroom. Which collaborative approach is best?
+
+A. Increase her pull-out therapy time
+B. Ask the therapists to send home exercise sheets for the family
+C. Collaborate with the occupational and physical therapists to embed therapy goals in classroom routines (integrated, push-in services), co-plan positioning and fine-motor supports for class activities, and share data on functional skills across settings
+D. Discontinue therapy, since the skills are not generalizing
+
+<!-- ANSWER -->
+**Correct: C** · Outline: IV.B.3.c · Category IV
+
+**Why C:** Collaborating with **related service professionals** to integrate therapy into natural routines promotes generalization and helps the team see where the program is working and where it is not [X].
+
+**Why not A:** More of the same setting does not solve the transfer problem. **Why not B:** Home exercises alone do not connect therapy to classroom tasks. **Why not D:** She still needs the services; the delivery model needs to change.
+
+**Concept to review:** Integrated related services and generalization
+<!-- /ANSWER -->
+
+### 100.
+A new middle school special educator is planning the first week in her resource classroom. Which plan best establishes a productive learning environment?
+
+A. Develop three to five positively stated expectations with students, explicitly teach and practice routines (entering, getting materials, asking for help), post them visually, and acknowledge students who follow them
+B. Post a list of fifteen "don'ts" with the consequence for each
+C. Wait until problems happen to decide on rules
+D. Let students learn the routines by watching classmates
+
+<!-- ANSWER -->
+**Correct: A** · Outline: II.B.1 · Category II
+
+**Why A:** A small number of **positively stated expectations**, explicitly taught routines, visual reminders, and acknowledgment are core features of PBIS and of effective classroom management [E].
+
+**Why not B:** Long negative rule lists are hard to remember and emphasize punishment. **Why not C:** Waiting is reactive and lets problem patterns form. **Why not D:** Routines must be taught, not left to chance.
+
+**Concept to review:** Teaching expectations and routines (PBIS)
+<!-- /ANSWER -->
+
+### 101.
+Kofi, an eighth grader with an SLD in math, has this IEP goal: "By the annual review in May, Kofi will correctly solve 20 of 25 two-step equations on biweekly probes." His data so far:
+
+| Probe date | Sep 1 | Sep 15 | Oct 1 | Oct 15 | Nov 1 | Nov 15 |
+|---|---|---|---|---|---|---|
+| Correct (of 25) | 6 | 8 | 10 | 12 | 13 | 15 |
+
+Which interpretation is best?
+
+A. Kofi is not making progress, so the intervention should be changed
+B. The data are insufficient to interpret until at least 20 probes are collected
+C. Kofi has already met his goal
+D. Kofi is making steady progress and, if the trend continues, is on track to meet the goal before May; continue the intervention, keep monitoring, and report progress to his parents as his IEP specifies
+
+<!-- ANSWER -->
+**Correct: D** · Outline: II.A.5.b · Category II
+
+**Why D:** He has gained 9 items in about 2½ months, a steady upward **trend** that would pass 20 well before May. The IEP must state how and when progress is reported to parents [L], and continued monitoring confirms the trend holds [X].
+
+**Why not A:** The data show consistent growth. **Why not B:** Six points already show a clear trend; teams make decisions with far fewer than 20. **Why not C:** 15 is not yet 20.
+
+**Concept to review:** Reading trend in progress-monitoring data
+<!-- /ANSWER -->
+
+### 102.
+Nia, a tenth grader with an SLD in reading, has started avoiding classes where she might be asked to read aloud. She says, "Everyone thinks I'm stupid," and has pulled away from friends. Which response best reflects knowledge of social-emotional development in adolescents with learning disabilities?
+
+A. Treat it as normal adolescent moodiness that needs no action
+B. Recognize that adolescents with learning disabilities are at higher risk for anxiety, low academic self-concept, and social difficulties; avoid forcing public reading, build in successes, and consult the school counselor and her family about her well-being
+C. Refer her immediately for an emotional disturbance evaluation
+D. Assign her more read-aloud practice in class so that she gets used to it
+
+<!-- ANSWER -->
+**Correct: B** · Outline: I.A.2.d · Category I
+
+**Why B:** Adolescence heightens sensitivity to peer judgment, and students with learning disabilities show elevated rates of **anxiety and negative academic self-concept** [E]. Removing public-failure triggers, building competence, and involving the counselor and family address both the learning and the emotional need.
+
+**Why not A:** Withdrawal and negative self-talk are warning signs that deserve attention. **Why not C:** Supports and consultation come first; the pattern is tied to a specific trigger. **Why not D:** Forced exposure without support is likely to increase avoidance.
+
+**Concept to review:** Social-emotional risk in adolescents with LD
+<!-- /ANSWER -->
+
+### 103.
+Eighth graders with SLD in a social studies class have trouble understanding cause-and-effect relationships in their textbook and recalling them on tests. Which strategy best strengthens both comprehension and memory?
+
+A. Explicitly teach the cause-and-effect text structure with a graphic organizer, model completing it from the text, have students complete it with fading support, and use the completed organizers for retrieval practice
+B. Assign the chapter as homework reading
+C. Provide only an audio version of the chapter
+D. Have students highlight everything important in the chapter
+
+<!-- ANSWER -->
+**Correct: A** · Outline: II.A.3.a · Category II
+
+**Why A:** **Text-structure instruction** and **graphic organizers** make relationships visible and reduce cognitive load (Sweller), which supports comprehension; retrieval practice then strengthens memory [E].
+
+**Why not B:** Independent reading without instruction does not teach the skill. **Why not C:** Audio provides access to the words but does not teach students to identify cause-and-effect relationships. **Why not D:** Highlighting is a low-utility study strategy [E].
+
+**Concept to review:** Text structure and graphic organizers
+<!-- /ANSWER -->
+
+### 104.
+A second-year special educator's evaluation shows that she needs to strengthen her use of student data to adapt instruction. Which professional growth plan is most likely to be effective?
+
+A. Set a specific, measurable goal; take targeted professional development on data-based decision making; apply the strategies with her students; collect and analyze their data; reflect with a mentor or coach; and adjust
+B. Attend as many one-day workshops as possible on a variety of topics
+C. Read a book on data use on her own, without applying it in her classroom
+D. Wait for her mentor to tell her what to change
+
+<!-- ANSWER -->
+**Correct: A** · Outline: IV.B.1 · Category IV
+
+**Why A:** Professional growth works best as a **cycle**: a focused goal, targeted learning, classroom application, student data, and coached reflection [X]. This aligns with MCPS Professional Growth System Standards IV (assess, analyze, adapt) and V (continuous improvement) [MD]; verify the current handbook.
+
+**Why not B:** One-shot, scattered workshops rarely change practice [Em]. **Why not C:** Learning without application and feedback rarely transfers. **Why not D:** Growth requires the teacher's own active goal setting.
+
+**Concept to review:** Professional growth cycle
+<!-- /ANSWER -->
+
+### 105.
+A third-grade teacher is applying the CAST UDL Guidelines 3.0. Which practice best reflects the principle of **multiple means of engagement**?
+
+A. Offering text in audio, large print, and with picture supports
+B. Letting students show their learning by drawing, writing, or explaining orally
+C. Offering choices of topics and tools, fostering collaboration and a sense of belonging, and helping students set goals and reflect on their progress
+D. Using one standard worksheet for every student
+
+<!-- ANSWER -->
+**Correct: C** · Outline: II.A.4.d · Category II
+
+**Why C:** **Engagement** concerns the *why* of learning: interest, effort, persistence, belonging, and self-regulation. Choice, community, and goal setting are engagement options in UDL 3.0, which frames the aim as **learner agency** [X].
+
+**Why not A:** Varied formats are multiple means of **representation**. **Why not B:** Varied products are multiple means of **action and expression**. **Why not D:** A single fixed format is the opposite of UDL.
+
+**Concept to review:** The three UDL principles
+<!-- /ANSWER -->
+
+### 106.
+To measure Fatima's on-task behavior during independent work, a teacher divides a 10-minute observation into 10-second intervals. At the exact moment each interval ends, she records whether Fatima is on task. Which observation method is she using?
+
+A. Partial-interval recording
+B. Momentary time sampling
+C. Whole-interval recording
+D. Duration recording
+
+<!-- ANSWER -->
+**Correct: B** · Outline: II.B.3.b · Category II
+
+**Why B:** **Momentary time sampling** records whether the behavior is occurring at the *instant* each interval ends. It is efficient for busy teachers and estimates the proportion of time a behavior occurs [X].
+
+**Why not A:** Partial-interval recording scores an interval if the behavior occurs at *any* point during it (it tends to overestimate). **Why not C:** Whole-interval recording scores an interval only if the behavior lasts the *entire* interval (it tends to underestimate). **Why not D:** Duration recording times how long each episode lasts.
+
+**Concept to review:** Interval recording vs momentary time sampling
+<!-- /ANSWER -->
+
+### 107.
+A school team is selecting a new reading intervention and the professional development to support it. Under the Every Student Succeeds Act (ESSA) definitions of evidence, which intervention has the **strongest** level of evidence?
+
+A. One supported by a well-designed correlational study with statistical controls for selection bias
+B. One supported by at least one well-designed and well-implemented randomized controlled trial showing a statistically significant positive effect
+C. One supported by a well-designed quasi-experimental study
+D. One with a well-specified logic model informed by research, with an evaluation under way
+
+<!-- ANSWER -->
+**Correct: B** · Outline: IV.B.1.d · Category IV
+
+**Why B:** ESSA defines four tiers: **Tier 1 strong** (experimental studies, such as randomized controlled trials), **Tier 2 moderate** (quasi-experimental), **Tier 3 promising** (correlational with statistical controls), and **Tier 4 demonstrates a rationale** [L]. Choosing PD and programs with stronger evidence is part of evidence-based professional practice.
+
+**Why not A:** That is Tier 3 (promising). **Why not C:** That is Tier 2 (moderate). **Why not D:** That is Tier 4 (demonstrates a rationale).
+
+**Concept to review:** ESSA evidence tiers 1–4
+<!-- /ANSWER -->
+
+### 108.
+Andres, a fourth grader with no prior concerns, recently lost his home in a fire and is living with relatives. He now startles easily, has trouble concentrating, and has angry outbursts when routines change unexpectedly. What is the best first approach?
+
+A. Use trauma-informed practices (predictable routines, advance notice of changes, a safe space and calming strategies, strong adult relationships), collaborate with the school counselor and family, and monitor whether the difficulties persist
+B. Refer him immediately for an emotional disturbance evaluation
+C. Apply strict consequences for each outburst so that expectations stay consistent
+D. Ignore the changes, since they will pass on their own
+
+<!-- ANSWER -->
+**Correct: A** · Outline: I.B.1 · Category I
+
+**Why A:** Traumatic events are **environmental factors** that can temporarily disrupt attention, emotional regulation, and learning [E]. Trauma-informed supports and monitoring come first; if needs persist or a disability is suspected, the team can refer [X].
+
+**Why not B:** The onset follows a clear environmental event, so an immediate ED referral is premature. **Why not C:** Punitive responses can escalate trauma-related stress reactions. **Why not D:** Ignoring signs of distress leaves him without support.
+
+**Concept to review:** Trauma as an environmental factor; trauma-informed practice
+<!-- /ANSWER -->
+
+### 109.
+Ivy, a third grader with an SLD, has "test items read aloud" as an accommodation in her IEP for content-area tests. Her teacher is about to give a test that specifically measures decoding by having students read nonsense words. What is correct?
+
+A. Reading decoding items aloud would change the skill being measured, so the read-aloud accommodation does not apply to this test; it applies to tests in which reading is not the skill being assessed, as her IEP specifies
+B. The read-aloud accommodation should be used on every test, including the decoding test
+C. Reading items aloud is a modification, so it should be used only on alternate assessments
+D. The read-aloud accommodation should be removed from all of Ivy's tests
+
+<!-- ANSWER -->
+**Correct: A** · Outline: III.B.2.a · Category III
+
+**Why A:** An accommodation must not change the **construct** a test measures. Reading decoding items aloud would make the test measure listening instead of decoding, so the results would be invalid [X].
+
+**Why not B:** On a decoding test, read-aloud invalidates the score. **Why not C:** On content tests, read-aloud is an accommodation, because reading is not what is being measured. **Why not D:** It remains appropriate for content-area tests, as the IEP states.
+
+**Concept to review:** Accommodations and construct validity
+<!-- /ANSWER -->
+
+### 110.
+Kevin, a fifth grader, frequently blurts out answers during lessons. His teacher wants a **responsive** practice that reduces blurting and increases hand-raising. Which strategy is most appropriate?
+
+A. Send Kevin to the office each time he blurts out an answer
+B. Ignore all of Kevin's behavior, including when he raises his hand
+C. Give the whole class a lecture on manners
+D. Use differential reinforcement of an alternative behavior: call on Kevin and give specific praise when he raises his hand, while not responding to blurted answers
+
+<!-- ANSWER -->
+**Correct: D** · Outline: II.B.2 · Category II
+
+**Why D:** **Differential reinforcement of an alternative behavior (DRA)** reinforces the desired behavior and withholds reinforcement from the problem behavior, so the student learns which behavior pays off [E].
+
+**Why not A:** Exclusion costs instruction and does not teach hand-raising. **Why not B:** Ignoring the appropriate behavior removes the reinforcement for it. **Why not C:** A general lecture is not individualized and does not change the consequences.
+
+**Concept to review:** Differential reinforcement (DRA)
+<!-- /ANSWER -->
+
+### 111.
+The team is revising the behavior intervention plan for Gina, a sixth grader, for work refusal. Available data include teachers' ABC notes, a student self-report survey, attendance records, grades, and interviews with her family. Which approach is best?
+
+A. Rely on the opinion of the teacher who reports the most problems
+B. Use grades as the only measure, since they reflect her work completion
+C. Triangulate the data across sources and settings to identify patterns (when, where, and with which tasks refusal occurs), revise the hypothesis, and adjust the plan's components, with a schedule for ongoing data collection
+D. Keep the current plan unchanged until the annual IEP review
+
+<!-- ANSWER -->
+**Correct: C** · Outline: II.B.3 · Category II
+
+**Why C:** **Triangulating** multiple sources reduces the bias of any single source and reveals patterns that guide changes to the intervention plan [X].
+
+**Why not A:** One informant's view is incomplete and may be biased. **Why not B:** Grades are a distant outcome that do not show when or why refusal happens. **Why not D:** Intervention plans should be revised whenever data show they are not working.
+
+**Concept to review:** Using multiple data sources to revise intervention plans
+<!-- /ANSWER -->
+
+### 112.
+Rowan, age 15, has a profound intellectual disability and engages in severe self-injury. His IEP team is reviewing his placement. Which statement is accurate?
+
+A. Rowan's disability category determines his placement
+B. The team must consider the continuum of placements and choose the least restrictive setting in which his IEP can be appropriately implemented, considering supplementary aids and services and any potential harmful effects; the placement is based on his IEP and determined at least annually
+C. Students with profound disabilities must be placed in residential facilities
+D. The district may place Rowan wherever a seat is available
+
+<!-- ANSWER -->
+**Correct: B** · Outline: I.B.5.b · Category I
+
+**Why B:** IDEA requires that placement be **based on the IEP**, determined **at least annually**, as close to home as possible, chosen from the **continuum**, and made with attention to potential harmful effects [L].
+
+**Why not A:** Placement is never based on category. **Why not C:** No category or severity level requires a residential placement. **Why not D:** Administrative convenience cannot drive placement.
+
+**Concept to review:** Placement decisions on the continuum
+<!-- /ANSWER -->
+
+### 113.
+Amelia, a second grader with Down syndrome and a moderate-to-severe intellectual disability, communicates in short phrases. Her family wants her in a general-education class for most of the day. The school proposes a self-contained class because "she can't do second-grade work." Under IDEA's LRE requirements, which statement is most accurate?
+
+A. Students who cannot do grade-level work must be placed in separate classes
+B. The parents' preference alone determines the placement
+C. Placement depends on which classrooms have available staff
+D. The team must consider whether she can be educated in general education with supplementary aids and services (such as modified materials, adult support, co-teaching, and AAC), and she may not be removed solely because she needs modifications to the general curriculum
+
+<!-- ANSWER -->
+**Correct: D** · Outline: II.A.6.a · Category II
+
+**Why D:** IDEA says a child may not be removed from age-appropriate regular classrooms **solely because of needed modifications in the general curriculum** [L]. The team must first consider supplementary aids and services.
+
+**Why not A:** Students do not have to master grade-level work to be included. **Why not B:** Parents are equal team members, but placement is a team decision. **Why not C:** Staffing convenience cannot determine placement.
+
+**Concept to review:** LRE: no removal solely for curriculum modifications
+<!-- /ANSWER -->
+
+### 114.
+Zara, a sixth grader, has these evaluation results (mean = 100, standard deviation = 15). Her teacher reports that she makes "careless" errors and loses track of steps in multistep problems.
+
+| Measure | Standard score | Percentile |
+|---|---|---|
+| Verbal comprehension | 95 | 37 |
+| Working memory | 78 | 7 |
+| Processing speed | 80 | 9 |
+| Math calculation | 79 | 8 |
+| Math problem solving | 92 | 30 |
+| Reading comprehension | 98 | 45 |
+
+Which interpretation and instructional implication is most consistent with these data?
+
+A. Weaknesses in working memory and processing speed may be contributing to low math calculation, so provide explicit instruction in calculation procedures with worked examples, step-by-step checklists, reduced copying demands, and fluency practice
+B. Scores show a global weakness across all areas, suggesting an intellectual disability
+C. Reading comprehension is her primary area of need
+D. All scores are in the average range, so she has no instructional needs
+
+<!-- ANSWER -->
+**Correct: A** · Outline: III.B.3.a · Category III
+
+**Why A:** Working memory, processing speed, and math calculation all fall more than 1 SD below the mean, while verbal and reading scores are average. Weak working memory helps explain lost steps and "careless" errors, so supports that **offload memory** (checklists, worked examples) fit [Em].
+
+**Why not B:** Verbal comprehension and reading comprehension are average. **Why not C:** Reading comprehension (98) is her strongest score. **Why not D:** Three scores are well below average.
+
+**Concept to review:** Linking processing weaknesses to academic needs
+<!-- /ANSWER -->
+
+### 115.
+Ruben, a third grader with a mild intellectual disability, can count objects to 20 independently. He can add numbers within 10 when he has a number line and teacher prompts, but not on his own. Where should instruction focus?
+
+A. Counting objects to 20
+B. Adding within 10 with scaffolds (a number line and prompts) that are gradually faded
+C. Multidigit addition with regrouping
+D. Subtraction with regrouping
+
+<!-- ANSWER -->
+**Correct: B** · Outline: I.A.1 · Category I
+
+**Why B:** Vygotsky's **zone of proximal development** is the range between what a learner can do alone and what he can do with support. Adding within 10 with prompts is exactly that zone, so instruction should target it and fade the scaffolds [X].
+
+**Why not A:** He can already count to 20 independently; more practice there adds little. **Why not C:** Multidigit regrouping is beyond his current zone. **Why not D:** Subtraction with regrouping is also beyond his current zone.
+
+**Concept to review:** Zone of proximal development (Vygotsky)
+<!-- /ANSWER -->
+
+### 116.
+Co-teachers in a fourth-grade writing class want a quick daily tool to monitor whether each student includes the required paragraph elements, so they can form groups for the next day. Which tool is most appropriate?
+
+A. The annual state writing assessment
+B. A norm-referenced writing achievement test given every week
+C. The teachers' memory of each student's work
+D. A brief checklist of paragraph elements (topic sentence, supporting details, transitions, conclusion) used to score each day's short writing sample or exit ticket, with results recorded to plan next-day groups
+
+<!-- ANSWER -->
+**Correct: D** · Outline: III.B.2.d · Category III
+
+**Why D:** A **checklist** applied to short daily samples is quick, aligned to the target skill, and produces data that can guide grouping the next day [X].
+
+**Why not A:** The state test is given once a year and comes too late. **Why not B:** Norm-referenced achievement tests are not designed for weekly use and are not aligned to these daily targets. **Why not C:** Memory is unreliable and leaves no record.
+
+**Concept to review:** Checklists and exit tickets as progress-monitoring tools
+<!-- /ANSWER -->
+
+### 117.
+Mila, age 6, has autism with significant support needs and attends a specialized classroom. She covers her ears and screams when the fluorescent lights buzz and during noisy group activities, but she is calm in quiet spaces. Which environmental adaptation is most appropriate?
+
+A. Keep her alone in a quiet room for the entire school day
+B. Require her to tolerate the noise without supports so she gets used to it
+C. Have her wear a weighted vest all day as the main intervention
+D. Work with the occupational therapist to reduce sensory triggers (noise-reducing headphones, a defined calm area, lighting changes), teach her to request a break with a picture or AAC card, and gradually increase her participation in group activities
+
+<!-- ANSWER -->
+**Correct: D** · Outline: I.B.5 · Category I
+
+**Why D:** Adapting the **sensory environment**, teaching a functional way to request a break, and building tolerance gradually address both the trigger and her communication [X].
+
+**Why not A:** Isolation denies her instruction and peer contact. **Why not B:** Forced exposure without support increases distress and does not teach coping. **Why not C:** Weighted vests have weak evidence for improving behavior or attention [E], and they do not address the triggers.
+
+**Concept to review:** Sensory adaptations and functional break requests
+<!-- /ANSWER -->
+
+### 118.
+A special educator wants to find out exactly which phonics skills (CVC words, digraphs, blends, vowel teams) June, a second grader, has mastered so she can plan instruction. Which type of assessment best fits this purpose?
+
+A. A criterion-referenced phonics inventory that measures mastery of specific skills against set criteria
+B. A norm-referenced reading test that compares June with a national sample
+C. An intelligence test
+D. The statewide summative assessment
+
+<!-- ANSWER -->
+**Correct: A** · Outline: III.A.1 · Category III
+
+**Why A:** **Criterion-referenced** assessments compare performance with a defined skill standard, so they show *which* skills are mastered, which is exactly what instructional planning needs [X].
+
+**Why not B:** Norm-referenced tests tell how a student compares with peers, not which specific phonics skills she has. **Why not C:** Cognitive tests do not measure phonics mastery. **Why not D:** State summative tests are broad, annual, and not diagnostic at the skill level.
+
+**Concept to review:** Criterion-referenced vs norm-referenced assessment
+<!-- /ANSWER -->
+
+### 119.
+Owen, a ninth grader, is returning to school after a traumatic brain injury from a car accident. Teachers notice fatigue, headaches, slower processing, memory problems, and irritability. Which response is most appropriate?
+
+A. Expect him to return to a full schedule and make up all missed work right away
+B. Coordinate a return-to-learn plan with the family, medical providers, and school team (for example, a gradual schedule, rest breaks, a reduced workload, and extra time), monitor his symptoms and performance often, adjust as he recovers, and consider a Section 504 or IDEA evaluation if needs persist
+C. Treat his irritability as defiance and apply standard discipline
+D. Assume he will be back to his pre-injury level within a week
+
+<!-- ANSWER -->
+**Correct: B** · Outline: I.B.2 · Category I
+
+**Why B:** A brain injury is a **biological factor** that affects cognition, energy, and emotional regulation, and recovery is often uneven [E]. A coordinated, flexible plan with frequent monitoring fits. Traumatic brain injury is one of IDEA's 13 categories if he needs specially designed instruction [L].
+
+**Why not A:** Full demands too soon can worsen symptoms and set him up to fail. **Why not C:** Irritability after a brain injury is often a symptom, not willful defiance. **Why not D:** Recovery timelines vary widely, and some effects can last.
+
+**Concept to review:** Return-to-learn after brain injury
+<!-- /ANSWER -->
+
+### 120.
+A special educator tests whether a self-monitoring intervention improves Tobias's on-task behavior during independent work.
+
+| Phase | Session 1 | Session 2 | Session 3 | Session 4 | Session 5 |
+|---|---|---|---|---|---|
+| Baseline (% on task) | 30 | 35 | 32 | 28 | 34 |
+| Self-monitoring (% on task) | 45 | 55 | 60 | 68 | 72 |
+
+Which interpretation is best supported?
+
+A. There is no change in level between the two phases
+B. The data are too variable to draw any conclusion
+C. On-task behavior shows a downward trend during the intervention
+D. On-task behavior shows an immediate increase in level and an upward trend during the intervention with little variability, so the intervention appears effective; continue it and keep monitoring
+
+<!-- ANSWER -->
+**Correct: D** · Outline: III.B.2 · Category III
+
+**Why D:** Visual analysis looks at **level, trend, and variability**. Baseline is flat (about 28–35%); the intervention phase jumps immediately and keeps rising. This supports continuing the intervention. A full **functional relation** would require replication (for example, a withdrawal or multiple-baseline design) [X].
+
+**Why not A:** The level clearly rises from about 32% to 45–72%. **Why not B:** Both phases are fairly stable within their own pattern. **Why not C:** The intervention trend goes up, not down.
+
+**Concept to review:** Visual analysis of single-case data (level, trend, variability)
+<!-- /ANSWER -->

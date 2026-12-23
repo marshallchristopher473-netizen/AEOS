@@ -360,3 +360,158 @@ Keep the recall demand but change the response mode (oral answers, word banks, m
 <!-- /ANSWER -->
 
 ---
+## Part E — Application Scenarios (Praxis-style)
+Choose the best answer, then check the explanation.
+
+**1.** During independent reading, Jaylen tears his worksheet, and the teacher sends him to the reset corner, where he stays until reading ends. Tearing increases over two weeks. The consequence is best described as:
+A. Positive punishment B. Negative punishment C. Negative reinforcement D. Extinction
+<!-- ANSWER -->
+**C.** Being sent away removes the aversive reading task, and the behavior increases, so it is negative reinforcement (escape). A is wrong: nothing aversive was added that reduced behavior. B is wrong: behavior increased, so it is not punishment. D is wrong: extinction withholds the maintaining reinforcer; here escape was delivered.
+<!-- /ANSWER -->
+
+**2.** A teacher begins ignoring a student's attention-maintained calling out. On day 2 the calling out becomes louder and more frequent. The teacher should most likely:
+A. Stop ignoring, because the plan is failing B. Continue consistently while reinforcing hand-raising C. Add a loss of recess D. Move the student to another room
+<!-- ANSWER -->
+**B.** An extinction burst is predicted; stay consistent and reinforce the replacement behavior. A teaches escalation. C adds punishment without teaching. D removes the student from instruction and may itself reinforce escape.
+<!-- /ANSWER -->
+
+**3.** Which reinforcement schedule will best maintain a well-learned behavior while resisting extinction?
+A. Continuous B. Fixed interval C. Fixed ratio D. Variable ratio
+<!-- ANSWER -->
+**D.** Variable ratio produces high, steady responding that is highly resistant to extinction. A is best for initial teaching but extinguishes quickly. B produces a scalloped pattern. C produces post-reinforcement pauses.
+<!-- /ANSWER -->
+
+**4.** A student with an SLD loses track of a four-step oral direction. Which change best applies information-processing theory?
+A. Repeat the directions louder B. Provide a numbered visual checklist of the steps C. Seat the student near a peer to copy D. Assign a computerized working-memory training program
+<!-- ANSWER -->
+**B.** A written checklist offloads working memory while keeping the task. A does not reduce load. C avoids the skill rather than supporting it. D has weak evidence of transfer to classroom tasks.
+<!-- /ANSWER -->
+
+**5.** A science handout places a cell diagram at the top and a numbered key of labels at the bottom. According to cognitive load theory, the best revision is to:
+A. Add color to the key B. Integrate the labels directly onto the diagram C. Read the key aloud while students look at it D. Remove the diagram
+<!-- ANSWER -->
+**B.** Integrating labels removes split-attention (extraneous) load. A adds decoration, not integration. C can cause redundancy without fixing the separation. D removes useful visual information.
+<!-- /ANSWER -->
+
+**6.** A 5-year-old insists that a flattened ball of clay has "more clay" than a round ball of the same size. In Piaget's theory, the child has not yet acquired:
+A. Object permanence B. Conservation C. Abstract reasoning D. Theory of mind
+<!-- ANSWER -->
+**B.** Conservation is typically acquired in the concrete operational stage. A develops in infancy. C is formal operational. D concerns others' beliefs, not quantity.
+<!-- /ANSWER -->
+
+**7.** A student can solve two-step word problems only when the teacher prompts "What do you find first?" According to Vygotsky, the teacher should:
+A. Move the student back to one-step problems B. Keep prompting indefinitely C. Provide the prompt as a scaffold and fade it as accuracy rises D. Wait until the student is developmentally ready
+<!-- ANSWER -->
+**C.** The task is in the ZPD; scaffold and fade. A teaches below the zone. B creates prompt dependence. D reflects a maturationist view Vygotsky rejected: instruction leads development.
+<!-- /ANSWER -->
+
+**8.** An autistic seventh grader learns to order lunch after watching a short video of a peer doing it. This best illustrates:
+A. Classical conditioning B. Observational learning C. Equilibration D. Negative reinforcement
+<!-- ANSWER -->
+**B.** Video modeling relies on observational learning (Bandura). A involves involuntary responses. C is Piaget's mechanism for resolving cognitive conflict. D is escape from an aversive.
+<!-- /ANSWER -->
+
+**9.** Which experience will most strongly raise a student's self-efficacy for fraction problems?
+A. The teacher says, "You can do it!" B. Watching a classmate solve them C. Successfully solving progressively harder fraction problems D. Lowering the student's anxiety with a breathing break
+<!-- ANSWER -->
+**C.** Mastery experiences are the strongest source. A (persuasion), B (vicarious), and D (physiological state) help, but less.
+<!-- /ANSWER -->
+
+**10.** A 26-month-old uses about 20 words and no word combinations, but plays and points to share interest. The most appropriate first step is to:
+A. Tell the family to wait until age 3 B. Recommend a hearing check and discuss a developmental referral with the family C. Conclude the child is autistic D. Recommend stopping the home language
+<!-- ANSWER -->
+**B.** Fewer than about 50 words and no combinations at 24 months warrants a closer look, and hearing is a first check. A delays help. C is a diagnosis teachers cannot make and the social signs are positive. D is unsupported and harmful.
+<!-- /ANSWER -->
+
+**11.** A parent's new job requires overnight shifts, which changes the child's morning routine. In Bronfenbrenner's model this is an influence from the:
+A. Microsystem B. Mesosystem C. Exosystem D. Macrosystem
+<!-- ANSWER -->
+**C.** The parent's workplace affects the child indirectly. A is a setting the child is in. B is a link between the child's settings. D is cultural and legal context.
+<!-- /ANSWER -->
+
+**12.** A sixth grader with ADHD can state the class rules but blurts frequently during group work. The best first support is to:
+A. Have him copy the rules five times B. Reduce executive demands and add a self-monitoring checklist with feedback C. Remove group work from his schedule D. Increase loss of privileges for each blurt
+<!-- ANSWER -->
+**B.** This is a performance/regulation problem, so reduce EF load and build self-monitoring. A addresses knowledge he already has. C removes access to instruction. D relies on punishment without skill-building.
+<!-- /ANSWER -->
+
+**13.** An eighth grader with a reading disability says, "I'm just dumb at reading." Which teacher response best applies attribution theory?
+A. "You need to try harder." B. "Reading isn't important for you." C. "Your score went up when you used the chunking strategy; let's use it again." D. "Everyone is smart in different ways."
+<!-- ANSWER -->
+**C.** It shifts the attribution to a controllable, accurate strategy explanation with evidence. A may be false if the barrier is skill. B lowers value and expectations. D does not address the attribution or the skill.
+<!-- /ANSWER -->
+
+**14.** A team proposes using students' ACE scores to place them in a "trauma group." The best response is that ACE scores:
+A. Are the best available individual screener B. Were designed for population research and should not label or predict individual students C. Should be shared with all teachers D. Are required by IDEA
+<!-- ANSWER -->
+**B.** The ACE score is a population-level risk count. A misstates its purpose. C violates privacy and risks stigma. D is false; IDEA requires no such thing.
+<!-- /ANSWER -->
+
+**15.** Which practice best reflects culturally sustaining pedagogy?
+A. An annual international food night B. Inviting students to use home-language texts and family expertise as resources in rigorous units C. Lowering expectations for newcomers D. Teaching only in English to speed assimilation
+<!-- ANSWER -->
+**B.** It sustains linguistic and cultural resources inside rigorous academic work. A is a one-time celebration. C is a deficit stance. D works against sustaining pluralism.
+<!-- /ANSWER -->
+
+**16.** A grade-level team wants to group students as visual, auditory, and kinesthetic learners for a unit. The most evidence-based reply is:
+A. Agree, because matching improves learning B. Use words and visuals with everyone and adapt for disability-related needs C. Only use kinesthetic activities D. Give a learning-styles survey first
+<!-- ANSWER -->
+**B.** Dual coding helps all learners; the meshing hypothesis lacks evidence. A and D rest on the unsupported meshing claim. C narrows instruction without evidence.
+<!-- /ANSWER -->
+
+---
+
+## Part F — Diagram Practice: classify a consequence and plan
+Complete the decision path from memory.
+
+<!-- COMPLETED-ONLY -->
+```mermaid
+flowchart TD
+  A["Behavior occurs"] --> B["Consequence follows"]
+  B --> C{"Behavior more likely later?"}
+  C -- "Yes" --> D["Reinforcement"]
+  C -- "No" --> E["Punishment"]
+  D --> F{"Added or removed?"}
+  F -- "Added" --> G["Positive reinforcement"]
+  F -- "Removed" --> H["Negative reinforcement"]
+  E --> I{"Added or removed?"}
+  I -- "Added" --> J["Positive punishment"]
+  I -- "Removed" --> K["Negative punishment"]
+  G --> L["If a problem behavior, find the function and teach a replacement"]
+  H --> L
+  L --> M["Withhold the old reinforcer and expect an extinction burst"]
+```
+<!-- /COMPLETED-ONLY -->
+
+1. First question after a consequence: {{Is the behavior more likely in the future?}}
+2. If yes, it is {{reinforcement}}; if no, it is {{punishment}}.
+3. Second question: {{Was a stimulus added or removed?}}
+4. Added + increase = {{positive reinforcement}}; removed + increase = {{negative reinforcement}}.
+5. Added + decrease = {{positive punishment}}; removed + decrease = {{negative punishment}}.
+6. For a reinforced problem behavior: {{identify the function and teach a replacement serving the same function}}.
+7. When the old reinforcer is withheld, expect {{an extinction burst}}.
+
+---
+
+## Part G — Transfer and Teach-back Task
+**Task:** Choose one de-identified lesson moment from your placement (or invent a fictional one). In under 400 words of your own notes, analyze it through **three lenses** (behaviorist, cognitive load, sociocultural or social learning), then propose one revision per lens. Finally, teach the analysis to a colleague or study partner in 5 minutes without notes.
+
+| Criterion | Mastery (3) | Developing (2) | Beginning (1) |
+|---|---|---|---|
+| Accuracy of each lens | Mechanisms named correctly (e.g., consequence classified by effect) | Minor confusions | Lens misapplied or missing |
+| Evidence | Each claim tied to an observable moment | Some claims unsupported | Opinion only |
+| Revisions | Specific, theory-predicted, feasible | Generic ("add support") | None or off-theory |
+| Equity and access | Language, culture, and disability considered as assets and needs | Mentioned briefly | Absent or deficit-framed |
+| Teach-back | Clear in 5 minutes; handles one tough question | Needs notes | Cannot explain |
+
+---
+
+## Part H — Gap Analysis Log
+
+| Item | My answer correct? | Confidence 1–5 | Gap type (knowledge/application/vocabulary/careless) | Fix action | Re-test date |
+|---|---|---|---|---|---|
+| Example: Part E #1 | No | 4 | application | Redo the 2×2 with five new examples; review Module 1 flowchart | +3 days |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |

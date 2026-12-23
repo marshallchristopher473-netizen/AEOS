@@ -254,3 +254,318 @@ mindmap
 - **Don't confuse with:** Data transparency (sharing aggregate results publicly).
 - **Collocations:** confidentiality, legitimate educational interest, minimum necessary, consequential validity.
 - **Register:** Legal: "FERPA and IDEA confidentiality" · Family: "we keep your child's information private and use it only to help."
+
+---
+
+## Part D — Retrieval practice
+Answer from memory first. Then check.
+
+### Module 1 — Fluency
+**D1.1** Name the three components of fluency and say why each matters for comprehension.
+<!-- ANSWER -->
+Accuracy (wrong words distort meaning), rate/automaticity (effortless word reading frees attention for meaning, per LaBerge & Samuels), and prosody (phrasing that matches syntax and meaning supports and reflects understanding).
+<!-- /ANSWER -->
+
+**D1.2** A student reads 58, 64, and 61 WCPM at 91% accuracy. What is the median, and what do you do first?
+<!-- ANSWER -->
+Median = 61 WCPM. Accuracy is below about 95%, so treat it as a decoding problem: do error analysis, teach the missing patterns explicitly, and build rate only after accuracy is high.
+<!-- /ANSWER -->
+
+**D1.3** List the features of repeated reading associated with stronger effects.
+<!-- ANSWER -->
+An adult model, corrective feedback, a performance criterion, and about three to four rereadings (Therrien, 2004). Graphing cold and hot reads helps motivation.
+<!-- /ANSWER -->
+
+### Module 2 — Vocabulary
+**D2.1** Distinguish Tier 1, Tier 2, and Tier 3 words with one example each.
+<!-- ANSWER -->
+Tier 1: everyday words (happy). Tier 2: high-utility academic words across subjects (gradual). Tier 3: domain-specific, low-frequency words (sediment). Tiers guide priority and are learner-relative.
+<!-- /ANSWER -->
+
+**D2.2** What did Stahl and Fairbanks (1986) find?
+<!-- ANSWER -->
+Vocabulary instruction combining definitional and contextual information, with multiple exposures and deep processing, improved comprehension more than definition-only approaches.
+<!-- /ANSWER -->
+
+**D2.3** Why doesn't vocabulary instruction quickly raise standardized comprehension scores?
+<!-- ANSWER -->
+Its effects are strongest on texts containing the taught words; standardized tests sample many untaught words and topics, so generalized effects are small (Elleman et al., 2009; Wright & Cervetti, 2017).
+<!-- /ANSWER -->
+
+### Module 3 — Comprehension
+**D3.1** Write the Simple View of Reading and name its four profiles.
+<!-- ANSWER -->
+RC = D × LC. Profiles: typical, dyslexia-type (poor decoding, adequate language), specific comprehension difficulty (adequate decoding, poor language), mixed (both weak).
+<!-- /ANSWER -->
+
+**D3.2** What is a situation model, and why does background knowledge matter for building one?
+<!-- ANSWER -->
+The integrated mental model combining text ideas with the reader's knowledge (Kintsch). Knowledge supplies the inferences and connections the text leaves out, as Recht and Leslie's baseball study showed.
+<!-- /ANSWER -->
+
+**D3.3** Summarize both sides of the knowledge-versus-strategy debate and a defensible synthesis.
+<!-- ANSWER -->
+Strategy skeptics (Willingham) say gains come from brief instruction and plateau; knowledge advocates say comprehension depends on knowledge, so build it systematically. Synthesis: teach a few strategies briefly and explicitly, then apply them inside knowledge-rich units, keeping explicit support for students with disabilities.
+<!-- /ANSWER -->
+
+### Module 4 — Writing
+**D4.1** What does Berninger's Simple View of Writing include?
+<!-- ANSWER -->
+Transcription (handwriting, spelling, keyboarding) and executive functions (planning, reviewing, revising, self-regulation) supporting text generation, all within working memory.
+<!-- /ANSWER -->
+
+**D4.2** List SRSD's six stages.
+<!-- ANSWER -->
+Develop and activate background knowledge; discuss it; model it; memorize it; support it; independent performance. Stages are recursive and criterion-based.
+<!-- /ANSWER -->
+
+**D4.3** Define TWW, WSC, and CWS.
+<!-- ANSWER -->
+TWW: total words written (production). WSC: words spelled correctly. CWS: adjacent word pairs correct in spelling, grammar, punctuation, and meaning.
+<!-- /ANSWER -->
+
+### Module 5 — Assessment
+**D5.1** Match each purpose to a tool type: screening, diagnostic, progress monitoring, outcome.
+<!-- ANSWER -->
+Screening: brief universal measures such as ORF or maze. Diagnostic: standardized subtests, phonics surveys, error analysis. Progress monitoring: weekly or biweekly CBM. Outcome: state tests and end-of-year benchmarks.
+<!-- /ANSWER -->
+
+**D5.2** What do TOWRE-2 and CTOPP-2 measure?
+<!-- ANSWER -->
+TOWRE-2: timed word-reading efficiency for real words (Sight Word Efficiency) and pseudowords (Phonemic Decoding Efficiency). CTOPP-2: phonological awareness, phonological memory, and rapid symbolic naming.
+<!-- /ANSWER -->
+
+**D5.3** Give three cautions about leveled informal reading inventories.
+<!-- ANSWER -->
+Instructional-level cut points (from Betts) have a weak empirical basis; levels are not equal-interval; placements are unreliable and rest on few comprehension questions. Use them as observation, not for eligibility, goals, or monitoring.
+<!-- /ANSWER -->
+
+### Module 6 — Data-based decisions and adolescent literacy
+**D6.1** State the four-point rule and the ROI goal formula.
+<!-- ANSWER -->
+Four consecutive points below the aimline: change instruction; four above: raise the goal. Goal = baseline (median of three) + weeks × expected weekly growth.
+<!-- /ANSWER -->
+
+**D6.2** What must you check before calling a student a non-responder?
+<!-- ANSWER -->
+Fidelity: attendance, minutes delivered, group size, and adherence to the program. Also confirm enough data points (about 6–9+).
+<!-- /ANSWER -->
+
+**D6.3** Distinguish content-area reading from disciplinary literacy.
+<!-- ANSWER -->
+Content-area reading uses generic strategies in any subject. Disciplinary literacy teaches how experts read and write in a field, such as sourcing and corroboration in history (Shanahan & Shanahan, 2008).
+<!-- /ANSWER -->
+
+### Module 7 — Multilingual learners
+**D7.1** What did the National Literacy Panel find about MLs' word-level and text-level skills?
+<!-- ANSWER -->
+Word-level skills can approach native speakers' levels with good instruction; comprehension often lags because of English oral language and vocabulary.
+<!-- /ANSWER -->
+
+**D7.2** List four steps for deciding language difference versus disability.
+<!-- ANSWER -->
+Confirm opportunity to learn; compare with true peers; gather home-language history and L1 skills; look for difficulty in both languages; evaluate in the most accurate language with trained interpreters.
+<!-- /ANSWER -->
+
+**D7.3** Give one positive-transfer and one interference example for a Spanish-speaking learner.
+<!-- ANSWER -->
+Positive: phonological awareness or cognates (información, information). Interference: Spanish's five vowel sounds make English short-vowel contrasts (ship, sheep) hard to hear and spell.
+<!-- /ANSWER -->
+
+### Module 8 — Collaboration and ethics
+**D8.1** List the steps of a data-team cycle.
+<!-- ANSWER -->
+Review multiple data sources; state the problem as a measurable gap; hypothesize alterable causes; plan with a fidelity check; implement and monitor; evaluate at a set review date.
+<!-- /ANSWER -->
+
+**D8.2** What does FERPA's legitimate-educational-interest exception allow?
+<!-- ANSWER -->
+School officials with a legitimate educational interest may access education records without separate parent consent. It does not permit public display of identifiable data.
+<!-- /ANSWER -->
+
+**D8.3** Which reading-instruction tests can Maryland special educators take, and with what passing scores?
+<!-- ANSWER -->
+Praxis 5205 Teaching Reading: Elementary (159) or Pearson Foundations of Reading (240). Verify current MSDE rules and the test framework.
+<!-- /ANSWER -->
+
+---
+
+## Part E — Application scenarios
+Choose the best answer. All students are fictional.
+
+**E1.** Mia, a grade 4 student, reads 70 WCPM at 89% accuracy on winter grade-level probes. What should the teacher do first?
+A. Start daily timed repeated reading to raise rate
+B. Analyze errors and assess decoding patterns
+C. Move her to easier leveled books
+D. Assign independent silent reading time
+<!-- ANSWER -->
+**B.** At 89% accuracy the bottleneck is word recognition, so diagnose decoding before rate building. A rehearses errors; C avoids the skill gap and uses unreliable levels; D gives no feedback on decoding.
+<!-- /ANSWER -->
+
+**E2.** Which repeated-reading design best matches the research?
+A. Ten unsupported rereadings of a hard passage
+B. Rereading to a criterion with an adult model and corrective feedback
+C. Round-robin reading of the chapter
+D. Speed drills on word lists only
+<!-- ANSWER -->
+**B.** Modeling, corrective feedback, and a performance criterion are linked to stronger effects. A lacks support and overdoes repetition; C gives little practice per student; D skips connected text.
+<!-- /ANSWER -->
+
+**E3.** A grade 5 science text includes *photosynthesis*, *gradual*, and *table*. Which word should get multi-day robust instruction as a Tier 2 word?
+A. photosynthesis
+B. gradual
+C. table
+D. none; students learn words from context
+<!-- ANSWER -->
+**B.** *Gradual* is high-utility across subjects. A is Tier 3 (taught in content); C is Tier 1; D ignores the limits of context.
+<!-- /ANSWER -->
+
+**E4.** Ravi decodes accurately at 140 WCPM but cannot summarize grade-level passages. Listening comprehension is also weak. What is the best next step?
+A. Increase fluency practice
+B. Refer for a phonics intervention
+C. Assess oral language and consult the SLP
+D. Assign more leveled books
+<!-- ANSWER -->
+**C.** This is a specific comprehension difficulty; oral language (vocabulary, syntax, inference) needs assessment. A and B target strengths; D does not address language.
+<!-- /ANSWER -->
+
+**E5.** A teacher's comprehension "instruction" consists of assigning a passage and 10 questions. What is the main problem?
+A. Too many questions
+B. It assesses comprehension without teaching it
+C. Questions should come before reading
+D. The passage should be shorter
+<!-- ANSWER -->
+**B.** As Durkin observed, questioning after reading is assessment; instruction requires modeling, guided practice, and feedback. A, C, and D tweak format without adding instruction.
+<!-- /ANSWER -->
+
+**E6.** Noah's dictated opinion essay has three reasons and a conclusion; his handwritten version has one sentence with many misspellings. What does this suggest?
+A. Weak ideas and planning
+B. A transcription bottleneck
+C. Low motivation only
+D. A reading comprehension problem
+<!-- ANSWER -->
+**B.** Rich oral composition with weak written output points to transcription. A contradicts the dictation; C is unsupported; D is unrelated to the evidence.
+<!-- /ANSWER -->
+
+**E7.** During SRSD, Lena can recite POW + TREE but does not yet include all parts in her essays. What should the teacher do?
+A. Move to independent performance on schedule
+B. Continue the support-it stage until she meets the criterion
+C. Drop the mnemonic and try a new genre
+D. Give a grammar worksheet
+<!-- ANSWER -->
+**B.** SRSD stages are criterion-based. A ignores the criterion; C abandons the strategy before mastery; D is isolated grammar, which does not improve quality.
+<!-- /ANSWER -->
+
+**E8.** A report states "Reading grade equivalent: 2.4" for a fifth grader. How should you explain her performance to the parent?
+A. She reads like a second grader in the fourth month
+B. Use the standard score, percentile, and confidence interval
+C. She needs second-grade books
+D. The score is invalid and should be ignored
+<!-- ANSWER -->
+**B.** Standard scores and percentiles with confidence intervals communicate standing accurately. A and C over-interpret an extrapolated grade equivalent; D discards the whole test instead of reporting it properly.
+<!-- /ANSWER -->
+
+**E9.** Which tool best monitors weekly reading growth for a grade 3 student in Tier 3?
+A. GORT-5
+B. A leveled benchmark kit
+C. ORF CBM probes
+D. The state reading test
+<!-- ANSWER -->
+**C.** CBM probes are brief, have equivalent forms, and are sensitive to growth. A is a diagnostic norm-referenced test; B is unreliable for monitoring; D is an annual outcome measure.
+<!-- /ANSWER -->
+
+**E10.** After 8 weeks of Tier 2, Andre's last four ORF points are below the aimline. What should the team do first?
+A. Refer immediately for special education
+B. Check fidelity and attendance
+C. Wait another 8 weeks
+D. Lower the goal
+<!-- ANSWER -->
+**B.** Confirm the intervention was delivered before concluding non-response, then adapt. A skips the fidelity check (though a suspected disability always allows an evaluation request); C delays; D lowers expectations without cause.
+<!-- /ANSWER -->
+
+**E11.** Sofia, an ML in grade 2, decodes English well, has weak English vocabulary, reads fluently in Spanish, and performs like her true peers. Best decision?
+A. Refer for SLD evaluation now
+B. Wait three years before any intervention
+C. Intensify oral language and vocabulary instruction and set a review date
+D. Tell the family to speak only English at home
+<!-- ANSWER -->
+**C.** Her profile fits language acquisition; teach intensively and monitor. A lacks evidence of a cross-language difficulty; B delays help; D is harmful advice.
+<!-- /ANSWER -->
+
+**E12.** A grade team posts a hallway chart with every student's name color-coded by reading level. What is the best response?
+A. Keep it; it motivates students
+B. Move it to a private staff space and use codes instead of names
+C. Send the chart home to all families
+D. Delete all screening data
+<!-- ANSWER -->
+**B.** This protects privacy and dignity while keeping data usable. A risks privacy and stigma; C discloses others' data; D destroys data needed for decisions.
+<!-- /ANSWER -->
+
+---
+
+## Part F — Diagram practice: from screening data to an intervention decision
+
+<!-- COMPLETED-ONLY -->
+```mermaid
+flowchart TD
+  A["Screen with ORF and maze"] --> B{"Below benchmark?"}
+  B -- "No" --> C["Continue Tier 1 and screen again"]
+  B -- "Yes" --> D{"Accuracy below about 95 percent?"}
+  D -- "Yes" --> E["Decoding diagnostic and error analysis"]
+  D -- "No" --> F{"Rate low but accurate?"}
+  F -- "Yes" --> G["Repeated reading with criterion"]
+  F -- "No" --> H["Assess language comprehension"]
+  E --> I["Explicit phonics or multisyllabic instruction"]
+  H --> J["Vocabulary, syntax, knowledge, strategies"]
+  G --> K["Set goal, aimline, and monitor weekly"]
+  I --> K
+  J --> K
+  K --> L{"Trend on track after 6 to 9 points?"}
+  L -- "No" --> M["Check fidelity, then adapt with DBI"]
+  L -- "Yes" --> N["Continue or fade"]
+```
+<!-- /COMPLETED-ONLY -->
+
+Fill in the steps:
+1. Screen with {{ORF and maze}}.
+2. If below benchmark, check {{accuracy (about 95%)}}.
+3. Low accuracy → {{decoding diagnostic and error analysis}} → {{explicit phonics or multisyllabic instruction}}.
+4. Accurate but slow → {{repeated reading with a performance criterion}}.
+5. Accurate and fluent but poor comprehension → {{assess language comprehension}} → {{vocabulary, syntax, knowledge, and strategy instruction}}.
+6. For every plan → {{set a goal and aimline and monitor weekly}}.
+7. Not on track after enough points → {{check fidelity, then adapt using DBI}}.
+
+---
+
+## Part G — Transfer and teach-back task
+
+**Task.** Using only synthetic data you invent, build a one-page profile for a fictional grade 5 student that includes ORF (three passages), maze, a listening-comprehension observation, and a 3-minute CBM-W sample. Then:
+1. Classify the SVR profile and the writing bottleneck.
+2. Choose one reading and one writing intervention and justify each with research named in this pack.
+3. Write a measurable progress-monitoring goal with an aimline.
+4. Draft a 120-word family message (strength, need, plan, timeline, home role, question).
+5. Teach the profile to a peer in 3 minutes and answer their hardest question.
+
+**Mastery rubric**
+
+| Criterion | 1 Emerging | 2 Developing | 3 Mastery |
+|---|---|---|---|
+| Data computation | Errors in median, accuracy, or CBM-W scores | Minor errors | All computations correct |
+| Profile reasoning | Profile stated without evidence | Profile uses one or two measures | Profile converges three or more measures, and accuracy is checked before rate |
+| Intervention match | Generic intervention | Matched but weakly justified | Matched to the bottleneck with named evidence and evidence tags |
+| Goal | Not measurable | Measurable but no growth rate | Baseline, growth rate, timeline, and decision rule |
+| Family message | Jargon-heavy | Plain but missing elements | All six elements, no jargon, invites family input |
+| Teach-back | Reads notes | Explains with prompts | Explains clearly and answers a challenge question with evidence |
+
+---
+
+## Part H — Gap analysis log
+
+| Item | My answer correct? | Confidence 1–5 | Gap type (knowledge/application/vocabulary/careless) | Fix action | Re-test date |
+|---|---|---|---|---|---|
+| Example: E8 | No | 4 | vocabulary | Re-read Part C #12; make one Anki card | +3 days |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
+| | | | | | |
