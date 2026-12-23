@@ -1,7 +1,8 @@
 # Intervention plan audit logging (M4)
 
-Status: **implemented and tested on synthetic data.** Not yet applied to a hosted
-Supabase project (that is M5).
+Status: **implemented and tested on synthetic data.** Plan auditing (migration
+010) is on the staging database. Assessment auditing (migration 011) is not
+applied there yet.
 
 ## What an audit row is
 
@@ -36,6 +37,28 @@ student information.
 Mutations M23a–M23f remove each mechanism and confirm a test fails
 ([mutation contract](P0_MUTATION_VERIFICATION.md)).
 
+## Assessments and results (migration 011)
+
+The first staging check found that saving an assessment left no audit row.
+Migration 011 closes that gap the same way as plans: database triggers, in the
+same transaction, whichever path made the save.
+
+| Event | `performed_by` | `metadata` |
+| --- | --- | --- |
+| `assessment.create` | the assessment's `created_by` | `student_id`, `status` |
+| `assessment.update` | the signed-in member who made the change; for a service-role change, the author with `actor_resolved: false` | `student_id`, `status`, `changed_fields`, `actor_resolved`; plus `student_id_from` or `status_from` when those changed |
+| `assessment_result.create` | the result's `created_by` | `student_id`, `assessment_id` |
+| `assessment_result.update` | as for `assessment.update` | `student_id`, `assessment_id`, `changed_fields`, `actor_resolved`; plus `student_id_from` or `assessment_id_from` when those changed |
+
+Titles, types, notes, responses, summaries and **scores** are never copied. A
+result's `status` is free text in the database, so its value is left out too;
+`changed_fields` still shows that it changed.
+
+Proof: `backend/tests/test_assessment_audit_db.py`, and mutations M24a–M24f.
+
+Migration 011 does not write rows for records saved before it was applied. A
+row added later would claim an event nobody recorded at the time.
+
 ## Who can read it
 
 `GET /intervention-plans/{plan_id}/audit-events` (organization admins only;
@@ -49,6 +72,8 @@ allows org admins only.
 | Gap | Why it is deferred | Gate |
 | --- | --- | --- |
 | Plan **DELETE** is not audited | Org admins can delete plans through the data API. An `AFTER DELETE` trigger must not break organization offboarding cascades; it needs its own change and test. | Before real student data |
+| Assessment and result **DELETE** and **reads** are not audited | Same reasons as for plans in this table. | Same gates as for plans |
+| Assessment and result audit rows have **no screen** | Admins can read them only through the database read policy; the Audit history section covers plans only. | When a pilot admin needs it |
 | Plan **reads** are not audited | Student reads are audited by the application; plan reads are not yet. | Decide with the pilot's data-use agreement |
 | `audit_logs` rows can still be **deleted** by the service role | Needed for organization offboarding (`ON DELETE CASCADE`) and retention. Clients have no DELETE policy. | Retention policy in M6 |
-| Hosted database not migrated | Migration 010 has run only against local PostgreSQL 16/17 in tests and CI. | M5 staging deploy |
+| Migration 011 is not on staging | Staging has 001–010. 011 has run only in tests. | Apply it after the pull request merges ([runbook](STAGING_DEPLOY.md)) |

@@ -4,7 +4,7 @@
 -- holds real student or staff records.
 --
 -- Before running:
---   1. Apply migrations 001-010 to the staging project.
+--   1. Apply every migration to the staging project.
 --   2. In the Supabase dashboard (Authentication -> Users -> Add user), create
 --      the two sign-in accounts below with "Auto Confirm User" checked.
 --   3. If you used different emails, edit the two values in the DECLARE block.
