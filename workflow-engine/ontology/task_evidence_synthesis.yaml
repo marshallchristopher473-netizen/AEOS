@@ -1,0 +1,159 @@
+# Task ontology: consulting evidence synthesis and a short report draft.
+task_id: evidence_synthesis
+version: "0.1"
+title: Consulting evidence synthesis from supplied source documents
+
+tools:
+  - name: locate_quote
+    description: Looks up a quote in the source, word for word. A quote that is not found is rejected.
+
+brief_schema:
+  type: object
+  additionalProperties: false
+  required: [client_question, source_ids]
+  properties:
+    client_question: {type: string, minLength: 10, maxLength: 300}
+    source_ids: {type: array, minItems: 1, maxItems: 10, items: {type: string, pattern: "^S[0-9]+$"}}
+
+stages:
+  - id: extract
+    agent: researcher
+    depends_on: []
+    max_tokens: 700
+    instructions:
+      - Choose three to five quotes from the sources that help answer the client question.
+      - Copy each quote exactly as it is written, and give the id of the source it came from.
+      - Include evidence that points against the obvious answer when the sources contain it.
+    input_schema:
+      type: object
+      required: [brief, source]
+      properties:
+        brief: {type: object}
+        source: {type: string, minLength: 1}
+    output_schema:
+      type: object
+      additionalProperties: false
+      required: [evidence]
+      properties:
+        evidence:
+          type: array
+          minItems: 3
+          maxItems: 5
+          items:
+            type: object
+            additionalProperties: false
+            required: [source_id, quote]
+            properties:
+              source_id: {type: string, pattern: "^S[0-9]$"}
+              quote: {type: string, minLength: 15, maxLength: 260}
+    tool_calls:
+      - {tool: locate_quote, path: "evidence[*].quote"}
+    completion_predicate:
+      checks:
+        - {id: quotes_verbatim, op: all_in_source, path: "evidence[*].quote", required: true, weight: 2,
+           message: "Every quote must be copied from the sources word for word."}
+        - {id: sources_exist, op: all_in_input, path: "evidence[*].source_id", input: "brief.source_ids[*]",
+           required: true, weight: 1, message: "Use only the source ids listed in the brief."}
+    loop: {max_iterations: 2, confidence_threshold: 0.7, repeat_limit: 2}
+    gate: {type: none}
+
+  - id: draft
+    agent: composer
+    depends_on: [extract]
+    max_tokens: 800
+    instructions:
+      - Answer the client question in one or two sentences, using only the supplied evidence.
+      - State each finding as one sentence and give the source id that supports it.
+      - Say what the evidence does not show.
+    input_schema:
+      type: object
+      required: [brief, extract]
+      properties:
+        brief: {type: object}
+        extract: {type: object, required: [evidence]}
+    output_schema:
+      type: object
+      additionalProperties: false
+      required: [answer, findings, limits]
+      properties:
+        answer: {type: string, minLength: 30, maxLength: 400}
+        findings:
+          type: array
+          minItems: 2
+          maxItems: 4
+          items:
+            type: object
+            additionalProperties: false
+            required: [statement, source_id]
+            properties:
+              statement: {type: string, minLength: 20, maxLength: 260}
+              source_id: {type: string, pattern: "^S[0-9]$"}
+        limits: {type: string, minLength: 20, maxLength: 300}
+    completion_predicate:
+      checks:
+        - {id: citations_exist, op: all_in_input, path: "findings[*].source_id", input: "extract.evidence[*].source_id",
+           required: true, weight: 2, message: "Cite only sources that appear in the evidence."}
+        - {id: no_overclaiming, op: excludes_terms, required: true, weight: 1,
+           terms: [guarantee, guaranteed, proves, proven], message: "Do not claim proof or guarantees."}
+    loop: {max_iterations: 1, confidence_threshold: 0.7, repeat_limit: 2}
+    gate: {type: none}
+
+  - id: critique
+    agent: critic
+    depends_on: [extract, draft]
+    max_tokens: 400
+    instructions:
+      - Compare every finding with the evidence quotes.
+      - List each finding that says more than its evidence supports.
+      - Set verdict to revise when any finding is unsupported. Otherwise set it to ready.
+    input_schema:
+      type: object
+      required: [extract, draft]
+      properties:
+        extract: {type: object}
+        draft: {type: object}
+    output_schema:
+      type: object
+      additionalProperties: false
+      required: [issues, verdict]
+      properties:
+        issues:
+          type: array
+          maxItems: 4
+          items: {type: string, minLength: 15, maxLength: 240}
+        verdict: {type: string, enum: [ready, revise]}
+    completion_predicate:
+      checks:
+        - {id: critic_ready, op: equals, path: verdict, value: ready, required: false, weight: 1,
+           feedback_path: "issues[*]", message: "The critic found findings that go beyond the evidence."}
+    # A loop edge to an earlier stage. Bounded here, not in the stage graph.
+    loop: {back_to: draft, max_iterations: 1, confidence_threshold: 0.0, repeat_limit: 2}
+    gate:
+      type: human
+      gate_id: evidence_synthesis.consultant_approval
+      question: Can this draft go to the client?
+      blast_radius: high
+      failure_mode: A client acts on a finding the evidence does not support.
+      rollback_plan: Nothing is sent by this workflow. Discard the draft.
+      precedent: none
+      timeout_seconds: 172800
+      timeout_behavior: escalate
+      escalate_to: engagement_owner
+
+escalation_gate:
+  type: human
+  gate_id: evidence_synthesis.escalation
+  question: The workflow could not finish this stage. Supply a corrected output or reject the run.
+  blast_radius: high
+  failure_mode: A stage that failed its checks is used anyway.
+  rollback_plan: Reject the run. Nothing has been released.
+  precedent: none
+  timeout_seconds: 172800
+  timeout_behavior: block
+
+artifact:
+  - {heading: Answer, field: answer}
+  - {heading: Findings, field: findings}
+  - {heading: What the evidence does not show, field: limits}
+  - {heading: Evidence, field: evidence}
+  - {heading: Critic notes, field: issues}

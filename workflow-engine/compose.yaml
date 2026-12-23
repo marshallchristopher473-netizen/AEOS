@@ -1,0 +1,23 @@
+# Local dev stack. Both services listen on this machine only.
+services:
+  sglang:
+    # CPU build. On a GPU host use a GPU image and drop --device cpu.
+    image: lmsysorg/sglang:v1.0.0-xeon@sha256:6ff47a1a68073ab1c999099519e80d63ad776fe1b0ed4a08745152501ed33722
+    network_mode: host
+    ipc: host
+    cap_add: [SYS_NICE]
+    volumes:
+      - ${MODEL_DIR:?set MODEL_DIR in .env}:/model:ro
+    command: >-
+      sglang serve --model-path /model --served-model-name ${MODEL_NAME:?set MODEL_NAME in .env}
+      --device cpu --host 127.0.0.1 --port 30000
+      --max-total-tokens 32768 --mem-fraction-static 0.6
+      --enable-cache-report --constrained-json-disable-any-whitespace
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: [checkpoints:/var/lib/postgresql/data]
+volumes:
+  checkpoints:
