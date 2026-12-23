@@ -1,0 +1,57 @@
+{
+  "run_id": "single-lesson_river_gauge-881898db",
+  "arm": "single",
+  "case_id": "lesson_river_gauge",
+  "task_id": "lesson_plan",
+  "ontology_version": "0.1",
+  "model": "qwen2.5-1.5b-instruct",
+  "status": "waiting_at_gate",
+  "gate": "lesson_plan.teacher_approval",
+  "gate_reason": "retry limit reached; only optional checks failed",
+  "wall_s": 82.27344386899995,
+  "calls": [
+    {
+      "stage": "single",
+      "agent": "composer",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 850,
+      "cached_tokens": 628,
+      "completion_tokens": 433,
+      "ttft_s": 1.2634644700001445,
+      "latency_s": 82.24581225600014,
+      "finish_reason": "stop"
+    }
+  ],
+  "tool_events": [
+    {
+      "tool": "locate_quote",
+      "stage": "single",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "single",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "single",
+      "ok": true
+    }
+  ],
+  "routes": [
+    {
+      "stage": "single",
+      "attempt": 1,
+      "action": "fallback",
+      "reason": "retry limit reached; only optional checks failed",
+      "confidence": 0.833
+    }
+  ],
+  "artifact_stages": [
+    "single"
+  ],
+  "has_full_draft": true,
+  "draft": "# Analyzing Traditional vs. Modern Methods\n\n## Learning objective\n\nStudents will analyze how an author acknowledges and responds to conflicting evidence.\n\n## Evidence from the passage\n\n1. The electronic gauge records the river every fifteen minutes, including at night.\n   - Teaching point: Understanding how technology can complement traditional methods.\n2. When the two numbers disagree, someone walks down to the water and looks.\n   - Teaching point: Encouraging students to verify information through direct observation.\n3. That does not mean the old method was always better. The post could not be read in the dark, and on eleven days the notebook has no entry at all.\n   - Teaching point: Discussing the limitations of traditional methods and their importance.\n\n## Activities\n\n1. Introduction\n   - Minutes: 10\n   - Teacher does: Introduce the concept of analyzing conflicting evidence.\n   - Students do: Listen attentively and take notes.\n2. Discussion\n   - Minutes: 20\n   - Teacher does: Have a class discussion about the passage.\n   - Students do: Participate actively and ask questions.\n3. Activity 1: Reading the River\n   - Minutes: 30\n   - Teacher does: Assign students to read the passage carefully.\n   - Students do: Read independently or with a partner.\n4. Activity 2: Analyzing Evidence\n   - Minutes: 25\n   - Teacher does: Guide students through analyzing the conflicting evidence presented in the passage.\n   - Students do: Work collaboratively to identify and discuss the conflicting evidence.\n\n## Discussion questions\n\n1. What is the main idea of the passage?\n2. How do you think the county decided which method to use?\n3. Why might it be important for engineers to check the sensor regularly?\n\n## Supports\n\n1. A list of common engineering tools and techniques used by the county.\n2. A handout explaining the function of each tool mentioned in the passage.\n\n## Exit ticket\n\nWrite a paragraph summarizing your understanding of the lesson plan.\n"
+}

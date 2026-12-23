@@ -166,7 +166,12 @@ def build_report() -> str:
         row("Human edit rate", [edits(arm) for arm in metrics]),
         row("Complete drafts", [f"{m.artifacts} of {m.runs}" for m in metrics.values()]),
         row("Passed every check", [f"{sum(all(x['action'] in ('advance', 'retry') for x in r['routes']) for r in arms[a])} of {len(arms[a])}"
-                                   for a in metrics]), "",
+                                   for a in metrics]),
+        row("Passed every check without a retry", [f"{sum(all(x['action'] == 'advance' for x in r['routes']) for r in arms[a])} of {len(arms[a])}"
+                                                   for a in metrics]), "",
+        "The single agent gets one try, as the baseline requires. The multi-agent arm may retry, so its higher "
+        "pass count comes from retries as well as from splitting the work. Passing the checks does not mean a "
+        "draft is good; only the human edit rate speaks to that.", "",
     ]
     if "multi" in metrics:
         verdict = phase2_verdict(metrics["single"].compute_s_per_artifact, metrics["multi"].compute_s_per_artifact,

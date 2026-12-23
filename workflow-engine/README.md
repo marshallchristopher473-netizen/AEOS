@@ -38,7 +38,8 @@ No scheduler is included; until one runs, an expired gate stays unreleased.
 
 ## Run it
 
-Needs Docker, Python 3.11+ and a downloaded copy of the model.
+Needs Docker, Python 3.11+ and a downloaded copy of the model. Results so far use
+`Qwen/Qwen2.5-1.5B-Instruct` at revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306` (Apache-2.0, 3 GB).
 
 ```bash
 cd workflow-engine
@@ -57,6 +58,14 @@ docker compose up -d
 | `.venv/bin/python -m src.eval.baseline_report run --arm single` | Phase 1 runs (`--arm multi` for Phase 2) |
 | `.venv/bin/python -m src.eval.baseline_report packet` | Unlabelled drafts for a person to edit |
 | `.venv/bin/python -m src.eval.baseline_report report` | Comparison and six-metric tables |
+
+## Reviewing the drafts
+
+Results are in `results/baseline_report.md`. The Phase 2 decision waits for a person:
+
+1. Read `results/review/brief-1.md`, then edit `draft-01.md` and `draft-02.md` until you would use them.
+2. Change the first line of each to `Reviewed: yes`. Do the same for briefs 2 and 3.
+3. Run the `report` command. Don't open `results/review/originals/` first: it says which arm wrote which draft.
 
 ## Choices worth checking
 
