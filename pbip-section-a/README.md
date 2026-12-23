@@ -22,7 +22,7 @@ yourself.
 
 ```bash
 node --test tests/logic.test.mjs   # 50 regression tests, no npm install needed
-node tests/scenarios.mjs           # 61 end-to-end checks against a stubbed DOM
+node tests/scenarios.mjs           # 66 end-to-end checks against a stubbed DOM
 ```
 
 ---
@@ -244,12 +244,13 @@ worst case, because the file outlives the session.
 ### Does the suite actually fail?
 
 A suite that passes against the broken original would prove nothing. The same
-scenario harness, unchanged:
+scenario harness was previously run against the original prototype. The current
+build includes five additional lifecycle-flush checks:
 
 | Target | Result |
 | --- | --- |
-| Original prototype | **27 passed, 29 failed** |
-| Current build | **61 passed, 0 failed** |
+| Original prototype (earlier harness) | **27 passed, 29 failed** |
+| Current build (extended harness) | **66 passed, 0 failed** |
 | `tests/logic.test.mjs` | **50 passed, 0 failed** |
 
 ---

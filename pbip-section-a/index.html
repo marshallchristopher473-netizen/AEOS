@@ -620,10 +620,17 @@ function flushSettle() {
   save();
   return d;
 }
-if (window.addEventListener) {
-  window.addEventListener('pagehide', flushSettle);
-  window.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') flushSettle();
+function flushLifecycle() {
+  var d = flushSettle();
+  if (!d.length) return;
+  announce('Demoted because its conditions no longer hold: ' +
+    d.map(function (x) { return x.what + ' (' + x.why + ')' }).join(' '));
+  render();
+}
+if (window.addEventListener) window.addEventListener('pagehide', flushLifecycle);
+if (document.addEventListener) {
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') flushLifecycle();
   });
 }
 function setDefNow(k, v) { focusKey = 'def-' + k; commit(function () { S.definition[k] = oneOf(v, MEASURES, S.definition[k]); return '' }) }

@@ -55,6 +55,7 @@ function boot(stored, defer) {
       addEventListener(ev, fn) { (handlers[ev] = handlers[ev] || []).push(fn) },
     },
     document: {
+      addEventListener(ev, fn) { (handlers['document:' + ev] = handlers['document:' + ev] || []).push(fn) },
       getElementById(id) { if (!els.has(id)) els.set(id, mk(id)); return els.get(id) },
       visibilityState: 'visible',
       querySelector: () => null,
@@ -64,7 +65,7 @@ function boot(stored, defer) {
   ctx.globalThis = ctx
   vm.createContext(ctx)
   const err = (() => { try { vm.runInContext(SRC, ctx); return null } catch (e) { return e } })()
-  const fire = (ev) => (handlers[ev] || []).forEach(f => f())
+  const fire = (ev, target) => (handlers[(target === 'document' ? 'document:' : '') + ev] || []).forEach(f => f())
   const runTimers = () => { const t = timers.filter(Boolean); timers.length = 0; t.forEach(f => f()) }
   return { ctx, els, store, alerts, confirms, handlers, fire, timers, runTimers, bootError: err }
 }
@@ -349,6 +350,27 @@ await section('22. the JSON backup gets the same flush', async () => {
   const t = ctx.__blob || ''
   check('the backup does not record A1 as verified', !/"A1": "verified"/.test(t))
   check('in-memory state was corrected too', ctx.__S().criteria.A1 !== 'verified')
+})
+
+await section('23. a lifecycle flush reports and redraws demoted statuses', async () => {
+  const { ctx, els, fire } = boot(undefined, true)
+  ctx.go('completion')
+  ctx.setNested('writing', 'reference', 'PBIP_A_draft_v1')
+  ctx.setNested('submission', 'receipt', 'BB-2026-11-17')
+  fire('pagehide')
+  ctx.setNested('writing', 'status', 'verified')
+  ctx.setNested('submission', 'status', 'verified')
+  ctx.setNested('writing', 'reference', '')
+  ctx.setNested('submission', 'receipt', '')
+  check('statuses stay pending until the lifecycle flush', ctx.__S().writing.status === 'verified' && ctx.__S().submission.status === 'verified')
+  ctx.document.visibilityState = 'hidden'
+  fire('visibilitychange', 'document')
+  check('both statuses are demoted in memory', ctx.__S().writing.status === 'unresolved' && ctx.__S().submission.status === 'unresolved')
+  const html = view(els)
+  check('the writing selector shows its demotion', /data-f="w-status"[\s\S]*?<option value="unresolved" selected>Unresolved<\/option>/.test(html))
+  check('the submission selector shows its demotion', /data-f="s-status"[\s\S]*?<option value="unresolved" selected>Unresolved<\/option>/.test(html))
+  const said = ctx.document.getElementById('announce').textContent || ''
+  check('the demotions are announced', /Writing status/.test(said) && /Submission status/.test(said), said)
 })
 
 console.log(`\n${pass} passed, ${fail} failed`)
