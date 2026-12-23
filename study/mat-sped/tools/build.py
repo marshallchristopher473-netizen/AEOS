@@ -356,8 +356,26 @@ def build_pptx(pack: Pack, slides: list[Slide]) -> Path:
                 para.level = level
                 for r in para.runs:
                     r.font.size = Pt(24 if level == 0 else 20 if level == 1 else 18)
+        # The default python-pptx template is 4:3, so its placeholders must be
+        # repositioned explicitly for the 16:9 slide size set above.
         title_shape = slide.shapes.title
-        if idx != 0:
+        if idx == 0:
+            title_shape.left, title_shape.top = Inches(0.9), Inches(1.9)
+            title_shape.width, title_shape.height = Inches(11.5), Inches(1.9)
+            if len(slide.placeholders) > 1:
+                sub = slide.placeholders[1]
+                sub.left, sub.top, sub.width, sub.height = Inches(0.9), Inches(4.0), Inches(11.5), Inches(2.0)
+        elif not s.items:
+            # Section divider: title centred vertically; drop the unused body placeholder
+            # so PowerPoint does not show an empty "Click to add text" box.
+            for ph in list(slide.placeholders):
+                is_title = ph.placeholder_format.idx == 0
+                has_text = ph.has_text_frame and ph.text_frame.text.strip()
+                if not is_title and not has_text:
+                    ph._element.getparent().remove(ph._element)
+            title_shape.left, title_shape.top = Inches(0.9), Inches(2.8)
+            title_shape.width, title_shape.height = Inches(11.5), Inches(1.6)
+        else:
             title_shape.left, title_shape.top = Inches(0.7), Inches(0.35)
             title_shape.width, title_shape.height = Inches(11.9), Inches(1.1)
         bar = slide.shapes.add_shape(1, Inches(0), Inches(7.3), prs.slide_width, Inches(0.2))

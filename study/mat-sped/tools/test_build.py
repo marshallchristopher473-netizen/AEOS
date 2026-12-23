@@ -1,4 +1,4 @@
-"""Unit tests for build.py (stdlib unittest; no extra packages needed).
+"""Unit tests for build.py (stdlib unittest; the slide-layout tests skip without python-pptx).
 
 Run from the repository root:
     python -m unittest discover -s study/mat-sped/tools -v
@@ -108,6 +108,57 @@ class CardTests(unittest.TestCase):
     def test_stable_ids_are_deterministic(self):
         self.assertEqual(build.stable_id("x"), build.stable_id("x"))
         self.assertNotEqual(build.stable_id("x"), build.stable_id("y"))
+
+
+try:
+    import pptx  # noqa: F401
+    HAS_PPTX = True
+except ImportError:  # optional dependency; the stdlib tests above still run
+    HAS_PPTX = False
+
+
+@unittest.skipUnless(HAS_PPTX, "python-pptx not installed")
+class PptxLayoutTests(unittest.TestCase):
+    """The default template is 4:3; slides are 16:9, so layouts must be repositioned."""
+
+    def setUp(self):
+        import tempfile
+        self._tmp = tempfile.TemporaryDirectory()
+        self._old_out = build.OUT
+        build.OUT = Path(self._tmp.name)
+
+    def tearDown(self):
+        build.OUT = self._old_out
+        self._tmp.cleanup()
+
+    def _build(self):
+        from pptx import Presentation
+        pack = build.Pack(path=Path(self._tmp.name), slug="t", title="T", deck="D")
+        slides = [
+            build.Slide(title="Deck title", items=[(0, "Subtitle")]),
+            build.Slide(title="Module 1"),                      # section divider
+            build.Slide(title="Content", items=[(0, "Point")]),
+        ]
+        return Presentation(str(build.build_pptx(pack, slides))), Presentation
+
+    def test_title_slide_spans_widescreen_width(self):
+        from pptx.util import Inches
+        prs, _ = self._build()
+        title = prs.slides[0].shapes.title
+        self.assertGreater(title.width, Inches(10))
+        self.assertGreater(title.left + title.width / 2, Inches(6))   # roughly centred
+
+    def test_section_slide_has_no_empty_body_placeholder(self):
+        from pptx.util import Inches
+        prs, _ = self._build()
+        section = prs.slides[1]
+        self.assertEqual([ph.placeholder_format.idx for ph in section.placeholders], [0])
+        self.assertGreater(section.shapes.title.top, Inches(2))       # vertically centred
+
+    def test_content_slide_keeps_body(self):
+        prs, _ = self._build()
+        body = prs.slides[2].placeholders[1]
+        self.assertEqual(body.text_frame.text, "Point")
 
 
 if __name__ == "__main__":
