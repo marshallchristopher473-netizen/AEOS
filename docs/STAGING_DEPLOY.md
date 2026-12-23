@@ -1,7 +1,7 @@
 # M5 — Staging deploy runbook
 
-Status: **staging database migrated; sign-in accounts, seed, backend and
-frontend not done yet.** Nothing in this file has been done on a hosted service
+Status: **step 1 (staging database) done; backend, frontend and AI feedback not
+deployed yet.** Nothing in this file has been done on a hosted service
 until the record at the bottom says so.
 
 ## Definition of done
@@ -155,8 +155,9 @@ Redeploy `aeos-api` after changing them.
 | 2026-12-23 | Schema matches the repository | Pass: see below | Claude |
 | 2026-12-23 | Ownership gate (`public_ownership_guard.sql`) | Pass: no public object owned by a role other than `postgres` | Claude |
 | 2026-12-23 | Supabase security advisors | 0 errors, 12 warnings, triaged below | Claude |
-| — | 1.3 Sign-in accounts | **not started** (0 auth users) | You |
-| — | 1.4 Seed | **BLOCKED** on 1.3 | Claude |
+| 2026-12-23 | 1.3 Sign-in accounts | Done: teacher and admin exist, both confirmed | You |
+| 2026-12-23 | 1.4 Seed | Done: 2 rows, one teacher and one admin, each linked to its sign-in account | Claude |
+| 2026-12-23 | Tenant isolation, both accounts | Pass (database level): see below | Claude |
 | — | 2–5 Backend, frontend, AI feedback, end-to-end check | not started | — |
 
 The project reference is left out on purpose: the README forbids committing the
@@ -174,6 +175,22 @@ hold it on no table.
 
 This shows the hosted schema is the reviewed one. It does not replace the
 end-to-end check in step 5.
+
+### Tenant isolation check
+
+Each account was simulated in a read-only transaction (`authenticated` role with
+that user's ID). The sample "Demo District" from migration 001, with 1 user and
+2 made-up students, served as the other tenant.
+
+| Can see | Teacher | Admin |
+| --- | --- | --- |
+| Organizations | Own only | Own only |
+| Users | Self only | Teacher and admin of own org |
+| Demo District students | 0 of 2 | 0 of 2 |
+| Has admin rights | No | Yes, own org only |
+
+This covers reads at the database. It is not a real sign-in: nobody has signed
+in with these passwords through the app yet (step 5).
 
 ### Security advisor warnings
 
