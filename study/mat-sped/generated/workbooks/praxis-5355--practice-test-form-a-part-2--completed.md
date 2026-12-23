@@ -9,7 +9,7 @@
 ## How to take this part
 
 1. **Set a 60-minute timer.** No notes, no phone, no checking answers mid-test. If you are doing a full simulation, take a short break after Part 1 and then start this part.
-2. **Answer on paper first.** Use the answer sheet below (or the blank copy at [`../generated/workbooks/praxis-5355--practice-test-form-a-part-2--blank.md`](../generated/workbooks/praxis-5355--practice-test-form-a-part-2--blank.md), which hides every answer block and the answer key).
+2. **Answer on paper first.** Use the answer sheet below (or the blank copy at [`../generated/workbooks/praxis-5355--practice-test-form-a-part-2--blank.md`](praxis-5355--practice-test-form-a-part-2--blank.md), which hides every answer block and the answer key).
 3. **Mark your confidence.** Put a `?` next to any item you guessed.
 4. **Only then check.** Use the answer blocks or the answer key at the end, then complete **Score yourself** and the **error-analysis log** for both parts.
 5. **Read the "Why not" lines** even when you were right; they target the most common misconceptions.
@@ -1431,7 +1431,7 @@ Check Part 1 and Part 2 here after you finish **both** parts. The blank copy hid
 
 ### Log every category below 70% (gap log, Level A)
 
-Use [Level A — Learning gap analysis](../system/05-gap-analysis-without-technology.md#level-a--learning-gap-analysis-30-minutes-weekly) in `system/05`:
+Use [Level A — Learning gap analysis](../../system/05-gap-analysis-without-technology.md#level-a--learning-gap-analysis-30-minutes-weekly) in `system/05`:
 
 1. **Standard:** write the category as the target, for example "Praxis 5355 category III (Assessment)."
 2. **Evidence:** list every missed or `?` item in that category by number and outline topic (from the answer key).

@@ -139,7 +139,7 @@ flowchart TD
 | Phase | B | B | B | B | B | ‖ | I | I | I | I | I |
 | % | 45 | 55 | 50 | 40 | 50 | ‖ | 35 | 25 | 20 | 20 | 15 |
 
-4. **Visual analysis:** Baseline level is about 48% with no clear trend and moderate variability. In intervention, level drops to about 23% with a **decreasing trend**. Effect is not immediate (session 6 overlaps the baseline range), but by session 8 there is **no overlap**. *(Say "the data suggest" and "associated with": an AB graph does not prove causation.)*
+4. **Visual analysis:** Baseline level is about 48% (range 40–55%) with no clear trend and moderate variability. In intervention, level drops to about 23% with a **decreasing trend**. The change is **immediate**: session 6 (35%) is already below the lowest baseline point (40%). There is **no overlap** — every intervention point (15–35%) is below the baseline range, so 0 of 5 intervention points overlap. *(Say "the data suggest" and "associated with": an AB graph does not prove causation.)*
 5. **Decision:** the goal was 20% or less; the last three points are at or below the aim line → **continue**, then plan a fading step.
 
 ## Exam traps and misconceptions

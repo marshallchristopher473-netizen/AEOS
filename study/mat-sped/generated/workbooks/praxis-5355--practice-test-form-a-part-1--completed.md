@@ -9,7 +9,7 @@
 ## How to take this part
 
 1. **Set a 60-minute timer.** No notes, no phone, no checking answers mid-test.
-2. **Answer on paper first.** Use the answer sheet below (or the blank copy at [`../generated/workbooks/praxis-5355--practice-test-form-a-part-1--blank.md`](../generated/workbooks/praxis-5355--practice-test-form-a-part-1--blank.md), which hides every answer block).
+2. **Answer on paper first.** Use the answer sheet below (or the blank copy at [`../generated/workbooks/praxis-5355--practice-test-form-a-part-1--blank.md`](praxis-5355--practice-test-form-a-part-1--blank.md), which hides every answer block).
 3. **Mark your confidence.** Put a `?` next to any item you guessed. Guesses you got right are still gaps.
 4. **Only then check.** Open each answer block, score yourself, and log every miss *and* every `?` in the error-analysis log at the end of Part 2.
 5. **Read the "Why not" lines** even when you were right. The distractors are built from the most common misconceptions, so they are where your learning is.

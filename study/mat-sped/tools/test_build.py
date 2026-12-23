@@ -110,6 +110,46 @@ class CardTests(unittest.TestCase):
         self.assertNotEqual(build.stable_id("x"), build.stable_id("y"))
 
 
+class LinkRebaseTests(unittest.TestCase):
+    SRC_DIR = Path("/r/study/mat-sped/praxis-5355")
+    OUT_DIR = Path("/r/study/mat-sped/generated/workbooks")
+
+    def test_sibling_folder_link_is_rebased(self):
+        out = build.rebase_links("See [gap](../system/05-gap.md#level-a).", self.SRC_DIR, self.OUT_DIR)
+        self.assertEqual(out, "See [gap](../../system/05-gap.md#level-a).")
+
+    def test_link_into_output_dir_becomes_bare_filename(self):
+        out = build.rebase_links("[blank](../generated/workbooks/x--blank.md)", self.SRC_DIR, self.OUT_DIR)
+        self.assertEqual(out, "[blank](x--blank.md)")
+
+    def test_external_anchor_and_fenced_links_untouched(self):
+        src = "\n".join(["[w](https://ets.org/a) [a](#top)", "```", "[c](../x.md)", "```", ""])
+        self.assertEqual(build.rebase_links(src, self.SRC_DIR, self.OUT_DIR), src)
+
+    def test_broken_links_reports_only_missing_targets(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "ok.md").write_text("x", encoding="utf-8")
+            f = Path(d) / "doc.md"
+            f.write_text("[ok](ok.md) [bad](nope.md) [web](https://a.b)\n", encoding="utf-8")
+            self.assertEqual(build.broken_links(f), ["nope.md"])
+
+
+class WorkbookPartsTests(unittest.TestCase):
+    def _doc(self, letters):
+        return "\n".join(f"## Part {c} — x" for c in letters)
+
+    def test_all_parts_in_order_pass(self):
+        self.assertEqual(build.check_workbook_parts(self._doc("ABCDEFGH")), [])
+
+    def test_missing_parts_are_named(self):
+        errs = build.check_workbook_parts(self._doc("AB"))
+        self.assertTrue(errs and "C, D, E, F, G, H" in errs[0])
+
+    def test_out_of_order_fails(self):
+        self.assertTrue(build.check_workbook_parts(self._doc("ABDCEFGH")))
+
+
 try:
     import pptx  # noqa: F401
     HAS_PPTX = True
