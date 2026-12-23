@@ -123,14 +123,14 @@ flowchart TD
 ```
 
 ## Worked example (fictional student)
-**Group:** three 3rd graders; focus learner **Ana** (fictional), SLD in math.
+**Group:** three 7th graders in a co-taught math class (pulled into a small group during workshop time); focus learner **Ana** (fictional), SLD in math. Her grade-level unit is proportional reasoning, but her data show a fraction-magnitude gap that blocks it.
 
 | Step | Decision | Because (data + principle) |
 |---|---|---|
-| Data | Baseline: 1/5, 2/5, 1/5 correct on comparing unit fractions; draws equal-size pieces incorrectly | Three stable low points; error = partitioning |
-| Central focus | Compare unit fractions using area and number-line models to reason about size | Grade-level standard + IEP goal on comparing quantities |
-| Objective (lesson 2) | Given two unit fractions and fraction strips, Ana will identify the larger and explain why in a sentence frame, 4 of 5 correct | Measurable; includes language function *compare/explain* |
-| SDI | Explicit modeling of equal partitioning with think-aloud; extra guided practice with immediate corrective feedback; concrete → representational sequence | Her errors are conceptual (partitioning); CRA and explicit instruction are supported for math LD `[E]` |
+| Data | Baseline: 1/5, 2/5, 1/5 correct on comparing fractions with unlike denominators; places fractions on a number line by numerator size only | Three stable low points; error = treats numerator and denominator as separate whole numbers |
+| Central focus | Reason about fraction size with number-line models so fractions can be used as ratios in the 7th-grade proportional-reasoning unit | Grade-level standard (ratios and proportions) + IEP goal on comparing rational numbers |
+| Objective (lesson 2) | Given two fractions with unlike denominators and a number line, Ana will identify the larger and explain why in a sentence frame, 4 of 5 correct | Measurable; includes language function *compare/explain* |
+| SDI | Explicit modeling of locating fractions on a number line with think-aloud; extra guided practice with immediate corrective feedback; concrete → representational → abstract sequence with fraction strips | Her errors are conceptual (whole-number bias); CRA and explicit instruction are supported for math LD `[E]` |
 | Accommodations | Fraction strips available; reduced number of items per page | Access, same expectation |
 | Language support | Sentence frame and vocabulary cards with pictures | Function = compare/explain |
 | Assessment | Exit ticket each lesson; final probe matching baseline format | Allows baseline-to-final comparison |

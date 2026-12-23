@@ -118,7 +118,7 @@ flowchart TD
 ```
 
 ## Worked example (fictional student)
-**Context:** You co-teach a 5th-grade math class. **Ben** (fictional) has an IEP goal for multi-step word problems.
+**Context:** You co-teach a 9th-grade Algebra 1 class in an MCPS high school. **Ben** (fictional) has an IEP goal for solving multi-step word problems.
 
 - **Pre-conference request:** "Please record each time Ben responds and whether I gave a prompt first. My focus is reducing my verbal prompts."
 - **Observer evidence:** "Ben responded 7 times in 30 minutes. Five responses followed a verbal prompt from you; two were independent (10:22, 10:31). You waited about 1 second after questions to the whole class."

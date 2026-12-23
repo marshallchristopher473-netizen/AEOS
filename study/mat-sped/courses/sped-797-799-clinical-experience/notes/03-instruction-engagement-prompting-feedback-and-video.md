@@ -132,13 +132,13 @@ flowchart TD
 ```
 
 ## Worked example (fictional student)
-**Leo**, 2nd grade, autism, learning to read 20 high-frequency words.
+**Leo**, 10th grade, autism and intellectual disability, in a high-school life-skills and community-work program, learning to read 20 functional sight words he needs on job sites and in the community (for example, *exit*, *caution*, *employees only*).
 
 | Element | Plan | Rationale |
 |---|---|---|
 | Procedure | **Constant time delay**: sessions 1–2 at 0-second delay (teacher says word with card); then 4-second delay | Discrete skill; reduces errors early `[E]` |
-| Engagement | 10 words × 3 trials in 6 minutes, plus choral reading with the group | High OTR |
-| Feedback | "Yes, *said*," immediately; behavior-specific praise for waiting | Specific, immediate |
+| Engagement | 10 words × 3 trials in 6 minutes, plus choral reading with the group and finding the words on photos of real job sites | High OTR; age-appropriate, functional materials |
+| Feedback | "Yes, *exit*," immediately; behavior-specific praise for waiting | Specific, immediate |
 | Error correction | Model-lead-test, then delayed test | Correct practice trial |
 | Data | Record each trial as independent correct, prompted correct, or error | Tracks fading and mastery |
 | Video | Camera on Leo's group only; releases on file; uploaded to program platform | FERPA and program rules |

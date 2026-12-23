@@ -119,12 +119,12 @@ flowchart TD
 ```
 
 ## Worked example (fictional student)
-**Week 4 reflection excerpt (candidate teaching a 4th-grade writing group; focus learner Priya, fictional):**
+**Week 4 reflection excerpt (candidate co-teaching 9th-grade English, small-group argument-writing support; focus learner Priya, fictional):**
 
-- **Describe:** "Priya wrote 2 sentences in 15 minutes. I prompted her 6 times. She used the graphic organizer only after my third prompt."
+- **Describe:** "Priya wrote 2 sentences of her argument paragraph in 15 minutes. I prompted her 6 times. She used the claim-evidence-reasoning organizer only after my third prompt."
 - **Analyze:** *Autobiographical:* I tend to rescue students when they pause. *Students' eyes:* Priya said, "I didn't know what to write first." *Colleague:* my mentor noted I explained the organizer but did not model filling it in. *Research:* explicit modeling with think-alouds and SRSD (Graham and Harris) is supported for writing instruction `[E]`.
 - **Act:** "Tomorrow I will model filling in the organizer aloud for one paragraph, then do one together, and wait 10 seconds before prompting. I'll count her sentences and prompts."
-- **Follow-up (2 days later):** "Priya wrote 5 sentences with 2 prompts."
+- **Follow-up (2 days later):** "Priya wrote 5 sentences, including a claim and two pieces of evidence, with 2 prompts."
 
 **Annotation:** Each part is specific, the lenses changed the analysis (the problem was modeling, not motivation), and the action has a measure.
 
