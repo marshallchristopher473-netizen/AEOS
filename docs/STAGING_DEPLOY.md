@@ -1,0 +1,152 @@
+# M5 — Staging deploy runbook
+
+Status: **config ready, not yet deployed.** Nothing in this file has been
+done on a hosted service until the record at the bottom says so.
+
+## Definition of done
+
+One synthetic teacher signs in on the staging site, creates an intervention
+plan from teacher-approved AI feedback, and a synthetic admin sees that
+plan's audit history. Synthetic data only.
+
+## Architecture
+
+```
+Browser ──► aeos (Vercel, Next.js, root: frontend/)
+              │  /api/* rewrite (server side, same origin for the browser)
+              ▼
+            aeos-api (Vercel Python function, FastAPI, root: backend/)
+              │  service-role key, server side only
+              ▼
+            Supabase staging project (migrations 001–010, synthetic seed)
+```
+
+The browser only ever holds the Supabase URL and the anon (publishable) key.
+The service-role key and the AI provider key live only on `aeos-api`.
+
+## Hosting choice
+
+| Option | Cost now | Fit | Verdict |
+| --- | --- | --- | --- |
+| Second Vercel project for `backend/` | $0 (Hobby) | Same team and tooling as the frontend; FastAPI is detected from `requirements.txt` and `app/main.py` with no code change | **Chosen** |
+| Render free web service | $0 | New account, cold starts of up to a minute | Fallback |
+| Replit deployment | Paid | Adds a recurring cost before validation | Not now |
+
+Watch before a **paid** pilot: Vercel's Hobby plan terms limit it to
+non-commercial use, and the Supabase free tier pauses inactive projects.
+Both are fine for synthetic staging; revisit when money or real data arrive.
+
+## Repository config (this PR)
+
+| File | Purpose |
+| --- | --- |
+| `backend/vercel.json` | Up to 60 s per request; keeps tests, migrations, caches and `.env` files out of the function bundle |
+| `backend/.python-version` | Python 3.12 (full backend suite verified on 3.12) |
+| `backend/supabase/staging/seed_synthetic_pilot.sql` | One synthetic pilot org, school, teacher and admin; idempotent; refuses to run until both sign-in accounts exist |
+
+## Steps
+
+Each step has an owner. "You" means a dashboard action only you can take.
+
+### 1. Staging database — Supabase
+
+1. **You:** create a new free project named `aeos-staging` (the existing
+   `AEOS-MVP` project holds an older, incompatible schema).
+2. **Claude:** apply migrations `001`–`010` in order.
+   Migration 001 also inserts a sample "Demo District" org and user. No one
+   can sign in as that user, because it has no matching auth account.
+3. **You:** Authentication → Users → Add user, with "Auto Confirm User"
+   checked, for:
+   - `pilot.teacher@aeos-staging.example.com`
+   - `pilot.admin@aeos-staging.example.com`
+
+   Use strong, unique passwords and keep them in your password manager.
+4. **Claude:** run `seed_synthetic_pilot.sql`. Done when its final query
+   returns 2 rows (one teacher, one admin).
+
+### 2. Backend — new Vercel project `aeos-api`
+
+1. **You:** Vercel → Add New → Project → import this repository and set
+   **Root Directory** to `backend`.
+2. **You:** set these environment variables (Production). Mark the secret
+   ones **Sensitive**.
+
+| Variable | Value | Secret |
+| --- | --- | --- |
+| `APP_ENV` | `staging` | no |
+| `DEBUG` | `false` | no |
+| `SUPABASE_URL` | staging project URL | no |
+| `SUPABASE_ANON_KEY` | staging anon / publishable key | no |
+| `SUPABASE_SERVICE_ROLE_KEY` | staging service-role / secret key | **yes** |
+| `CORS_ALLOWED_ORIGINS` | the frontend's production URL, e.g. `https://aeos-….vercel.app` | no |
+| `AEOS_AI_FEEDBACK_ENABLED` | `false` until step 4 | no |
+
+3. **You:** deploy. Done when `https://<aeos-api URL>/health` returns 200.
+
+### 3. Frontend — existing Vercel project `aeos`
+
+| Variable | Value | Secret |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | staging project URL | no (public) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | staging anon / publishable key | no (public) |
+| `AEOS_API_URL` | the `aeos-api` **production** URL | no |
+
+Leave `NEXT_PUBLIC_API_URL` unset, so browser calls stay same-origin through
+the `/api` rewrite. **Never** add the service-role key here.
+
+The rewrite is computed at build time, so **redeploy** after setting
+`AEOS_API_URL`. Point it at the backend's production URL, not a preview URL:
+preview deployments are behind Vercel Authentication and would reject the
+proxy.
+
+### 4. AI feedback (needed for "plan from approved AI feedback")
+
+This calls a paid, usage-based provider API. Synthetic test volume costs
+cents, and the per-user and per-org daily cost caps below bound it.
+
+| Variable (on `aeos-api` only) | Staging value |
+| --- | --- |
+| `AEOS_AI_FEEDBACK_ENABLED` | `true` |
+| `AEOS_AI_FEEDBACK_API_KEY` | provider key (**Sensitive**) |
+| `AEOS_AI_FEEDBACK_MODEL` | a model ID your provider account lists |
+| `AEOS_AI_FEEDBACK_INPUT_USD_PER_MTOK` / `_OUTPUT_USD_PER_MTOK` | current prices for that model |
+| `AEOS_AI_FEEDBACK_ORG_ALLOWLIST` | `5e0d0000-0000-4000-8000-000000000001` (the synthetic org only) |
+| `AEOS_AI_FEEDBACK_APPROVED_RUBRICS` | `RUB-CER3@0.1:<sha256>`, only after a teacher has reviewed that rubric (gate in `AI_FEEDBACK_DRAFTING.md`; the server refuses every request until it is set) |
+| `AEOS_AI_FEEDBACK_TIMEOUT_SECONDS` | `25` |
+| `AEOS_AI_FEEDBACK_MAX_RETRIES` | `1` (keeps a worst-case request under the 60 s limit) |
+| `AEOS_AI_FEEDBACK_USER_DAILY_COST_MICROUSD` | `500000` ($0.50) |
+| `AEOS_AI_FEEDBACK_ORG_DAILY_COST_MICROUSD` | `2000000` ($2.00) |
+
+Redeploy `aeos-api` after changing them.
+
+### 5. End-to-end check (synthetic)
+
+| # | Action | Pass when |
+| --- | --- | --- |
+| 1 | Teacher signs in on the staging site | Lands on the home page, no errors |
+| 2 | Teacher adds a synthetic student and an assessment | Both appear in their lists |
+| 3 | Teacher drafts AI feedback, approves it, creates a plan | Plan page opens |
+| 4 | Teacher tries to create a second plan from the same decision | Refused (409) |
+| 5 | Teacher opens the plan | No audit history section shown (403 hidden) |
+| 6 | Admin signs in and opens the same plan | Audit history lists `intervention_plan.create` and `intervention_plan.created_from_ai_feedback` |
+| 7 | Sign out | Returns to the login page; `/api` calls now fail with 401 |
+
+## Security checklist
+
+- [ ] Service-role key exists only on `aeos-api`, marked Sensitive
+- [ ] Frontend env holds only the URL, the anon key and `AEOS_API_URL`
+- [ ] `CORS_ALLOWED_ORIGINS` is one explicit origin (wildcard is rejected at startup)
+- [ ] AI feedback is allowlisted to the synthetic org only
+- [ ] No real student or staff data anywhere in staging
+
+## Gates still open before real student data
+
+- Plan DELETE is not audited (see `INTERVENTION_PLAN_AUDIT.md`).
+- A signed data-use agreement (FERPA) with the pilot school or district.
+- Hosting and database plans that allow commercial use, with a DPA.
+
+## Deploy record
+
+| Date | Step | Result | By |
+| --- | --- | --- | --- |
+| — | — | not started | — |
