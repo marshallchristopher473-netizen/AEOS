@@ -1,7 +1,8 @@
 # M5 — Staging deploy runbook
 
-Status: **step 1 (staging database) done; backend, frontend and AI feedback not
-deployed yet.** Nothing in this file has been done on a hosted service
+Status: **steps 1–3 done (database, backend, frontend); the synthetic teacher can
+sign in. AI feedback (step 4) and most of the end-to-end check (step 5) are not
+done yet.** Nothing in this file has been done on a hosted service
 until the record at the bottom says so.
 
 ## Definition of done
@@ -77,12 +78,20 @@ Each step has an owner. "You" means a dashboard action only you can take.
 | `APP_ENV` | `staging` | no |
 | `DEBUG` | `false` | no |
 | `SUPABASE_URL` | staging project URL | no |
-| `SUPABASE_ANON_KEY` | staging anon / publishable key | no |
-| `SUPABASE_SERVICE_ROLE_KEY` | staging service-role / secret key | **yes** |
+| `SUPABASE_ANON_KEY` | staging **legacy** anon key (starts with `eyJ`) | no |
+| `SUPABASE_SERVICE_ROLE_KEY` | staging **legacy** service-role key (starts with `eyJ`) | **yes** |
 | `CORS_ALLOWED_ORIGINS` | the frontend's production URL, e.g. `https://aeos-….vercel.app` | no |
 | `AEOS_AI_FEEDBACK_ENABLED` | `false` until step 4 | no |
 
+   Use the keys on Supabase's **Legacy** tab. The pinned `supabase==2.5.0`
+   client rejects the newer `sb_secret_…` and `sb_publishable_…` keys with
+   "Invalid API key".
+
 3. **You:** deploy. Done when `https://<aeos-api URL>/health` returns 200.
+
+Variables apply only to builds made after they are saved, so **redeploy** after
+any change. `/health` uses only the anon key; the service-role key is first
+exercised by a signed-in request.
 
 ### 3. Frontend — existing Vercel project `aeos`
 
@@ -94,6 +103,9 @@ Each step has an owner. "You" means a dashboard action only you can take.
 
 Leave `NEXT_PUBLIC_API_URL` unset, so browser calls stay same-origin through
 the `/api` rewrite. **Never** add the service-role key here.
+
+Add the `NEXT_PUBLIC_*` variables as **Config**: Vercel refuses that prefix on a
+**Secret** variable.
 
 The rewrite is computed at build time, so **redeploy** after setting
 `AEOS_API_URL`. Point it at the backend's production URL, not a preview URL:
@@ -158,7 +170,12 @@ Redeploy `aeos-api` after changing them.
 | 2026-12-23 | 1.3 Sign-in accounts | Done: teacher and admin exist, both confirmed | You |
 | 2026-12-23 | 1.4 Seed | Done: 2 rows, one teacher and one admin, each linked to its sign-in account | Claude |
 | 2026-12-23 | Tenant isolation, both accounts | Pass (database level): see below | Claude |
-| — | 2–5 Backend, frontend, AI feedback, end-to-end check | not started | — |
+| 2026-12-23 | 2 Backend `aeos-api`, commit `17b34d9` | Done: `/health` returns 200 with the database connected | You (deploy), Claude (check) |
+| 2026-12-23 | 2 Unauthenticated access | Pass: all 5 data routes return 401 with no token, a junk token, the anon key, and a forged token naming the teacher | Claude |
+| 2026-12-23 | 2 `CORS_ALLOWED_ORIGINS` | Not set, so only the default `http://localhost:3000` is allowed; a preflight from another origin returns 400. The site works because its calls go through the same-origin `/api` rewrite | Claude |
+| 2026-12-23 | 3 Frontend `aeos`, commit `17b34d9` | Done: the live bundle holds the staging URL and anon key, and `/api/health` reaches the backend | You (deploy), Claude (check) |
+| 2026-12-23 | 5.1 Teacher signs in | Pass: first real sign-in, then an empty Students list; see below | You |
+| — | 4 AI feedback; 5.2–5.7 | NOT RUN | — |
 
 The project reference is left out on purpose: the README forbids committing the
 Supabase URL.
@@ -191,6 +208,19 @@ that user's ID). The sample "Demo District" from migration 001, with 1 user and
 
 This covers reads at the database. It is not a real sign-in: nobody has signed
 in with these passwords through the app yet (step 5).
+
+### First real sign-in
+
+The teacher signed in from a phone browser at 19:24 UTC. The staging logs show
+the whole chain succeeding: password sign-in, token signing keys fetched by the
+backend, the active user looked up by sign-in ID, the organization confirmed
+active, then students read with the filter set to the teacher's own organization.
+
+The user lookup returned a row, which row-level security denies to the anon key,
+so this also shows that the service-role key works.
+
+Not covered: admin sign-in, any write, and a cross-tenant attempt through the
+deployed app.
 
 ### Security advisor warnings
 
