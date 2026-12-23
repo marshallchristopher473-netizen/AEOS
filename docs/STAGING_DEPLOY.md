@@ -1,7 +1,8 @@
 # M5 — Staging deploy runbook
 
-Status: **config ready, not yet deployed.** Nothing in this file has been
-done on a hosted service until the record at the bottom says so.
+Status: **step 1 (staging database) done; backend, frontend and AI feedback not
+deployed yet.** Nothing in this file has been done on a hosted service
+until the record at the bottom says so.
 
 ## Definition of done
 
@@ -149,4 +150,52 @@ Redeploy `aeos-api` after changing them.
 
 | Date | Step | Result | By |
 | --- | --- | --- | --- |
-| — | — | not started | — |
+| 2026-12-22 | 1.1 Create `aeos-staging` | Done: free plan, us-east-1, PostgreSQL 17.12, empty before migrating | Claude |
+| 2026-12-23 | 1.2 Migrations `001`–`010` | Done: all ten applied in order | Claude |
+| 2026-12-23 | Schema matches the repository | Pass: see below | Claude |
+| 2026-12-23 | Ownership gate (`public_ownership_guard.sql`) | Pass: no public object owned by a role other than `postgres` | Claude |
+| 2026-12-23 | Supabase security advisors | 0 errors, 12 warnings, triaged below | Claude |
+| 2026-12-23 | 1.3 Sign-in accounts | Done: teacher and admin exist, both confirmed | You |
+| 2026-12-23 | 1.4 Seed | Done: 2 rows, one teacher and one admin, each linked to its sign-in account | Claude |
+| 2026-12-23 | Tenant isolation, both accounts | Pass (database level): see below | Claude |
+| — | 2–5 Backend, frontend, AI feedback, end-to-end check | not started | — |
+
+The project reference is left out on purpose: the README forbids committing the
+Supabase URL.
+
+### How the schema was compared
+
+The migrations were sent with full-line comments removed (outside function
+bodies) and no other change. A read-only catalog query then hashed the columns,
+constraints, indexes, policies, triggers, function definitions, enums, row-level
+security flags, and table and function privileges. All 10 hashes on staging
+equal those of a local database built from the original files. `MAINTAIN`, which
+exists only on PostgreSQL 17, was checked separately: `anon` and `authenticated`
+hold it on no table.
+
+This shows the hosted schema is the reviewed one. It does not replace the
+end-to-end check in step 5.
+
+### Tenant isolation check
+
+Each account was simulated in a read-only transaction (`authenticated` role with
+that user's ID). The sample "Demo District" from migration 001, with 1 user and
+2 made-up students, served as the other tenant.
+
+| Can see | Teacher | Admin |
+| --- | --- | --- |
+| Organizations | Own only | Own only |
+| Users | Self only | Teacher and admin of own org |
+| Demo District students | 0 of 2 | 0 of 2 |
+| Has admin rights | No | Yes, own org only |
+
+This covers reads at the database. It is not a real sign-in: nobody has signed
+in with these passwords through the app yet (step 5).
+
+### Security advisor warnings
+
+| Warning | Count | Assessment |
+| --- | --- | --- |
+| Signed-in users can execute a `SECURITY DEFINER` function: access helpers (`aeos_has_org_access` and similar) | 6 | Intended. The row-level security policies call them, and each answers only about the caller, from `auth.uid()` |
+| Same warning: trigger functions | 5 | Low risk. PostgreSQL refuses to run a trigger function outside a trigger. Revoking the unused grant would be a tidy follow-up |
+| `set_updated_at` has no fixed `search_path` | 1 | Low risk. It is not `SECURITY DEFINER` and only sets a timestamp. Follow-up migration |
