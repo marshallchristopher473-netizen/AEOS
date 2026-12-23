@@ -1,8 +1,9 @@
 """Application-layer audit trail for sensitive records.
 
 Writes that happen inside the database are audited there, in the same
-transaction: AI feedback drafts and decisions (migration 006 triggers) and
-intervention plan creates and updates (migration 010 triggers). This module
+transaction: AI feedback drafts and decisions (migration 006 triggers),
+intervention plan creates and updates (migration 010 triggers), and assessment
+and assessment result creates and updates (migration 011 triggers). This module
 covers what no trigger can see, reads in particular.
 
 Rows are written with the service-role client, so `organization_id` and

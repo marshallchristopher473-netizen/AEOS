@@ -78,6 +78,7 @@ MIGRATION_FILES = (
     "008_revoke_maintain_and_anon_function_execute.sql",
     "009_primary_key_defaults.sql",
     "010_intervention_plan_audit.sql",
+    "011_assessment_audit.sql",
 )
 
 # Target suites. DB-backed mutations must be checked against the enforcement
@@ -106,6 +107,7 @@ FULL_SUITE = ("tests/",)
 AI_FEEDBACK_SUITE = ("tests/test_ai_feedback.py",)
 AI_FEEDBACK_RLS_SUITE = ("tests/test_ai_feedback_rls.py",)
 PLAN_AUDIT_DB_SUITE = ("tests/test_intervention_plan_audit_db.py",)
+ASSESSMENT_AUDIT_DB_SUITE = ("tests/test_assessment_audit_db.py",)
 
 
 class Mutation:
@@ -1121,6 +1123,87 @@ MUTATIONS = [
         "    WHERE action = 'intervention_plan.created_from_ai_feedback';\n",
         "",
         PLAN_AUDIT_DB_SUITE,
+        True,
+    ),
+    # =====================================================================
+    # M24 — assessment and assessment result audit trail (migration 011)
+    # =====================================================================
+    Mutation(
+        "M24a",
+        "assessment create no longer writes an audit row",
+        "Every record created through any path leaves an audit row in the "
+        "same transaction.",
+        f"{MIGRATIONS}/011_assessment_audit.sql",
+        "CREATE TRIGGER assessments_audit_insert\n"
+        "AFTER INSERT ON public.assessments\n"
+        "FOR EACH ROW\n"
+        "EXECUTE FUNCTION public.aeos_audit_assessment_record('assessment');\n",
+        "",
+        ASSESSMENT_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M24b",
+        "assessment update no longer writes an audit row",
+        "Every change to a record leaves an audit row naming the member who "
+        "made it.",
+        f"{MIGRATIONS}/011_assessment_audit.sql",
+        "CREATE TRIGGER assessments_audit_update\n"
+        "AFTER UPDATE ON public.assessments\n"
+        "FOR EACH ROW\n"
+        "EXECUTE FUNCTION public.aeos_audit_assessment_record('assessment');\n",
+        "",
+        ASSESSMENT_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M24c",
+        "assessment result create no longer writes an audit row",
+        "Every record created through any path leaves an audit row in the "
+        "same transaction.",
+        f"{MIGRATIONS}/011_assessment_audit.sql",
+        "CREATE TRIGGER assessment_results_audit_insert\n"
+        "AFTER INSERT ON public.assessment_results\n"
+        "FOR EACH ROW\n"
+        "EXECUTE FUNCTION public.aeos_audit_assessment_record('assessment_result');\n",
+        "",
+        ASSESSMENT_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M24d",
+        "assessment result update no longer writes an audit row",
+        "Every change to a record leaves an audit row naming the member who "
+        "made it.",
+        f"{MIGRATIONS}/011_assessment_audit.sql",
+        "CREATE TRIGGER assessment_results_audit_update\n"
+        "AFTER UPDATE ON public.assessment_results\n"
+        "FOR EACH ROW\n"
+        "EXECUTE FUNCTION public.aeos_audit_assessment_record('assessment_result');\n",
+        "",
+        ASSESSMENT_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M24e",
+        "an assessment change is attributed to the author, not the editor",
+        "A change through the data API is attributed to the signed-in member "
+        "who made it, not to whoever created the record.",
+        f"{MIGRATIONS}/011_assessment_audit.sql",
+        "COALESCE(actor_id, NEW.created_by)",
+        "NEW.created_by",
+        ASSESSMENT_AUDIT_DB_SUITE,
+        True,
+    ),
+    Mutation(
+        "M24f",
+        "assessment audit rows copy the whole record",
+        "Audit metadata holds identifiers, column names and enum values, "
+        "never student text or scores.",
+        f"{MIGRATIONS}/011_assessment_audit.sql",
+        "    details := jsonb_build_object('student_id', NEW.student_id);\n",
+        "    details := new_row;\n",
+        ASSESSMENT_AUDIT_DB_SUITE,
         True,
     ),
 ]

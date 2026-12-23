@@ -89,6 +89,7 @@ MIGRATIONS = (
     "008_revoke_maintain_and_anon_function_execute.sql",
     "009_primary_key_defaults.sql",
     "010_intervention_plan_audit.sql",
+    "011_assessment_audit.sql",
 )
 
 # Set in CI to the PostgreSQL major version the job's service runs, so a job
@@ -1469,7 +1470,7 @@ SECURITY_DEFINER_HELPERS = {
     "public.aeos_can_read_ai_feedback_request(uuid, uuid)": (ORG_A, ORG_A),
 }
 
-# SECURITY DEFINER trigger functions from migration 006. PostgreSQL refuses to
+# SECURITY DEFINER trigger functions from migrations 006, 010 and 011. PostgreSQL refuses to
 # call a trigger function directly, so these cannot be probed with SELECT like
 # the helpers above; anon's EXECUTE is checked in the catalog instead.
 SECURITY_DEFINER_TRIGGER_FUNCTIONS = (
@@ -1477,6 +1478,7 @@ SECURITY_DEFINER_TRIGGER_FUNCTIONS = (
     "public.aeos_ai_feedback_request_integrity()",
     "public.aeos_audit_ai_feedback_decision()",
     "public.aeos_audit_ai_feedback_draft()",
+    "public.aeos_audit_assessment_record()",
     "public.aeos_audit_intervention_plan()",
 )
 

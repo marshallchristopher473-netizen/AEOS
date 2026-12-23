@@ -20,7 +20,7 @@ Browser ──► aeos (Vercel, Next.js, root: frontend/)
             aeos-api (Vercel Python function, FastAPI, root: backend/)
               │  service-role key, server side only
               ▼
-            Supabase staging project (migrations 001–010, synthetic seed)
+            Supabase staging project (migrations, synthetic seed)
 ```
 
 The browser only ever holds the Supabase URL and the anon (publishable) key.
@@ -54,7 +54,7 @@ Each step has an owner. "You" means a dashboard action only you can take.
 
 1. **You:** create a new free project named `aeos-staging` (the existing
    `AEOS-MVP` project holds an older, incompatible schema).
-2. **Claude:** apply migrations `001`–`010` in order.
+2. **Claude:** apply every migration in `backend/supabase/migrations/` in order.
    Migration 001 also inserts a sample "Demo District" org and user. No one
    can sign in as that user, because it has no matching auth account.
 3. **You:** Authentication → Users → Add user, with "Auto Confirm User"
@@ -154,7 +154,7 @@ Redeploy `aeos-api` after changing them.
 
 ## Gates still open before real student data
 
-- Plan DELETE is not audited (see `INTERVENTION_PLAN_AUDIT.md`).
+- Plan, assessment and result DELETE is not audited (see `INTERVENTION_PLAN_AUDIT.md`).
 - A signed data-use agreement (FERPA) with the pilot school or district.
 - Hosting and database plans that allow commercial use, with a DPA.
 
@@ -175,7 +175,10 @@ Redeploy `aeos-api` after changing them.
 | 2026-12-23 | 2 `CORS_ALLOWED_ORIGINS` | Not set, so only the default `http://localhost:3000` is allowed; a preflight from another origin returns 400. The site works because its calls go through the same-origin `/api` rewrite | Claude |
 | 2026-12-23 | 3 Frontend `aeos`, commit `17b34d9` | Done: the live bundle holds the staging URL and anon key, and `/api/health` reaches the backend | You (deploy), Claude (check) |
 | 2026-12-23 | 5.1 Teacher signs in | Pass: first real sign-in, then an empty Students list; see below | You |
-| — | 4 AI feedback; 5.2–5.7 | NOT RUN | — |
+| 2026-12-23 | 5.2 Teacher adds a student and an assessment | Pass: both rows are in the pilot organization, created by the teacher. The student has its `student.create` audit row | You (add), Claude (check) |
+| 2026-12-23 | Assessment audit | **Gap found:** the assessment had no audit row. Fixed by migration `011`. That first test assessment stays without one | Claude |
+| — | Migration `011` on staging | NOT RUN | — |
+| — | 4 AI feedback; 5.3–5.7 | NOT RUN | — |
 
 The project reference is left out on purpose: the README forbids committing the
 Supabase URL.

@@ -56,7 +56,7 @@ pip install -r requirements-dev.txt
 # 2. Unmodified baseline — must be green before anything else means anything
 python -m pytest tests/ -q
 
-# 3. Complete M01-M23 mutation contract
+# 3. Complete M01-M24 mutation contract
 python -m tests.security_mutations --json mutation-matrix.json
 
 ```
@@ -75,7 +75,7 @@ its service is not actually 17.
 than a silent skip, because a security test that skips quietly is worse than no
 test: CI stays green while proving nothing.
 
-## The M01–M23 contract
+## The M01–M24 contract
 
 | ID | Security boundary | Mutation | Primary killing test |
 | --- | --- | --- | --- |
@@ -144,6 +144,19 @@ Added with migration 010 ([audit logging record](INTERVENTION_PLAN_AUDIT.md)). E
 | M23d | An approval later rejected cannot become a plan | "later decision exists" check removed from the plan function | `test_an_earlier_approval_cannot_be_used_after_a_later_rejection` |
 | M23e | A rejected decision cannot become a plan | decision-kind and approved-text checks removed from the plan function | `test_database_refuses_unapproved_or_foreign_requests[*-not_approved]` |
 | M23f | One approval yields at most one plan | `audit_logs_one_plan_per_ai_feedback_decision` unique index removed | `test_one_provenance_row_per_decision_is_enforced_by_a_unique_index` |
+
+### M24 — Assessment and assessment result audit trail
+
+Added with migration 011 ([audit logging record](INTERVENTION_PLAN_AUDIT.md)). The killing tests are in `test_assessment_audit_db.py`.
+
+| ID | Security boundary | Mutation | Primary killing test |
+| --- | --- | --- | --- |
+| M24a | Every assessment create leaves an audit row | `assessments_audit_insert` trigger removed | `test_api_assessment_create_writes_one_audit_row` |
+| M24b | Every assessment change leaves an audit row | `assessments_audit_update` trigger removed | `test_data_api_writes_are_audited_with_the_signed_in_actor[assessments]` |
+| M24c | Every result create leaves an audit row | `assessment_results_audit_insert` trigger removed | `test_api_result_create_writes_one_audit_row` |
+| M24d | Every result change leaves an audit row | `assessment_results_audit_update` trigger removed | `test_data_api_writes_are_audited_with_the_signed_in_actor[assessment_results]` |
+| M24e | A change is attributed to who made it | signed-in actor replaced by the record's author | `test_data_api_writes_are_audited_with_the_signed_in_actor[*]` |
+| M24f | Audit rows never hold student text or scores | metadata starts from the whole record | `test_free_text_and_scores_are_named_but_never_copied[*]` |
 
 ### On M18e and M18f
 
