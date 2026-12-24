@@ -1,8 +1,9 @@
 # Intervention plan audit logging (M4)
 
-Status: **implemented and tested on synthetic data.** Plan auditing (migration
-010) is on the staging database. Assessment auditing (migration 011) is not
-applied there yet.
+Status: **implemented and tested on synthetic data.** Migrations 010
+(plans) and 011 (assessments and results) are on the staging database. An
+assessment create has been audited there through the live site; the other events
+have run only in tests.
 
 ## What an audit row is
 
@@ -76,4 +77,3 @@ allows org admins only.
 | Assessment and result audit rows have **no screen** | Admins can read them only through the database read policy; the Audit history section covers plans only. | When a pilot admin needs it |
 | Plan **reads** are not audited | Student reads are audited by the application; plan reads are not yet. | Decide with the pilot's data-use agreement |
 | `audit_logs` rows can still be **deleted** by the service role | Needed for organization offboarding (`ON DELETE CASCADE`) and retention. Clients have no DELETE policy. | Retention policy in M6 |
-| Migration 011 is not on staging | Staging has 001–010. 011 has run only in tests. | Apply it after the pull request merges ([runbook](STAGING_DEPLOY.md)) |

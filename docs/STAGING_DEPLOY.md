@@ -177,7 +177,8 @@ Redeploy `aeos-api` after changing them.
 | 2026-12-23 | 5.1 Teacher signs in | Pass: first real sign-in, then an empty Students list; see below | You |
 | 2026-12-23 | 5.2 Teacher adds a student and an assessment | Pass: both rows are in the pilot organization, created by the teacher. The student has its `student.create` audit row | You (add), Claude (check) |
 | 2026-12-23 | Assessment audit | **Gap found:** the assessment had no audit row. Fixed by migration `011`. That first test assessment stays without one | Claude |
-| — | Migration `011` on staging | NOT RUN | — |
+| 2026-12-23 | Migration `011`, from commit `c534b2b` | Done: function body hash equals the merged file, all 4 triggers enabled, `anon` and `authenticated` cannot execute the function | Claude |
+| 2026-12-24 | Assessment audit, live site | Pass: one new assessment produced exactly one `assessment.create` row at the same timestamp, naming the teacher and the pilot organization, with only `student_id` and `status` in the metadata. Updates and results: NOT RUN on staging | You (add), Claude (check) |
 | — | 4 AI feedback; 5.3–5.7 | NOT RUN | — |
 
 The project reference is left out on purpose: the README forbids committing the
@@ -231,4 +232,5 @@ deployed app.
 | --- | --- | --- |
 | Signed-in users can execute a `SECURITY DEFINER` function: access helpers (`aeos_has_org_access` and similar) | 6 | Intended. The row-level security policies call them, and each answers only about the caller, from `auth.uid()` |
 | Same warning: trigger functions | 5 | Low risk. PostgreSQL refuses to run a trigger function outside a trigger. Revoking the unused grant would be a tidy follow-up |
+| Leaked password protection is off (new when re-checked after `011`; not caused by it) | 1 | Acceptable for synthetic accounts. Turn it on before real users sign in |
 | `set_updated_at` has no fixed `search_path` | 1 | Low risk. It is not `SECURITY DEFINER` and only sets a timestamp. Follow-up migration |
