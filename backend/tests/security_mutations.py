@@ -79,6 +79,7 @@ MIGRATION_FILES = (
     "009_primary_key_defaults.sql",
     "010_intervention_plan_audit.sql",
     "011_assessment_audit.sql",
+    "012_result_checks_and_delete_audit.sql",
 )
 
 # Target suites. DB-backed mutations must be checked against the enforcement
@@ -108,6 +109,7 @@ AI_FEEDBACK_SUITE = ("tests/test_ai_feedback.py",)
 AI_FEEDBACK_RLS_SUITE = ("tests/test_ai_feedback_rls.py",)
 PLAN_AUDIT_DB_SUITE = ("tests/test_intervention_plan_audit_db.py",)
 ASSESSMENT_AUDIT_DB_SUITE = ("tests/test_assessment_audit_db.py",)
+DELETE_AUDIT_DB_SUITE = ("tests/test_delete_and_student_audit_db.py",)
 
 
 class Mutation:
@@ -1206,6 +1208,111 @@ MUTATIONS = [
         ASSESSMENT_AUDIT_DB_SUITE,
         True,
     ),
+    # =====================================================================
+    # M25 — result values, delete audit and student audit (migration 012)
+    # =====================================================================
+    *[
+        Mutation(
+            f"M25{letter}",
+            name,
+            boundary,
+            f"{MIGRATIONS}/012_result_checks_and_delete_audit.sql",
+            old,
+            new,
+            DELETE_AUDIT_DB_SUITE,
+            True,
+        )
+        for letter, name, boundary, old, new in (
+            (
+                "a", "a result score outside its range is stored",
+                "The database holds the score rules the API applies.",
+                "CHECK (score >= 0 AND score <= 9999.99)", "CHECK (TRUE)",
+            ),
+            (
+                "b", "a result maximum outside its range is stored",
+                "The database holds the maximum rules the API applies.",
+                "CHECK (max_score >= 0.01 AND max_score <= 9999.99)", "CHECK (TRUE)",
+            ),
+            (
+                "c", "a result score above its maximum is stored",
+                "A score never exceeds its maximum.",
+                "CHECK (score <= max_score)", "CHECK (TRUE)",
+            ),
+            (
+                "d", "a result takes any text as status",
+                "Result status is one of the API's four values.",
+                "CHECK (status IN ('draft', 'submitted', 'in_review', 'complete'))",
+                "CHECK (TRUE)",
+            ),
+            (
+                "e", "a direct student insert is not audited",
+                "A student written through the data API leaves an audit row.",
+                "CREATE TRIGGER students_audit_insert\n"
+                "AFTER INSERT ON public.students\n"
+                "FOR EACH ROW\n"
+                "EXECUTE FUNCTION public.aeos_audit_student();\n", "",
+            ),
+            (
+                "f", "a student change is not audited",
+                "Every change to a student leaves an audit row.",
+                "CREATE TRIGGER students_audit_update\n"
+                "AFTER UPDATE ON public.students\n"
+                "FOR EACH ROW\n"
+                "EXECUTE FUNCTION public.aeos_audit_student();\n", "",
+            ),
+            (
+                "g", "a student change is attributed to the author",
+                "A change is attributed to the member who made it.",
+                "COALESCE(actor_id, NEW.created_by),", "NEW.created_by,",
+            ),
+            (
+                "h", "a delete is attributed to the author",
+                "A delete is attributed to the member who made it.",
+                "entity || '.delete', COALESCE(actor_id, named_user),",
+                "entity || '.delete', named_user,",
+            ),
+            (
+                "i", "delete audit rows copy the whole record",
+                "Delete metadata holds identifiers, never student text.",
+                ")) || jsonb_build_object('actor_resolved', actor_id IS NOT NULL)",
+                ")) || old_row || jsonb_build_object('actor_resolved', actor_id IS NOT NULL)",
+            ),
+            (
+                "j", "delete audit blocks organization offboarding",
+                "Removing an organization still succeeds.",
+                "    IF org_id IS NULL\n"
+                "       OR NOT EXISTS (SELECT 1 FROM public.organizations WHERE id = org_id) THEN\n",
+                "    IF org_id IS NULL THEN\n",
+            ),
+        )
+    ],
+    *[
+        Mutation(
+            f"M26{letter}",
+            f"a delete from {table} is not audited",
+            "Every deleted record leaves an audit row, cascades included.",
+            f"{MIGRATIONS}/012_result_checks_and_delete_audit.sql",
+            f"CREATE TRIGGER {table}_audit_delete\n"
+            f"AFTER DELETE ON public.{table}\n"
+            f"FOR EACH ROW EXECUTE FUNCTION public.aeos_audit_record_delete('{entity}');\n",
+            "",
+            DELETE_AUDIT_DB_SUITE,
+            True,
+        )
+        for letter, table, entity in (
+            ("a", "schools", "school"),
+            ("b", "students", "student"),
+            ("c", "assessments", "assessment"),
+            ("d", "assessment_results", "assessment_result"),
+            ("e", "ai_recommendations", "ai_recommendation"),
+            ("f", "intervention_plans", "intervention_plan"),
+            ("g", "intervention_actions", "intervention_action"),
+            ("h", "progress_events", "progress_event"),
+            ("i", "ai_feedback_requests", "ai_feedback_request"),
+            ("j", "ai_feedback_drafts", "ai_feedback_draft"),
+            ("k", "ai_feedback_decisions", "ai_feedback_decision"),
+        )
+    ],
 ]
 
 
