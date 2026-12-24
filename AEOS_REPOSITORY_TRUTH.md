@@ -32,7 +32,7 @@ Codespace.
 | Frontend | Next.js app in `frontend/src/app/`, shared API/auth helpers in `frontend/src/lib/`, and six JavaScript/Python test files in `frontend/tests/`. |
 | Backend tests | `backend/tests/` contains 24 `test_*.py` modules, including auth, authorization, route authentication, RLS enforcement, assessments, student, result, intervention, and AI-feedback coverage. |
 | CI | `.github/workflows/p0-backend-tests.yml` defines backend, frontend, and PostgreSQL 16/17 RLS/mutation jobs. Despite its filename, the current workflow is not backend-only. |
-| ELA pilot/evaluation | `ela-pilot/` is a separate Next.js/SQLite application with its own tests. No Grade 6–8 ELA evaluation/experiment harness path was found in the repository inventory. Its relationship to the active authenticated AEOS workflow is not established here. |
+| ELA pilot/evaluation | (Removed after this inventory: it had no authentication. See git history.) `ela-pilot/` was a separate Next.js/SQLite application with its own tests. No Grade 6–8 ELA evaluation/experiment harness path was found in the repository inventory. Its relationship to the active authenticated AEOS workflow is not established here. |
 | Environment documentation | `backend/.env.example`, `frontend/.env.example`, and the local-development and sign-in sections of `README.md`. Backend secrets are documented as server-side; the frontend example identifies only public Supabase settings. |
 
 ## Launch-critical status
