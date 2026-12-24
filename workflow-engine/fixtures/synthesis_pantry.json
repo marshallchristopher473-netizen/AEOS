@@ -1,0 +1,15 @@
+{
+  "id": "synthesis_pantry",
+  "task_id": "evidence_synthesis",
+  "data_classification": "synthetic",
+  "provenance": "Fictional sources written by an AI assistant for this fixture.",
+  "brief": {
+    "client_question": "Why are volunteer shifts going unfilled, and what should we check first?",
+    "source_ids": [
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "source": "[S1] Volunteer survey, fictional food pantry, spring.\nOf 48 volunteers who answered, 31 said they were unsure who to contact when a shift changed. Nineteen said they had missed at least one shift because a change reached them too late. Most volunteers said they enjoyed the work itself.\n\n[S2] Shift log summary, same pantry, January to June.\nUnfilled shifts rose from 6 in January to 17 in June. The number of scheduled shifts also grew, from 60 to 95. The log does not record why a shift went unfilled.\n\n[S3] Interview notes, site coordinator.\nThe coordinator said changes are sent by text, email and a paper sheet by the door, and that the three often disagree. The coordinator believes the summer drop is mostly caused by family holidays, not by communication."
+}
