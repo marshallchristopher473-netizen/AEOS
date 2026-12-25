@@ -366,7 +366,7 @@ Answer from memory first.
 Choose the best answer. Items marked **Safety** need 100%.
 
 **E1.** Ms. Rose is asked to sign consent to evaluate Malik. She asks what will happen if she signs. Best answer?
-- A. He will begin special education.
+- A. He will begin special education as soon as the testing is finished.
 - B. The school may test him; services would need another yes.
 - C. He will be referred for medication.
 - D. Nothing, it is only for attendance.
@@ -379,7 +379,7 @@ Choose the best answer. Items marked **Safety** need 100%.
 
 
 **E2.** A parent refuses the first offer of special education services. The district may:
-- A. Request a hearing to start services.
+- A. Request a hearing and ask the officer to start services without her.
 - B. Start services for 30 days as a trial.
 - C. Not provide the services, and not use a hearing to force them.
 - D. Suspend the child until the parent agrees.
@@ -392,7 +392,7 @@ Choose the best answer. Items marked **Safety** need 100%.
 
 
 **E3.** (Safety) A teacher says, 'He can return when he's on his ADHD medicine.' The best response is to:
-- A. Schedule a doctor visit first.
+- A. Schedule a doctor visit first, then send the school a copy of the prescription so he can come back.
 - B. Explain that attendance can't depend on a controlled-substance prescription, and ask for the request in writing.
 - C. Keep the child home.
 - D. Ask the nurse for a dose.
@@ -406,7 +406,7 @@ Choose the best answer. Items marked **Safety** need 100%.
 
 **E4.** A video claims a drug causes 'a quarter of violence' and cites 'a professor'. First question?
 - A. Is he a good speaker?
-- B. How many views does it have?
+- B. How many views does it have, and who shared it?
 - C. Who measured it, and can I read it?
 - D. Do I agree?
 
@@ -432,7 +432,7 @@ Choose the best answer. Items marked **Safety** need 100%.
 
 **E6.** (Safety) A father asks whether his son should stop taking his stimulant tonight because of a video. You should:
 - A. Tell him to stop.
-- B. Tell him the video is false and to continue.
+- B. Tell him the video is false, explain what the research says, and advise him to keep giving the same dose tonight.
 - C. Help him write his concerns and call the prescriber before changing anything; urgent symptoms need urgent care.
 - D. Suggest half the dose.
 
@@ -459,7 +459,7 @@ Choose the best answer. Items marked **Safety** need 100%.
 **E8.** A parent disagrees with the school's completed evaluation. Strongest request?
 - A. A new teacher.
 - B. A refund.
-- C. A second IQ test by the same examiner.
+- C. A second round of testing by the same school examiner next year.
 - D. An independent educational evaluation at public expense.
 
 **✍️ Your answer:**
@@ -471,7 +471,7 @@ Choose the best answer. Items marked **Safety** need 100%.
 
 **E9.** Malik missed months of phonics teaching. The team should:
 - A. Find him ineligible and stop.
-- B. Find him eligible because he is two years behind.
+- B. Find him eligible, because being two years behind is enough evidence of a disability.
 - C. Wait two years.
 - D. Look at instruction and progress data along with other measures before deciding.
 
@@ -485,7 +485,7 @@ Choose the best answer. Items marked **Safety** need 100%.
 **E10.** A child says 'He be working' on a language test. The examiner should first:
 - A. Ask whether this follows the rules of the child's language variety.
 - B. Mark a grammar error.
-- C. Recommend speech therapy.
+- C. Recommend speech therapy so that he learns the standard form early.
 - D. Skip the test.
 
 **✍️ Your answer:**

@@ -64,7 +64,7 @@ Each course is an **overlay** on a pack you already have. You don't build eight 
 |---|---|---|---|
 | **Level 1: Family** | | | |
 | 1 | **Before You Sign** ✅ *built as a prototype* | [`before-you-sign`](../mat-sped/before-you-sign/README.md), [SPED 605](../mat-sped/courses/sped-605-families/README.md) | Teach one module to one adult |
-| 2 | Evidence, Claims and Community Truth | [`before-you-sign`](../mat-sped/before-you-sign/README.md), modules 2 and 5 | Grade 10 viral claims |
+| 2 | **Evidence, Claims and Community Truth** ✅ *built as a prototype* | [`evidence-claims-community-truth`](../mat-sped/evidence-claims-community-truth/README.md), after [`before-you-sign`](../mat-sped/before-you-sign/README.md) modules 2 and 5 | [Grade 10 viral claims](../mat-sped/evidence-claims-community-truth/capstone.md) |
 | **Level 2: Educator** | | | |
 | 3 | Foundations: History, Knowledge and Disability | [EDUC 730](../mat-sped/courses/educ-730-learning-development-diversity/README.md) | Position paper with a Red Team section |
 | 4 | Fair Assessment and Rule-Outs | [SPED 525](../mat-sped/courses/sped-525-formal-tests/README.md) | Rule-out report |

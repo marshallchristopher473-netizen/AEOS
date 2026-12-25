@@ -30,6 +30,7 @@
 | **Family guide** | Parents | [family-guide.html](family-guide.html): open in any browser; stores nothing |
 | **Course pack** | You | [before-you-sign](../mat-sped/before-you-sign/README.md): notes, slides, cards, workbook |
 | **Session kit** | Facilitators | [06](06-facilitator-and-pilot.md) |
+| **Course 2 pack** | You | [evidence-claims-community-truth](../mat-sped/evidence-claims-community-truth/README.md): grade viral claims, with a 10-claim [capstone](../mat-sped/evidence-claims-community-truth/capstone.md) |
 
 ## Progress gates
 
@@ -40,6 +41,6 @@
 - [ ] First pilot, 8–15 adults
 - [ ] Second facilitator gets the same result
 - [ ] First paid pilot
-- [ ] Course 2
+- [ ] Course 2 taught to anyone (the pack was built early, on 2026-12-25, and is untested)
 
 **BLOCKED:** public sessions (needs reviewers) · any "certificate" (needs reviewers and results) · any feature that stores family data (needs the P0 security gate, Issue #1) · any claim that it "works" (needs a pilot).
