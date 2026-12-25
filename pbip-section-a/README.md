@@ -8,9 +8,8 @@ deadline pressure from believing they are further along than they are — so the
 one thing it must never do is let a status read **Verified** when the thing that
 status asserts is not actually backed by recorded state.
 
-Same premise as [`ela-pilot/`](../ela-pilot): the software's role is to keep a
-human honest, and every claim it displays has to be derived from evidence it
-actually holds.
+The premise: the software's role is to keep a human honest, and every claim it
+displays has to be derived from evidence it actually holds.
 
 ---
 

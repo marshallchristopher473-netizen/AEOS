@@ -33,6 +33,18 @@ def test_reachable_database_is_healthy(public_client, monkeypatch):
     assert response.json() == {"status": "ok", "database": "connected"}
 
 
+def test_missing_schema_points_only_to_the_migrations(public_client, monkeypatch):
+    """The migrations are the only schema with row-level security, so they are
+    the only thing an operator may be told to apply."""
+    error = Exception('relation "public.organizations" does not exist')
+    monkeypatch.setattr(health, "get_supabase_client", lambda: _Probe(error))
+
+    detail = public_client.get("/health").json()["detail"]
+
+    assert "backend/supabase/migrations/" in detail
+    assert ".sql" not in detail
+
+
 def test_unconfigured_database_is_503(public_client, monkeypatch):
     def unconfigured():
         raise RuntimeError("Supabase URL and anon key must be configured")
