@@ -4,7 +4,7 @@
 **Method:** same as Part 1. Each claim gets its strongest case for, its strongest case against, then a check against the best source found. Audited 2026-12-25.
 
 > **What this is.** An audit of *claims*, not of a person. It is not legal, medical or mental health advice.
-> **Known limits.** The transcript is machine-captioned. Two hosts also speak, and their claims are marked *host*. Rows marked *Unverified* stay open.
+> **Known limits.** The transcript is machine-captioned. Two hosts also speak, and their claims are marked *host*. Rows marked *Unverified* stay open. Most sources were read as abstracts or search excerpts, not full papers, so open the link before you teach or publish a figure.
 >
 > **If you or someone you know is thinking about suicide:** call or text **988** (U.S., free, 24 hours). The interview raises suicide and gives no number, so this page does.
 
