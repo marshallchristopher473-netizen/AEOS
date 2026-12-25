@@ -77,6 +77,8 @@ Every pack in `courses/<course>/` and `praxis-5355/` has the same shape.
 | Mini 2028 | SPED 605 Working with Families | [courses/sped-605-families](courses/sped-605-families/README.md) |
 | Spring 2028 | SPED 648/649 Literacy II | [courses/sped-649-literacy-2](courses/sped-649-literacy-2/README.md) |
 | Licensure | Praxis 5355 Special Education: Foundational Knowledge | [praxis-5355](praxis-5355/README.md) |
+| Extra (not a Towson course) | Before You Sign: African-Centered Special Education, Level 1 | [before-you-sign](before-you-sign/README.md) |
+| Extra (not a Towson course) | Evidence, Claims and Community Truth: African-Centered Special Education, Level 1 | [evidence-claims-community-truth](evidence-claims-community-truth/README.md) |
 
 The program's Spring 2027 track course is SPED 632 (Infant/Primary & Elementary) **or** SPED 601 (Secondary). You are on the **Secondary** track, so this folder includes SPED 601 only. Content on assessing culturally and linguistically diverse students is still covered in the Praxis 5355 pack (Category III) and SPED 525.
 

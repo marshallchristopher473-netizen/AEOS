@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before you sign</title>
+<meta name="claude:search" content="A guide for Black families deciding whether to agree to a special education evaluation. Open four doors to see what each signature does, pick your situation to get questions and a letter to copy, and grade common claims against the evidence. Bright marigold page with four coloured doors. Special education rights guide, IEP decision helper.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1f0d1b);--ink:light-dark(#2b0f24,#fff1dc);--field:light-dark(#f7b52c,#4a1638);--fieldink:light-dark(#2b0f24,#fff1dc);--panel:light-dark(#ffffff,#32152b);--line:light-dark(#d9c7b0,#6d4461);--berry:light-dark(#8a1c4a,#ff9dbf);--fill:#8a1c4a;--teal:light-dark(#0b655d,#6fdccd);--soft:light-dark(#ffe9bd,#43203a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1100px;margin-inline:auto}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}h2{font-size:clamp(26px,4vw,36px);font-weight:800}h3{font-size:20px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--teal);text-underline-offset:3px}
+.hero{background:var(--field);color:var(--fieldink)}
+.hero a{color:inherit}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,22px);margin-top:22px;border-bottom:10px solid var(--fieldink)}
+.door{appearance:none;border:0;font:inherit;cursor:pointer;color:#fff;height:clamp(210px,30vw,300px);border-radius:10px 10px 0 0;padding:16px 14px;text-align:left;position:relative;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 5px #0003,inset 0 0 0 11px #ffffff22}
+.door b{font-size:clamp(15px,2vw,22px);line-height:1.12;overflow-wrap:break-word;hyphens:auto}
+.door i{position:absolute;right:16px;top:54%;width:15px;height:15px;border-radius:50%;background:#ffe08a;box-shadow:0 2px 0 #0005}
+.door span{font-size:14px;padding-right:10px}
+.door[aria-pressed=true]{outline:5px solid var(--fieldink);outline-offset:3px}
+.d0{background:#0b655d}.d1{background:#2746ad}.d2{background:#8a1c4a}.d3{background:#a23a10}
+.tell{padding-top:20px;min-height:9em}.tell h2{font-size:24px}
+.note{background:var(--soft);padding:14px 16px;border-radius:8px;font-size:16px}
+fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:700;font-size:20px;margin-bottom:10px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.opts label{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 14px;background:var(--panel);border:2px solid var(--line);border-radius:8px;cursor:pointer;line-height:1.3}
+.opts label:has(:checked){border-color:var(--berry);background:var(--soft);font-weight:500}
+input{width:20px;height:20px;accent-color:#8a1c4a;flex:none;margin:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.plan{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+li{margin-bottom:.55em}ol,ul{padding-left:1.3em;margin-top:0}
+.letter{white-space:pre-wrap;background:var(--soft);padding:18px;border-radius:8px;font-size:16px;margin:0 0 12px}
+.btn{appearance:none;font:inherit;font-weight:700;background:var(--fill);color:#fff;border:0;border-radius:8px;min-height:48px;padding:10px 20px;cursor:pointer}
+.src{font-size:14px}
+details{border-top:2px solid var(--line);padding:4px 0}details:last-of-type{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;min-height:52px;padding:12px 0;font-weight:500;font-size:18px}
+.v{display:inline-block;font-weight:700;color:var(--berry)}
+.foot{background:var(--field);color:var(--fieldink)}.foot a{color:inherit}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{height:138px}.door i{top:44%}}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>Before you sign</h1>
+<p>Someone wants to test your child, or you think someone should. There are four doors. <strong>Opening one does not open the next.</strong> Tap a door to see what your yes means.</p>
+<div class="doors" id="doors"></div>
+<div class="tell" id="tell" aria-live="polite"></div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+<p class="note"><strong>Draft, not yet reviewed by a lawyer or a parent center.</strong> This is general information, not legal or medical advice. It covers U.S. public schools. It asks for no names and saves nothing about you.</p>
+<h2>Make your plan</h2>
+<form id="f">
+<fieldset><legend>What is happening right now?</legend><div class="opts" id="sit"></div></fieldset>
+<fieldset><legend>What worries you? Pick any.</legend><div class="opts" id="wor"></div></fieldset>
+<fieldset><legend>Where is the school?</legend><div class="opts">
+<label><input type="radio" name="st" id="st-md" value="md" checked>Maryland</label>
+<label><input type="radio" name="st" id="st-ot" value="ot">Another state</label></div></fieldset>
+</form></div></section>
+
+<section class="band plan"><div class="in" id="plan" aria-live="polite"></div></section>
+
+<section class="band"><div class="in">
+<h2>Heard this online? Check it.</h2>
+<p>Some of these come from real harm done to Black families. The history can be true and the claim still be wrong.</p>
+<div id="claims"></div></div></section>
+</main>
+
+<footer class="band foot"><div class="in">
+<h2>Talk to a person, free</h2>
+<p><strong>Maryland:</strong> The Parents’ Place of Maryland, 1-800-394-5694. Disability Rights Maryland (legal), 1-800-233-7201.<br>
+<strong>Any state:</strong> <a href="https://www.parentcenterhub.org/find-your-center/">find your parent center</a>.<br>
+<strong>Medicine questions:</strong> your child’s own doctor.<br>
+<strong>Danger right now:</strong> 911. <strong>Thoughts of suicide:</strong> call or text 988.</p>
+<p>Law and phone numbers checked December 25, 2026. Rules change, so confirm before you rely on a deadline.</p>
+</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),C='https://www.law.cornell.edu/cfr/text/34/',law=n=>`<a href="${C}${n}">34 CFR ${n}</a>`;
+const doors=[
+["Evaluation","Can we test?","Your yes means testing only. It is not a yes to special education. You can ask which tests, why, and who gives them before you answer. If you say no, a public school may ask a hearing officer to allow the testing, but it doesn’t have to.",law('300.300')],
+["Eligibility","Does my child qualify?","A team decides, and you are on the team. A child can’t be found eligible if the main reason is that nobody taught them reading or math properly. If you disagree with the school’s testing, you can ask for an outside evaluation at public expense.",law('300.306')+', '+law('300.502')],
+["Services","Do we start help?","This needs a separate yes from you. If you say no, the school can’t take you to a hearing to force services. You can also change your mind later, in writing. Saying no means your child goes without that help.",law('300.300')],
+["Medication","Does my child take medicine?","Never the school’s decision. This is between you, your child and a doctor. School staff may not require a prescription for a controlled medicine, such as a stimulant for ADHD, for your child to attend, be tested or get services.",law('300.174')]];
+const sits=[
+["test","The school wants to test my child"],["ask","I think my child needs help and nobody has offered"],["dis","Testing is done and I disagree with it"],["svc","They want me to agree to start services"],["early","My child is under 5 and I’m worried"],["disc","My child keeps getting suspended or sent home"]];
+const wors=[
+["med","They will push medication","Please confirm in writing that school, testing and services do not depend on my child taking medication."],
+["teach","It’s bad teaching, not a disability","What reading and math instruction has my child had, and what does the progress data show? How will you rule out lack of teaching?"],
+["bias","The tests are biased","How were these tests chosen so they are not racially or culturally biased, and do they fit how my child speaks at home?"],
+["label","A label will follow my child","What else could explain this? What will you rule out before naming a disability?"],
+["sep","They will be put in a separate room","What support would it take to serve my child in the regular classroom first?"],
+["priv","Everyone will know","Who will see this report, and how do I get a copy before the meeting?"]];
+const md={k:()=>$('st-md').checked};
+const P={
+test:{t:"You can say yes on your terms",w:"Signing this form allows testing. Nothing else starts.",
+do:["Don’t sign at the table if you aren’t ready. Take the form home.","Ask for the written notice: which tests, why, and what the school already tried.","Send your questions with your answer. Keep a copy with the date."],
+l:"I am responding to your request to evaluate my child.\n\nI consent to the evaluation only. I am not consenting to special education services. I will decide about services after I have read the results.",
+c:"Saying no is your right. Know the cost first: if you don’t allow testing, your child may lose special education discipline protections later. ("+law('300.534')+")"},
+ask:{t:"Ask in writing, today",w:"You don’t have to wait for the school. A parent can ask for an evaluation at any time.",
+do:["Send a short letter or email to the principal and the special education office.","Say what you see: reading, attention, behavior, speech.","The school must either ask for your consent or explain its no in writing."],
+l:"I am requesting a full evaluation of my child for special education in all areas of suspected disability.\n\nI am concerned because: ________________________________\n\nIf you refuse, please send me written notice with your reasons.",
+c:"“Let’s try interventions first” should not be used to delay an evaluation when a disability is suspected. ("+law('300.301')+", "+law('300.503')+")"},
+dis:{t:"Ask for an outside evaluation",w:"You can disagree with the school’s testing and ask for an independent one at public expense.",
+do:["Get the full report, not only the summary.","Write that you disagree and want an independent educational evaluation.","The school must agree to pay or ask for a hearing to defend its own testing."],
+l:"I disagree with the school’s evaluation of my child.\n\nI am requesting an independent educational evaluation at public expense. Please send me your criteria and a list of evaluators, and reply without unnecessary delay.",
+c:"You get one publicly paid outside evaluation each time the school evaluates and you disagree. If a hearing officer sides with the school, you can still get one at your own cost. ("+law('300.502')+")"},
+svc:{t:"This is a separate yes",w:"Your yes to testing did not cover this. Services start only if you agree.",
+do:["Read the draft plan at home. Circle anything unclear.","Ask: what help, how many minutes, given by whom, and where?","Ask how you will know in 9 weeks if it’s working."],
+l:"I have received the proposed plan for my child.\n\nBefore I decide about services, please tell me in writing: what help my child will get, how many minutes each week, who will provide it, where, and how progress will be measured and shared with me.",
+c:"If you refuse services, the school is not responsible for providing them. You can say yes later. ("+law('300.300')+")"},
+early:{t:"Don’t wait",w:"Under 3, ask for early intervention. From 3 to 5, ask your public school district. You don’t need a diagnosis to ask.",
+do:["Write down what you see, with dates. Lost words or not answering to their name are important.","Tell your child’s doctor and ask for a developmental screening today.","Contact early intervention or the district yourself. You don’t have to wait for a referral."],
+l:"I am worried about my child’s development and I am asking for an evaluation.\n\nMy child is _____ months old. I have noticed: ________________________________\n\nPlease tell me the next step and the date it will happen.",
+c:"By age 2, an autism diagnosis by an experienced professional can be considered very reliable. (<a href='https://www.cdc.gov/autism/hcp/diagnosis/screening.html'>CDC</a>) In one study, Black children were diagnosed more than three years after parents first raised concerns. (<a href='https://doi.org/10.1542/peds.2019-3629'>Constantino, 2020</a>)"},
+disc:{t:"Put your concern in writing now",w:"If your child might have a disability, a written concern sent before the next incident can bring extra protection.",
+do:["Email the principal and a teacher today. Say you think a disability may be affecting behavior.","Ask for an evaluation in the same email.","Keep a list of every removal, including “come pick him up” calls."],
+l:"My child has been removed from class or school several times. I believe a disability may be affecting my child’s behavior and learning.\n\nI am requesting a full special education evaluation, including behavior. Please send me a record of every removal this year, including early pickups.",
+c:"This protection can be lost if a parent has not allowed an evaluation or has refused services. ("+law('300.534')+") If your child faces expulsion or a long suspension, call a parent center or lawyer this week."}};
+const claims=[
+["“ADHD testing just means they drug your child.”","Not supported","Testing and medicine are separate decisions. For ages 4 and 5, the national guideline recommends parent training and classroom support first.","https://publications.aap.org/pediatrics/article/144/4/e20192528/81590","AAP guideline"],
+["“You can’t know a child is autistic at two.”","Not supported","For autism, a diagnosis by an experienced professional at age 2 is considered very reliable. For ADHD or a learning disability, two is too young.","https://www.cdc.gov/autism/hcp/diagnosis/screening.html","CDC"],
+["“They misread our children.”","Supported","Black youth are more likely to be labeled with conduct problems and less likely to be recognized as having ADHD. Errors go both ways: wrong labels and missed needs.","https://consensus.app/papers/details/w:4c56ca66-c10f-4617-a46b-4609e9e166c6/?utm_source=claude_desktop","Fadus, 2019"],
+["“The MMR shot causes autism in Black boys.”","Not supported","A study of 657,461 children found no increased risk. The paper that claimed a higher risk for Black boys was retracted. A CDC web page was changed in 2025 to question this, but it still notes that major reviews found no MMR link. Bring your questions to your child’s doctor.","https://doi.org/10.7326/m18-2101","Hviid, 2019"],
+["“ADHD medicine has real side effects.”","Supported","Appetite, sleep, mood and growth can be affected, and serious mental effects are rare but possible. Ask how each will be tracked, and what would make you stop. In 2025 the FDA warned that children under 6 on long-acting stimulants lose more weight, and the benefit may not outweigh the risk. No good evidence was found for brain-cell death or infertility.","https://www.fda.gov/drugs/drug-safety-and-availability/fda-requires-expanded-labeling-about-weight-loss-risk-patients-younger-6-years-taking-extended","FDA, 2025"],
+["“It might be the teaching, not my child.”","Supported","Federal law says a child can’t be found eligible if the main reason is lack of proper teaching in reading or math. Ask how the team ruled it out.",C+"300.306","34 CFR 300.306"]];
+let open=0,copyText='';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const draw=()=>{
+ $('doors').innerHTML=doors.map((d,i)=>`<button type="button" class="door d${i}" id="door${i}" aria-pressed="${i===open}"><b>${d[0]}</b><i></i><span>${d[1]}</span></button>`).join('');
+ const d=doors[open];$('tell').innerHTML=`<h2>${d[0]}</h2><p>${d[2]}</p><p class="src">Source: ${d[3]}</p>`};
+$('doors').addEventListener('click',e=>{const b=e.target.closest('.door');if(b){open=+b.id.slice(4);draw();$('door'+open).focus()}});
+$('sit').innerHTML=sits.map((s,i)=>`<label><input type="radio" name="sit" id="s-${s[0]}" value="${s[0]}" ${i?'':'checked'}>${s[1]}</label>`).join('');
+$('wor').innerHTML=wors.map(s=>`<label><input type="checkbox" id="w-${s[0]}">${s[1]}</label>`).join('');
+const plan=()=>{
+ const p=P[document.querySelector('[name=sit]:checked').value],w=wors.filter(x=>$('w-'+x[0]).checked),q=w.map(x=>x[2]);
+ copyText="Date: ____________\n\nTo: ____________\nAbout my child: ____________\n\n"+p.l+(q.length?"\n\nPlease also answer these questions in writing:\n"+q.map((x,i)=>(i+1)+". "+x).join("\n"):"")+"\n\nPlease reply to me in writing.\n\nThank you,\n____________";
+ const key=document.querySelector('[name=sit]:checked').value;
+ const dl=md.k()?({early:"Maryland: under 3, ask for Infants and Toddlers. From age 3, ask your school system’s special education office.",svc:"Maryland: documents the team will discuss should reach you at least 5 business days before the meeting.",dis:"Maryland: ask your school system for its written rules on independent evaluations."}[key]||"Maryland: the evaluation must be finished within 60 days of your written consent <strong>and</strong> within 90 days of a written referral. (<a href='https://regs.maryland.gov/us/md/exec/comar/13A.05.01.06'>COMAR 13A.05.01.06</a>)"):"Your state may set its own deadlines. The federal default for an evaluation is 60 days from your consent. Your parent center can tell you your state’s rule.";
+ $('plan').innerHTML=`<h2>${p.t}</h2><p>${p.w}</p><div class="two"><div><h3>Do this</h3><ol>${p.do.map(x=>`<li>${x}</li>`).join('')}</ol><h3>Deadlines</h3><p>${dl}</p><h3>Know this first</h3><p>${p.c}</p></div><div><h3>Your letter</h3><div class="letter" id="let">${esc(copyText)}</div><button type="button" class="btn" id="copy">Copy letter</button> <span id="ok" role="status"></span></div></div>`;
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(copyText);$('ok').textContent='Copied. Paste it into an email.'}catch{const r=document.createRange();r.selectNodeContents($('let'));getSelection().removeAllRanges();getSelection().addRange(r);$('ok').textContent='Selected. Press copy on your device.'}}};
+$('f').addEventListener('change',plan);$('f').addEventListener('submit',e=>e.preventDefault());
+$('claims').innerHTML=claims.map(c=>`<details><summary>${c[0]}</summary><p><span class="v">${c[1]}.</span> ${c[2]} <a href="${c[3]}">${c[4]}</a></p></details>`).join('');
+const ids=()=>[...document.querySelectorAll('#f input')];
+const start=d=>{if(d&&d.on){ids().forEach(e=>e.checked=d.on.includes(e.id));open=d.open||0}draw();plan()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({on:ids().filter(e=>e.checked).map(e=>e.id),open}));
+h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
