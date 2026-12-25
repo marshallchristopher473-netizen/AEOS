@@ -2,6 +2,7 @@
 
 **Source:** "Dr. Umar Gives School Update, Talks Black Unity & Dating," HOT 97 (Mornings with Mero), published 2026-12-07, <https://youtu.be/x6raEWn0x9o>.
 **Method:** every checkable claim was pulled from an auto-generated transcript, tied to its timestamp, argued from both sides, then checked against primary sources. Audited 2026-12-25.
+**This page covers the first half.** The second half (suicide, therapy, counselors, "untrainable" youth, AI, Haiti) is in [Part 2](01b-claim-audit-part-2.md).
 
 > **What this is.** An audit of *claims*, not of a person. It is not legal or medical advice.
 > **Known limits.** The transcript is machine-captioned. Rows marked *Unverified* or *Anecdote* stay open.
@@ -221,4 +222,4 @@ Evidence tags: `[E]` replicated research · `[Em]` emerging · `[L]` law · `[X]
 | **Biological essentialism** | Testosterone, melanin | Reject explanations that make race or sex the cause without a tested mechanism |
 | **Exit advice with no replacement** | "Refuse it" | Never remove a support without naming the next step |
 
-Next: [02 · Gap analysis](02-gap-analysis.md)
+Next: [01b · Claim audit, Part 2](01b-claim-audit-part-2.md)

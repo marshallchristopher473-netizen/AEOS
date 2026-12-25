@@ -19,6 +19,19 @@ Ranked by harm to a child if the gap stays open (my judgment, `[I]`).
 
 Gap 7 is the deepest. If "special education" only ever means *trap*, a child who truly is disabled hears that they are the trap. An African-centered discipline has to fight false labels **and** honor real disability.
 
+### Four more gaps from Part 2 of the interview
+
+Added after [auditing the second half](01b-claim-audit-part-2.md). Same ranking rule: harm to a child if the gap stays open (`[I]`).
+
+| Rank | Gap | What was said | What a scholar would add | Harm if left open |
+|---|---|---|---|---|
+| A | **Giving-up gap** | "The untrainable criminal mind is a real thing" | About 91.5% of teens convicted of serious crimes cut back within three years | Adults stop teaching a child |
+| B | **Crisis-help gap** | Black suicide is rising | The accurate youth numbers, plus **988**, which the interview never mentions | A family in danger has no next step |
+| C | **Look-alike gap** | "It ain't ADHD," it's depression | Check for both; about 11% of youth with ADHD also have depression | One wrong label replaces another |
+| D | **School-door gap** | "Never" use the school counselor | Four questions about license, privacy, reporting and records | A child with no other access gets nobody |
+
+**What this changes:** nothing in the build order. A, B and D are candidate topics for the 10 parent interviews. Ask before building.
+
 ## 2. The over- versus under-identification debate
 
 This is the central argument in the field. The interview takes one side without saying there are two.

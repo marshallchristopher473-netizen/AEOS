@@ -7,7 +7,7 @@
 
 ## The 60-second version
 
-1. **The audit.** Of 18 special-education and vaccine claims, 2 hold up, 7 are partly right, and 9 are not supported.
+1. **The audit.** Of 36 claims across the whole interview, 3 hold up, 16 are partly right, and 17 do not hold up. For special education and vaccines alone (Part 1): 2, 7 and 9 of 18.
 2. **The gap.** The interview names real distrust, then tells parents to *refuse*. It never teaches them how to *verify*, or that evaluation, eligibility, services and medication are separate decisions.
 3. **The product.** *Before You Sign*, a short course for that exact moment. It scored 86/100 against six alternatives.
 4. **The discipline.** Eight domains and eight courses, laid over coursework you are already taking.
@@ -16,7 +16,8 @@
 
 | # | File | Time | Read it for |
 |---|---|---|---|
-| 1 | [Claim audit](01-claim-audit.md) | 20 min | Every claim, both sides, with sources |
+| 1 | [Claim audit, Part 1](01-claim-audit.md) | 20 min | Special education, ADHD and vaccines: both sides, with sources |
+| 1b | [Claim audit, Part 2](01b-claim-audit-part-2.md) | 20 min | Suicide, therapy, school counselors, "untrainable" youth, AI, Haiti. Short on time? Read #25, #26 and #22 |
 | 2 | [Gap analysis](02-gap-analysis.md) | 10 min | What was missing, including Red Team on us |
 | 3 | [Discipline and program](03-discipline-and-program.md) | 15 min | Definition, competencies, 8 courses, research agenda |
 | 4 | [Fifteen systems](04-fifteen-systems.md) | 10 min | How AI, data, reading, engineering and the rest connect |
