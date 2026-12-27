@@ -1,8 +1,9 @@
 # Intervention plan audit logging (M4)
 
-Status: **implemented and tested on synthetic data.** Plan auditing (migration
-010) is on the staging database. Assessment auditing (migration 011) is not
-applied there yet.
+Status: **implemented and tested on synthetic data.** Migrations 010, 011 and
+012 are on the staging database. An assessment create has been audited there
+through the live site. Delete and direct student-write auditing (012) have run
+only in tests.
 
 ## What an audit row is
 
@@ -84,4 +85,3 @@ too. Removing a whole organization removes its audit trail with it.
 | `audit_logs` rows can still be **deleted** by the service role | Needed for organization offboarding (`ON DELETE CASCADE`) and retention. Clients have no DELETE policy. | Retention policy in M6 |
 | A school or AI draft deleted with **no signed-in member** is not recorded | There is no user to attribute it to. Clients cannot do this; only the service role or SQL console can. | Retention policy in M6 |
 | A student **inserted by a service-role script** is not audited | The API writes `student.create` itself; the trigger covers signed-in members. | Before any bulk import |
-| Migration 012 is not on staging | Staging has 001–011. 012 has run only in tests. | Apply it after the pull request merges ([runbook](STAGING_DEPLOY.md)) |
