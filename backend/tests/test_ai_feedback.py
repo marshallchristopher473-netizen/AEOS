@@ -7,12 +7,14 @@ fixture file; no real student data is used.
 """
 
 import json
+import logging
 import uuid
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from postgrest.exceptions import APIError
 
 from app.core.ai_feedback_settings import (
     AiFeedbackSettings,
@@ -35,7 +37,7 @@ from app.models.schemas import AuthenticatedActor
 from app.services.ai_feedback.rubrics import canonical_sha256, load_registry
 from app.services.ai_feedback.service import reservation_microusd
 from app.services.supabase_service import get_supabase_admin_client
-from tests.fakes import ASSESSMENT_A, ASSESSMENT_B, ORG_A, ORG_B, STUDENT_A, USER_A, USER_B
+from tests.fakes import ASSESSMENT_A, ASSESSMENT_B, ORG_A, ORG_B, STUDENT_A, USER_A, USER_B, FakeQuery
 
 FIXTURES = json.loads(
     (Path(__file__).resolve().parent / "fixtures" / "ai_feedback" / "synthetic_ela.json").read_text()
@@ -1241,3 +1243,48 @@ def test_database_function_failure_is_a_500_without_details(harness):
     assert response.status_code == 500
     assert response.json()["detail"]["code"] == "plan_not_saved"
     assert "synthetic" not in json.dumps(response.json())
+
+
+@pytest.mark.parametrize("operation", ["draft", "decision", "plan"])
+def test_write_failure_keeps_database_details_out_of_logs_and_response(
+    harness, monkeypatch, caplog, operation
+):
+    marker = "SYNTHETIC_PRIVATE_CONTENT_MARKER"
+    token = "synthetic-bearer-token"
+    message = "synthetic write failed a check constraint"
+
+    def fail_write(*_args):
+        raise APIError({
+            "code": "23514",
+            "message": message,
+            "details": f"Failing row contains ({marker}, {STUDENT_A}, {STRONG})",
+            "hint": f"Bearer {token}",
+        })
+
+    caplog.set_level(logging.DEBUG, logger="aeos.ai_feedback")
+    if operation == "plan":
+        draft = accepted_draft(harness)
+        harness["db"].rpc_handlers["aeos_create_intervention_plan_from_ai_feedback"] = fail_write
+        response = post_plan(harness, draft["id"])
+        assert ai_plans(harness) == []
+        assert plan_audits(harness) == []
+    elif operation == "decision":
+        draft = ready_draft(harness)
+        monkeypatch.setattr(FakeQuery, "insert", fail_write)
+        response = post_decision(
+            harness, draft["id"], decision="accepted", approved_text=draft["draft_text"]
+        )
+    else:
+        harness["provider"].completions = [good_output()]
+        monkeypatch.setattr(FakeQuery, "insert", fail_write)
+        response = post_draft(harness)
+
+    assert response.status_code == 500
+    assert response.json()["detail"]["code"] == f"{operation}_not_saved"
+    for sensitive in (marker, STUDENT_A, STRONG, token, message):
+        assert sensitive not in response.text
+        assert sensitive not in caplog.text
+    [record] = [r for r in caplog.records if r.name == "aeos.ai_feedback"]
+    assert record.levelno == logging.ERROR
+    assert operation in record.getMessage()
+    assert record.exc_info is None

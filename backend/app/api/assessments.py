@@ -15,16 +15,18 @@ def create_assessment(
     actor: AuthenticatedActor = Depends(require_privileged_write),
     client=Depends(get_supabase_admin_client),
 ):
+    # PostgREST expects the validated UUID as a string in both filters and JSON.
+    data = payload.model_dump(mode="json", exclude_none=True)
     assert_related_row_in_tenant(
         client,
         "students",
-        payload.student_id,
+        data["student_id"],
         actor.organization_id,
         "Student not found",
     )
     service = AssessmentService(client)
     return service.create_assessment(
-        {**payload.model_dump(exclude_none=True), "created_by": actor.user_id},
+        {**data, "created_by": actor.user_id},
         actor.organization_id,
     )
 

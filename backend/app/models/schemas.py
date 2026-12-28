@@ -1,4 +1,5 @@
 from typing import Literal, Optional
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -15,7 +16,7 @@ class AuthenticatedActor(BaseModel):
 class AssessmentCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    student_id: str = Field(..., min_length=1)
+    student_id: UUID
     title: str = Field(..., min_length=1)
     assessment_type: str = Field(..., min_length=1)
     status: str = Field(default="draft", min_length=1)
