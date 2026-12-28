@@ -32,9 +32,10 @@ class StudentCreateRequest(RequestModel):
     @field_validator("birth_date", mode="before")
     @classmethod
     def _birth_date_is_iso_text(cls, value):
-        # Pydantic alone would also read a number as a Unix timestamp.
+        # Pydantic alone would also read a number as a Unix timestamp, and would
+        # raise a plain ValueError (a 500, not a 422) for the year 0000.
         if value is not None and not (
-            isinstance(value, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value)
+            isinstance(value, str) and re.fullmatch(r"(?!0000)[0-9]{4}-[0-9]{2}-[0-9]{2}", value)
         ):
             raise ValueError("must be a date in YYYY-MM-DD form")
         return value

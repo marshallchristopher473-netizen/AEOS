@@ -351,6 +351,17 @@ def test_birth_date_must_be_a_real_iso_date(send, harness, value):  # noqa: F811
     assert harness["db"].queries == []
 
 
+def test_birth_date_in_year_zero_is_a_422(send, harness):  # noqa: F811
+    # Python has no year 0, and Pydantic reports it as a crash, not as bad input.
+    outcome = send("POST", "/students", {**STUDENT, "birth_date": "0000-01-01"})
+
+    assert outcome.status == 422
+    [error] = json.loads(outcome.body)["detail"]
+    assert error["loc"] == ["body", "birth_date"]
+    assert outcome.log == ""
+    assert harness["db"].queries == []
+
+
 # ---------------------------------------------------------------------------
 # Controls: valid input still works, and authentication still answers first.
 # ---------------------------------------------------------------------------
