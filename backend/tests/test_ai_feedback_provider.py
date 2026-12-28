@@ -126,17 +126,40 @@ def test_stop_reason_is_reported_for_the_service_to_handle(stop_reason):
     assert complete(provider).stop_reason == stop_reason
 
 
-def model_info(model_id="configured-model-under-test", structured=True, max_tokens=128000):
-    return SimpleNamespace(
-        id=model_id,
-        max_tokens=max_tokens,
-        capabilities={"structured_outputs": {"supported": structured}},
-    )
+def model_json(model_id="configured-model-under-test", structured=True, max_tokens=128000):
+    """The provider's GET /v1/models/{id} body, reduced to what the check reads."""
+    return {
+        "type": "model",
+        "id": model_id,
+        "display_name": "Model under test",
+        "created_at": "2026-01-01T00:00:00Z",
+        "max_tokens": max_tokens,
+        "capabilities": {"structured_outputs": {"supported": structured}},
+    }
+
+
+def model_info(**kwargs):
+    # The SDK's own type, so the fixture cannot drift from what the SDK returns.
+    return anthropic.types.ModelInfo.construct(**model_json(**kwargs))
 
 
 def test_model_check_accepts_an_available_model_with_structured_output():
     provider, _ = adapter(models=model_info())
     provider.check_model("configured-model-under-test", 4096)
+
+
+@pytest.mark.parametrize("structured", [True, False])
+def test_model_check_reads_a_response_parsed_by_the_real_sdk_client(structured):
+    transport = httpx2.MockTransport(lambda request: httpx2.Response(200, json=model_json(structured=structured)))
+    with httpx2.Client(transport=transport) as http_client:
+        client = anthropic.Anthropic(api_key="synthetic", max_retries=0, http_client=http_client)
+        provider = AnthropicFeedbackProvider(settings(), client=client)
+        if structured:
+            provider.check_model("configured-model-under-test", 4096)
+        else:
+            with pytest.raises(ModelUnavailable) as raised:
+                provider.check_model("configured-model-under-test", 4096)
+            assert raised.value.code == "model_unsupported"
 
 
 @pytest.mark.parametrize(

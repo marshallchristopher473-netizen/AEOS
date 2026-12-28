@@ -115,10 +115,8 @@ def checked_model(provider: FeedbackProvider, settings: AiFeedbackSettings) -> N
 
 
 def _capability_supported(capabilities, name: str) -> bool:
-    if not isinstance(capabilities, dict):
-        return False
-    entry = capabilities.get(name)
-    return isinstance(entry, dict) and entry.get("supported") is True
+    # The SDK returns typed objects here, not dicts. Anything missing fails closed.
+    return getattr(getattr(capabilities, name, None), "supported", None) is True
 
 
 class AnthropicFeedbackProvider:
