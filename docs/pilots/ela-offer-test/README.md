@@ -17,6 +17,7 @@ artifact** and the gaps that inspection documented. Nothing else has been observ
 | --- | --- | --- |
 | 12-slide ELA lesson artifact | Inspected in the founder's prior review. **Not re-inspected in this PR.** Its location is not recorded in this repository. | The artifact ID and inspection record fields remain blank for the founder's private records |
 | Documented artifact gaps | Listed in that inspection record, not in this repository | Each gap is fixed or disclosed to the buyer before sale |
+| Right to sell the lesson content | **Not confirmed.** No rights record is available to this pack. | Blocks the offer until confirmed in writing (one-pager §2 and §6) |
 | Teacher demand | None | No demand evidence exists; this review-only pack does not authorize outreach |
 | Live support | None | Excluded from the offer |
 | Billing / checkout | None. No checkout exists. | Protocol §3 is gated and test-mode only; it does not authorize live checkout |
@@ -30,7 +31,7 @@ cost in that row is `ACTUAL`; no value is supplied by assumption or estimate.
 
 | # | File | Purpose |
 | --- | --- | --- |
-| 01 | [01_BOUNDED_SCOPE_ONE_PAGER.md](01_BOUNDED_SCOPE_ONE_PAGER.md) | The offer: deliverable, artifact basis, exclusions, onboarding, data limits, proceed/stop conditions. Price, contact and terms are blank. |
+| 01 | [01_BOUNDED_SCOPE_ONE_PAGER.md](01_BOUNDED_SCOPE_ONE_PAGER.md) | The offer: deliverable, artifact basis, content rights, exclusions, onboarding, data limits, proceed/stop conditions. Price, contact and terms are blank. |
 | 02 | [02_OFFER_TEST_PROTOCOL.md](02_OFFER_TEST_PROTOCOL.md) | Review-only framework: pre-registration, gated test-mode checkout/refund, evidence definitions, unit-economics rules |
 | — | [templates/offer_test_log.csv](templates/offer_test_log.csv) | Blank funnel log, one row per prospect |
 | — | [templates/unit_economics_ledger.csv](templates/unit_economics_ledger.csv) | Blank per-sale cost and revenue ledger |
