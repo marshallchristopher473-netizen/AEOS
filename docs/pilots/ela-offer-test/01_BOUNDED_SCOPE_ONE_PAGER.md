@@ -45,9 +45,14 @@ disclosed. Anything else is out of scope.
 - District, school, or purchase-order sales. This test is for individual teachers paying personally.
 - Live outreach, charges, checkout, delivery, and launch are outside this review-only pack and are not authorized by it.
 
-## 4. Onboarding
+## 4. Onboarding (draft buyer steps, not authorized)
 
-No buyer onboarding or live-offer steps are authorized or specified in this review-only draft.
+These steps describe how a sale would work if the DO separately authorized one. They are here for review only.
+
+1. Buyer reads this page and the terms, then pays through the verified checkout.
+2. Seller sends the files to the buyer's email within the stated window: ______.
+3. Buyer confirms receipt. Seller logs delivery in the offer-test log.
+4. Seller sends one optional, anonymous feedback request after ______ days. No reply is required.
 
 ## 5. Data-handling limits
 
@@ -56,19 +61,24 @@ No buyer onboarding or live-offer steps are authorized or specified in this revi
 - The seller keeps only buyer name, email, payment reference and delivery date, in the private store.
 - No buyer or prospect data is committed to GitHub.
 
-## 6. Review gates (not authorization)
+## 6. Proceed / stop conditions (draft, not authorization)
 
-These blank checks are for review only. Passing them does not authorize outreach, charges, checkout, delivery, or launch.
+Checking every box makes the offer ready for a separate DO decision. It does not authorize outreach, charges, checkout,
+delivery, or launch.
 
-- [ ] Sections 1 and 2 have been reviewed by the DO.
-- [ ] Each documented artifact gap is identified for review.
-- [ ] Any checkout/refund verification in [protocol §3](02_OFFER_TEST_PROTOCOL.md#3-test-mode-checkout-and-refund-gate) is gated and test-mode only.
-- [ ] Decision thresholds in [protocol §2](02_OFFER_TEST_PROTOCOL.md#2-pre-registration-review-only-template) have been reviewed.
+**PROCEED to that decision only when every box is checked:**
 
-No live test is authorized by this pack. The following are review concerns, not instructions to act or record live events:
+- [ ] Every section 1 and section 2 field is filled, dated, and reviewed by the DO.
+- [ ] Each documented artifact gap is FIXED or DISCLOSED.
+- [ ] Test-mode checkout and test-mode refund both passed ([protocol §3](02_OFFER_TEST_PROTOCOL.md#3-test-mode-checkout-and-refund-gate)).
+- [ ] Decision thresholds are filled and frozen ([protocol §2](02_OFFER_TEST_PROTOCOL.md#2-pre-registration-review-only-template)).
+- [ ] DO has confirmed that selling this privately does not conflict with any current employer's outside-activity rules.
 
-- The deliverable would require student data.
-- The offer would require a claim excluded by section 3.
-- The proposed terms or process raise a refund concern.
-- The proposed buyer or channel falls outside the individual-teacher scope.
-- The proposed delivery cannot be supported by evidence in the reviewed artifact.
+**STOP conditions.** Before any sale, one of these blocks the PROCEED decision. During a separately authorized test, one
+of these ends the test and is recorded in the log:
+
+- The deliverable cannot be used without student data.
+- Making the sale would require a claim that section 3 excludes, or that the inspected artifact does not support.
+- A refund cannot be issued within the stated policy.
+- The buyer or channel is a district, school, or purchase-order purchase.
+- Delivery fails twice for the same buyer.
