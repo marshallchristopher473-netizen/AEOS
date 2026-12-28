@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | **REVIEW-ONLY DRAFT.** No outreach sent, no charge made, no checkout created, no live launch. |
+| Status | **REVIEW-ONLY DRAFT.** No outreach sent, no charge made, no checkout created, no live launch. This pack does not authorize or instruct live activity. |
 | Prepared | 2026-10-17 |
 | Decision Owner | DO (founder) |
 | Question it answers | Will a teacher pay for one bounded ELA deliverable, at a price set in advance, and can it be delivered and refunded cleanly? |
@@ -15,20 +15,23 @@ artifact** and the gaps that inspection documented. Nothing else has been observ
 
 | Area | Evidence status | Consequence for this pack |
 | --- | --- | --- |
-| 12-slide ELA lesson artifact | Inspected in the founder's prior review. **Not re-inspected in this commit.** Its location is not recorded in this repository. | DO records the artifact ID and inspection record in the scope sheet before any use |
+| 12-slide ELA lesson artifact | Inspected in the founder's prior review. **Not re-inspected in this PR.** Its location is not recorded in this repository. | The artifact ID and inspection record fields remain blank for the founder's private records |
 | Documented artifact gaps | Listed in that inspection record, not in this repository | Each gap is fixed or disclosed to the buyer before sale |
-| Teacher demand | None | This pack exists to measure it |
+| Teacher demand | None | No demand evidence exists; this review-only pack does not authorize outreach |
 | Live support | None | Excluded from the offer |
-| Billing / checkout | None. No checkout exists. | Test-mode checkout and refund must pass first (protocol §3) |
+| Billing / checkout | None. No checkout exists. | Protocol §3 is gated and test-mode only; it does not authorize live checkout |
 | AI usage and cost | No AI request occurred in the reviewed audit. Broader AEOS usage data was unavailable. | AI cost is recorded as `NOT MEASURED`, never estimated |
 | Implementation or student outcomes | None | No outcome claim may be made |
+
+Every cost row carries status `ACTUAL` or `NOT MEASURED`. Contribution margin remains `UNCALCULATED` until every
+cost in that row is `ACTUAL`; no value is supplied by assumption or estimate.
 
 ## Files
 
 | # | File | Purpose |
 | --- | --- | --- |
 | 01 | [01_BOUNDED_SCOPE_ONE_PAGER.md](01_BOUNDED_SCOPE_ONE_PAGER.md) | The offer: deliverable, artifact basis, exclusions, onboarding, data limits, proceed/stop conditions. Price, contact and terms are blank. |
-| 02 | [02_OFFER_TEST_PROTOCOL.md](02_OFFER_TEST_PROTOCOL.md) | How the offer is tested: pre-registration, test-mode checkout/refund gate, funnel stages, unit-economics rules, decision rule |
+| 02 | [02_OFFER_TEST_PROTOCOL.md](02_OFFER_TEST_PROTOCOL.md) | Review-only framework: pre-registration, gated test-mode checkout/refund, evidence definitions, unit-economics rules |
 | — | [templates/offer_test_log.csv](templates/offer_test_log.csv) | Blank funnel log, one row per prospect |
 | — | [templates/unit_economics_ledger.csv](templates/unit_economics_ledger.csv) | Blank per-sale cost and revenue ledger |
 
