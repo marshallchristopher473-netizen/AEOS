@@ -1,7 +1,21 @@
 from typing import Literal, Optional
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+class RequestModel(BaseModel):
+    """Base for request bodies. Rejects unknown fields, and text PostgreSQL
+    cannot store: a NUL character or half of a surrogate pair (a broken emoji)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    @field_validator("*")
+    @classmethod
+    def _text_is_storable(cls, value):
+        if isinstance(value, str) and any(c == "\x00" or "\ud800" <= c <= "\udfff" for c in value):
+            raise ValueError("text contains a character that cannot be stored")
+        return value
 
 
 class AuthenticatedActor(BaseModel):
@@ -13,13 +27,12 @@ class AuthenticatedActor(BaseModel):
     auth_user_id: str = Field(..., min_length=1)
 
 
-class AssessmentCreateRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class AssessmentCreateRequest(RequestModel):
     student_id: UUID
     title: str = Field(..., min_length=1)
     assessment_type: str = Field(..., min_length=1)
-    status: str = Field(default="draft", min_length=1)
+    # Mirrors the assessment_status enum in 001_initial_schema.sql.
+    status: Literal["draft", "submitted", "in_review", "complete"] = "draft"
     notes: Optional[str] = None
 
 
@@ -36,10 +49,8 @@ class AssessmentResponse(BaseModel):
     updated_at: Optional[str] = None
 
 
-class AssessmentResultCreateRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    assessment_id: str = Field(..., min_length=1)
+class AssessmentResultCreateRequest(RequestModel):
+    assessment_id: UUID
     score: Optional[float] = Field(default=None, ge=0, le=9999.99, allow_inf_nan=False)
     max_score: Optional[float] = Field(default=None, ge=0.01, le=9999.99, allow_inf_nan=False)
     summary: Optional[str] = None

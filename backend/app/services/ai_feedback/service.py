@@ -362,9 +362,11 @@ class AiFeedbackService:
     ) -> Tuple[AiFeedbackDraftResponse, bool]:
         self.ensure_available(actor, for_generation=True)
         settings = self.settings
+        # PostgREST and the request hash expect the validated UUID as a string.
+        assessment_id = str(payload.assessment_id)
 
         assessment = assert_related_row_in_tenant(
-            self.client, "assessments", payload.assessment_id, actor.organization_id, "Assessment not found"
+            self.client, "assessments", assessment_id, actor.organization_id, "Assessment not found"
         )
         try:
             rubric = get_approved_rubric(payload.rubric_id, payload.rubric_version, settings.approved_rubrics)
@@ -375,7 +377,7 @@ class AiFeedbackService:
 
         input_sha256 = canonical_sha256(
             {
-                "assessment_id": payload.assessment_id,
+                "assessment_id": assessment_id,
                 "rubric_id": rubric.id,
                 "rubric_version": rubric.version,
                 "rubric_sha256": rubric.sha256,
@@ -401,7 +403,7 @@ class AiFeedbackService:
         request_row = {
             "id": str(uuid.uuid4()),
             "organization_id": actor.organization_id,
-            "assessment_id": payload.assessment_id,
+            "assessment_id": assessment_id,
             "student_id": assessment["student_id"],
             "created_by": actor.user_id,
             "request_key": request_key,

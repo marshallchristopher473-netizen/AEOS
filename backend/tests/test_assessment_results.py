@@ -46,7 +46,7 @@ def test_review_collection_filters_to_one_assessment(api_client, fake_db):
     assert fake_db.queries[-1]["filters"] == {"organization_id": ORG_A}
 
 
-@pytest.mark.parametrize("assessment_id", [ASSESSMENT_B, "missing-assessment"])
+@pytest.mark.parametrize("assessment_id", [ASSESSMENT_B, "00000000-0000-4000-8000-000000000001"])
 def test_review_collection_rejects_inaccessible_assessment(api_client, fake_db, assessment_id):
     response = api_client.get("/assessment-results", params={"assessment_id": assessment_id})
 

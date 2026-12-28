@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, status
 
 from app.core.dependencies import get_current_actor, require_privileged_write
@@ -41,11 +43,11 @@ def list_assessments(
 
 @router.get("/{assessment_id}", response_model=AssessmentResponse)
 def get_assessment(
-    assessment_id: str,
+    assessment_id: UUID,
     actor: AuthenticatedActor = Depends(get_current_actor),
     client=Depends(get_supabase_admin_client),
 ):
     return AssessmentService(client).get_assessment(
-        assessment_id,
+        str(assessment_id),
         actor.organization_id,
     )
