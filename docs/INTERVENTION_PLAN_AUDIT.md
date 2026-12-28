@@ -1,9 +1,9 @@
 # Intervention plan audit logging (M4)
 
-Status: **implemented and tested on synthetic data.** Migrations 010
-(plans) and 011 (assessments and results) are on the staging database. An
-assessment create has been audited there through the live site; the other events
-have run only in tests.
+Status: **implemented and tested on synthetic data.** Migrations 010, 011 and
+012 are on the staging database. An assessment create has been audited there
+through the live site. Delete and direct student-write auditing (012) have run
+only in tests.
 
 ## What an audit row is
 
@@ -68,12 +68,20 @@ plan page shows an **Audit history** section to admins and hides it for
 everyone else. The database read policy on `audit_logs` (migration 002) also
 allows org admins only.
 
+## Deletes and direct student writes (migration 012)
+
+Every delete of a record, including rows removed by a cascade, writes a
+`<entity>.delete` audit row in the same transaction. Metadata holds identifiers
+only. A student inserted or changed through the Supabase data API is audited
+too. Removing a whole organization removes its audit trail with it.
+
 ## Not covered yet (known gaps)
 
 | Gap | Why it is deferred | Gate |
 | --- | --- | --- |
-| Plan **DELETE** is not audited | Org admins can delete plans through the data API. An `AFTER DELETE` trigger must not break organization offboarding cascades; it needs its own change and test. | Before real student data |
-| Assessment and result **DELETE** and **reads** are not audited | Same reasons as for plans in this table. | Same gates as for plans |
+| Assessment and result **reads** are not audited | Student reads are audited by the application; these are not yet. | Same gate as plan reads |
 | Assessment and result audit rows have **no screen** | Admins can read them only through the database read policy; the Audit history section covers plans only. | When a pilot admin needs it |
 | Plan **reads** are not audited | Student reads are audited by the application; plan reads are not yet. | Decide with the pilot's data-use agreement |
 | `audit_logs` rows can still be **deleted** by the service role | Needed for organization offboarding (`ON DELETE CASCADE`) and retention. Clients have no DELETE policy. | Retention policy in M6 |
+| A school or AI draft deleted with **no signed-in member** is not recorded | There is no user to attribute it to. Clients cannot do this; only the service role or SQL console can. | Retention policy in M6 |
+| A student **inserted by a service-role script** is not audited | The API writes `student.create` itself; the trigger covers signed-in members. | Before any bulk import |

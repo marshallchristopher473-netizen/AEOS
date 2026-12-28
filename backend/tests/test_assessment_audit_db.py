@@ -62,7 +62,7 @@ INSERTS = {
     "assessment_results": (
         "INSERT INTO public.assessment_results "
         "(id, organization_id, assessment_id, student_id, created_by, score, summary, status) "
-        f"VALUES (%s, '{ORG_A}', '{ASSESSMENT_A}', '{STUDENT_A}', '{USER_A}', 41.25, '{MARKER}', '{MARKER}')"
+        f"VALUES (%s, '{ORG_A}', '{ASSESSMENT_A}', '{STUDENT_A}', '{USER_A}', 41.25, '{MARKER}', 'draft')"
     ),
 }
 ENTITY = {"assessments": "assessment", "assessment_results": "assessment_result"}
@@ -201,7 +201,7 @@ def test_service_role_update_is_attributed_to_the_author_and_marked_unresolved(t
          f"response_data = '{{\"answer\": \"{MARKER}2\"}}'",
          ["assessment_type", "notes", "response_data", "title"]),
         ("assessment_results",
-         f"summary = '{MARKER}2', status = '{MARKER}2', score = 42.25, max_score = 43.25",
+         f"summary = '{MARKER}2', status = 'in_review', score = 42.25, max_score = 43.25",
          ["max_score", "score", "status", "summary"]),
     ],
 )

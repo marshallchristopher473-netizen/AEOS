@@ -154,7 +154,8 @@ Redeploy `aeos-api` after changing them.
 
 ## Gates still open before real student data
 
-- Plan, assessment and result DELETE is not audited (see `INTERVENTION_PLAN_AUDIT.md`).
+- Reads of plans, assessments and results are not audited (see `INTERVENTION_PLAN_AUDIT.md`).
+- Live cross-tenant testing on a hosted project (P0, issue #1) is not done.
 - A signed data-use agreement (FERPA) with the pilot school or district.
 - Hosting and database plans that allow commercial use, with a DPA.
 
@@ -179,6 +180,10 @@ Redeploy `aeos-api` after changing them.
 | 2026-12-23 | Assessment audit | **Gap found:** the assessment had no audit row. Fixed by migration `011`. That first test assessment stays without one | Claude |
 | 2026-12-23 | Migration `011`, from commit `c534b2b` | Done: function body hash equals the merged file, all 4 triggers enabled, `anon` and `authenticated` cannot execute the function | Claude |
 | 2026-12-24 | Assessment audit, live site | Pass: one new assessment produced exactly one `assessment.create` row at the same timestamp, naming the teacher and the pilot organization, with only `student_id` and `status` in the metadata. Updates and results: NOT RUN on staging | You (add), Claude (check) |
+| 2026-12-27 | Before migration `012` | `assessment_results` held 0 rows, so no row could break the new constraints | Claude |
+| 2026-12-27 | Migration `012`, from commit `5b77aea` | Done: recorded SQL is identical to the file (MD5 `615f6df4264b77980fea6db6a7d3ed37`), all 4 result constraints present, 11 delete-audit and 2 student-audit triggers enabled, `anon` and `authenticated` cannot execute the 2 new functions | Claude |
+| 2026-12-27 | Backend after `012` | `/health` returns 200; `/students` without sign-in returns 401 | Claude |
+| — | `012` behaviour on staging (rejecting bad values, writing delete and student audit rows) | NOT RUN. Tested only on local PostgreSQL | — |
 | — | 4 AI feedback; 5.3–5.7 | NOT RUN | — |
 
 The project reference is left out on purpose: the README forbids committing the

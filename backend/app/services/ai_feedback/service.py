@@ -346,8 +346,9 @@ class AiFeedbackService:
         try:
             response = self.client.table(DRAFTS).insert(row).execute()
         except Exception:  # noqa: BLE001 - reported without content
-            logger.exception("ai_feedback draft insert failed request_id=%s", row.get("request_id"))
-            raise api_error(status.HTTP_500_INTERNAL_SERVER_ERROR, "draft_not_saved")
+            # PostgREST exceptions can contain the entire failing row.
+            logger.error("ai_feedback draft insert failed")
+            raise api_error(status.HTTP_500_INTERNAL_SERVER_ERROR, "draft_not_saved") from None
         saved = _first(response)
         if saved is None:
             raise api_error(status.HTTP_500_INTERNAL_SERVER_ERROR, "draft_not_saved")
@@ -573,7 +574,7 @@ class AiFeedbackService:
             existing = self._existing_decision(actor, decision_key)
             if existing is not None and existing["payload_sha256"] == payload_sha256:
                 return self.get_draft(draft_id, actor), False
-            logger.exception("ai_feedback decision insert failed draft_id=%s", draft_id)
+            logger.error("ai_feedback decision insert failed")
         if saved is None:
             raise api_error(status.HTTP_500_INTERNAL_SERVER_ERROR, "decision_not_saved")
         return self._to_response(
@@ -633,8 +634,8 @@ class AiFeedbackService:
                 },
             ).execute().data
         except Exception:  # noqa: BLE001 - reported without content
-            logger.exception("ai_feedback plan creation failed draft_id=%s", draft_id)
-            raise api_error(status.HTTP_500_INTERNAL_SERVER_ERROR, "plan_not_saved")
+            logger.error("ai_feedback plan creation failed")
+            raise api_error(status.HTTP_500_INTERNAL_SERVER_ERROR, "plan_not_saved") from None
         if isinstance(result, list):
             result = result[0] if result else {}
         outcome = (result or {}).get("outcome")

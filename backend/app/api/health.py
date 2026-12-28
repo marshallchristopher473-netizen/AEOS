@@ -12,7 +12,7 @@ def _classify_database_error(exc: Exception) -> tuple[str, str | None]:
     if "relation" in message and "does not exist" in message:
         return (
             "schema_missing",
-            "The required Supabase tables have not been created yet. Run the SQL in AEOS_Supabase_Setup.sql in the Supabase SQL editor.",
+            "The required Supabase tables have not been created yet. Apply every migration in backend/supabase/migrations/ in order (see docs/STAGING_DEPLOY.md).",
         )
 
     if "invalid api key" in message or "api key" in message:
