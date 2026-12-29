@@ -92,3 +92,11 @@ the integration candidate's low+ production-only gate. Both inventories are
 captured. `npm audit --audit-level=X` sets the exit threshold, not which
 advisories are reported. Correctness and browser checks run before audits so
 a failing audit cannot conceal their outcomes.
+
+## Revenue validation
+
+Commercial assets for the first paid AEOS experiment — the deck sprint offer, its
+quality gate, outreach templates, and the hour/income ledger — live in
+[`docs/revenue/`](docs/revenue/README.md), with runnable tools in
+[`tools/revenue/`](tools/revenue/). That module contains no platform code, handles
+no student data, and is not part of the application build.
