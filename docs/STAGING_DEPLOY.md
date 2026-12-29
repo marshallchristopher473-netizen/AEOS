@@ -18,7 +18,8 @@ Browser ──► aeos (Vercel, Next.js, root: frontend/)
               │  /api/* rewrite (server side, same origin for the browser)
               ▼
             aeos-api (Vercel Python function, FastAPI, root: backend/)
-              │  service-role key, server side only
+              │  each user's own token; service-role key for
+              │  four listed writes, server side only
               ▼
             Supabase staging project (migrations, synthetic seed)
 ```
@@ -90,8 +91,9 @@ Each step has an owner. "You" means a dashboard action only you can take.
 3. **You:** deploy. Done when `https://<aeos-api URL>/health` returns 200.
 
 Variables apply only to builds made after they are saved, so **redeploy** after
-any change. `/health` uses only the anon key; the service-role key is first
-exercised by a signed-in request.
+any change. `/health` uses only the anon key. Signed-in requests send the anon
+key with the user's own token, so both keys must be set: the service-role key is
+first exercised by opening one student (its audit row).
 
 ### 3. Frontend — existing Vercel project `aeos`
 

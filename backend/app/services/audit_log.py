@@ -4,8 +4,8 @@ Writes that happen inside the database are audited there, in the same
 transaction: AI feedback drafts and decisions (migration 006 triggers),
 intervention plan creates and updates (migration 010 triggers), assessment
 and assessment result creates and updates (migration 011 triggers), and deletes
-and student writes by signed-in members (migration 012 triggers). This module
-covers what no trigger records: reads, and student creates made by the API.
+and student creates and updates (migration 012 triggers). This module covers
+what no trigger records: reads.
 
 Rows are written with the service-role client, so `organization_id` and
 `performed_by` come only from the server-derived actor, never from the request.

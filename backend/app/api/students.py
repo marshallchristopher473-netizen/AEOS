@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, field_validator
 from app.core.dependencies import get_current_actor, require_privileged_write
 from app.models.schemas import AuthenticatedActor, RequestModel
 from app.services.audit_log import record_audit_event
-from app.services.supabase_service import get_supabase_admin_client
+from app.services.supabase_service import get_supabase_admin_client, get_supabase_user_client
 from app.services.tenant_scope import (
     assert_related_row_in_tenant,
     get_tenant_scoped_row,
@@ -60,7 +60,7 @@ class StudentResponse(BaseModel):
 def create_student(
     payload: StudentCreateRequest,
     actor: AuthenticatedActor = Depends(require_privileged_write),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     # PostgREST expects validated UUIDs and dates as strings.
     data = payload.model_dump(mode="json", exclude_none=True)
@@ -82,20 +82,15 @@ def create_student(
         },
         actor.organization_id,
     )
-    record_audit_event(
-        client,
-        actor,
-        entity_type="student",
-        entity_id=row["id"],
-        action="student.create",
-    )
+    # The database writes the student.create audit row in the same transaction
+    # (trigger students_audit_insert, migration 012).
     return StudentResponse(**row)
 
 
 @router.get("", response_model=list[StudentResponse])
 def list_students(
     actor: AuthenticatedActor = Depends(get_current_actor),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     return [
         StudentResponse(**row)
@@ -107,7 +102,9 @@ def list_students(
 def get_student(
     student_id: UUID,
     actor: AuthenticatedActor = Depends(get_current_actor),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
+    # Signed-in users may not write audit_logs, so only this row needs it.
+    audit_client=Depends(get_supabase_admin_client),
 ):
     row = get_tenant_scoped_row(
         client,
@@ -117,7 +114,7 @@ def get_student(
         "Student not found",
     )
     record_audit_event(
-        client,
+        audit_client,
         actor,
         entity_type="student",
         entity_id=row["id"],

@@ -9,7 +9,7 @@ from app.models.schemas import (
     AuthenticatedActor,
 )
 from app.services.assessment_result_service import AssessmentResultService
-from app.services.supabase_service import get_supabase_admin_client
+from app.services.supabase_service import get_supabase_user_client
 
 router = APIRouter(prefix="/assessment-results", tags=["assessment-results"])
 
@@ -18,7 +18,7 @@ router = APIRouter(prefix="/assessment-results", tags=["assessment-results"])
 def create_assessment_result(
     payload: AssessmentResultCreateRequest,
     actor: AuthenticatedActor = Depends(require_privileged_write),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     service = AssessmentResultService(client)
     return service.create_assessment_result(
@@ -32,7 +32,7 @@ def create_assessment_result(
 def list_assessment_results(
     assessment_id: UUID | None = None,
     actor: AuthenticatedActor = Depends(get_current_actor),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     return AssessmentResultService(client).list_assessment_results(
         actor.organization_id,
@@ -44,7 +44,7 @@ def list_assessment_results(
 def get_assessment_result(
     assessment_result_id: UUID,
     actor: AuthenticatedActor = Depends(get_current_actor),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     return AssessmentResultService(client).get_assessment_result(
         str(assessment_result_id),

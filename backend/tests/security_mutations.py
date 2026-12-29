@@ -104,6 +104,7 @@ APP_SUITE = (
     "tests/test_security_artifacts.py",
     "tests/test_fk_relationship_rls.py",
 )
+DATABASE_ACCESS_SUITE = ("tests/test_database_access.py",)
 FULL_SUITE = ("tests/",)
 AI_FEEDBACK_SUITE = ("tests/test_ai_feedback.py",)
 AI_FEEDBACK_RLS_SUITE = ("tests/test_ai_feedback_rls.py",)
@@ -389,7 +390,7 @@ MUTATIONS = [
         "M09",
         "actor resolution stops requiring an ACTIVE organization",
         "Suspending an organization must immediately remove access on the "
-        "FastAPI request path, which uses the RLS-bypassing service role.",
+        "FastAPI request path, not only through RLS.",
         "backend/app/core/dependencies.py",
         '.eq("id", db_user["organization_id"])\n        .eq("status", "active")',
         '.eq("id", db_user["organization_id"])',
@@ -521,12 +522,12 @@ MUTATIONS = [
         True,
     ),
     # =====================================================================
-    # M15 — application-layer tenant scoping of the service-role client
+    # M15 — application-layer tenant scoping
     # =====================================================================
     Mutation(
         "M15",
         "list endpoint drops its tenant filter",
-        "Every service-role query must carry the server-derived "
+        "Every business query must carry the server-derived "
         "organization_id; list endpoints must not return other tenants' rows.",
         "backend/app/services/tenant_scope.py",
         '.select("*")\n        .eq("organization_id", organization_id)\n        .execute()',
@@ -537,7 +538,7 @@ MUTATIONS = [
     Mutation(
         "M15",
         "get-by-id endpoint drops its tenant filter",
-        "Every service-role query must carry the server-derived "
+        "Every business query must carry the server-derived "
         "organization_id; fetch-by-id must not expose another tenant's row.",
         "backend/app/services/tenant_scope.py",
         '.eq("id", row_id)\n        .eq("organization_id", organization_id)\n        .limit(1)',
@@ -560,6 +561,39 @@ MUTATIONS = [
         "        ? { Authorization: `Bearer ${token}` }\n"
         "        : { Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}` }),",
         ARTIFACT_SUITE,
+        False,
+    ),
+    Mutation(
+        "M16",
+        "login lookup returns to the service-role client",
+        "Business routes and the login lookup act as the signed-in user, so "
+        "row-level security still applies when an application filter is missing.",
+        "backend/app/core/dependencies.py",
+        "import get_supabase_user_client\n",
+        "import get_supabase_admin_client as get_supabase_user_client\n",
+        DATABASE_ACCESS_SUITE,
+        False,
+    ),
+    Mutation(
+        "M16",
+        "per-user client sends the service-role key instead of the caller's token",
+        "The client for business routes carries the caller's own token and "
+        "never the credential that bypasses row-level security.",
+        "backend/app/services/supabase_service.py",
+        '"Authorization": f"Bearer {credentials.credentials}"',
+        '"Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}"',
+        DATABASE_ACCESS_SUITE,
+        False,
+    ),
+    Mutation(
+        "M16",
+        "a token naming another database role is passed to the database",
+        "PostgREST switches to the role a token names, so only the ordinary "
+        "signed-in role may be forwarded; service_role bypasses RLS.",
+        "backend/app/services/supabase_service.py",
+        'if claims.get("role") != "authenticated":',
+        "if False:",
+        DATABASE_ACCESS_SUITE,
         False,
     ),
     # =====================================================================

@@ -6,6 +6,11 @@
 Every query uses the server-derived organization. Identity, organization,
 student and authorship are never taken from the request body.
 
+Reads use the signed-in teacher's own database access. No database policy lets
+a signed-in user write these tables, so the reservation, the draft, the
+decision and the plan are saved with `service_role_client`, after the checks
+here and under the database's own ownership triggers and functions.
+
 A draft belongs to the teacher who requested it. Inside the organization only
 that teacher and org admins may read it, and only that teacher may decide it.
 Migration 007 enforces the same rule in the database.
@@ -167,8 +172,10 @@ class AiFeedbackService:
         client,
         settings: AiFeedbackSettings,
         provider_factory: Optional[Callable[[AiFeedbackSettings], FeedbackProvider]] = None,
+        service_role_client=None,
     ):
         self.client = client
+        self.service_role_client = service_role_client
         self.settings = settings
         self.provider_factory = provider_factory
 
@@ -344,7 +351,7 @@ class AiFeedbackService:
 
     def _insert_draft(self, row: Dict[str, Any]) -> Dict[str, Any]:
         try:
-            response = self.client.table(DRAFTS).insert(row).execute()
+            response = self.service_role_client.table(DRAFTS).insert(row).execute()
         except Exception:  # noqa: BLE001 - reported without content
             # PostgREST exceptions can contain the entire failing row.
             logger.error("ai_feedback draft insert failed")
@@ -422,7 +429,7 @@ class AiFeedbackService:
             ),
         }
 
-        reservation = self.client.rpc(
+        reservation = self.service_role_client.rpc(
             RESERVE_FUNCTION, {"p_request": request_row, "p_limits": settings.limits()}
         ).execute().data
         if isinstance(reservation, list):
@@ -570,7 +577,7 @@ class AiFeedbackService:
             "payload_sha256": payload_sha256,
         }
         try:
-            saved = _first(self.client.table(DECISIONS).insert(row).execute())
+            saved = _first(self.service_role_client.table(DECISIONS).insert(row).execute())
         except Exception:  # noqa: BLE001 - a concurrent duplicate is resolved below
             saved = None
             existing = self._existing_decision(actor, decision_key)
@@ -623,7 +630,7 @@ class AiFeedbackService:
             raise api_error(status.HTTP_409_CONFLICT, "plan_requires_approved_feedback")
 
         try:
-            result = self.client.rpc(
+            result = self.service_role_client.rpc(
                 CREATE_PLAN_FUNCTION,
                 {
                     "p_organization_id": actor.organization_id,

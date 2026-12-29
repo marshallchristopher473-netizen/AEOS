@@ -10,7 +10,7 @@ from fastapi.security import HTTPBearer
 
 from app.core.auth import get_current_user
 from app.main import app
-from app.services.supabase_service import get_supabase_admin_client
+from app.services.supabase_service import get_supabase_admin_client, get_supabase_user_client
 from tests import supabase_auth_fixture
 from tests.fakes import FakeClient, seeded_tables
 
@@ -41,6 +41,7 @@ if __name__ == "__main__":
     import uvicorn
 
     app.dependency_overrides[get_current_user] = synthetic_session
+    app.dependency_overrides[get_supabase_user_client] = lambda: database
     app.dependency_overrides[get_supabase_admin_client] = lambda: database
     supabase_auth_fixture.start_in_background()
     uvicorn.run(app, host="127.0.0.1", port=8000)

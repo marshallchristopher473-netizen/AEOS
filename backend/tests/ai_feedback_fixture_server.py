@@ -13,7 +13,7 @@ from app.core.auth import get_current_user
 from app.main import app
 from app.services.ai_feedback.provider import ProviderCompletion, get_feedback_provider_factory
 from app.services.ai_feedback.rubrics import load_registry
-from app.services.supabase_service import get_supabase_admin_client
+from app.services.supabase_service import get_supabase_admin_client, get_supabase_user_client
 from tests import supabase_auth_fixture
 from tests.fakes import ORG_A, ORG_B
 from tests.review_fixture_server import database, synthetic_session
@@ -80,6 +80,7 @@ if __name__ == "__main__":
 
     provider = DeterministicFixtureProvider()
     app.dependency_overrides[get_current_user] = synthetic_session
+    app.dependency_overrides[get_supabase_user_client] = lambda: database
     app.dependency_overrides[get_supabase_admin_client] = lambda: database
     app.dependency_overrides[get_ai_feedback_settings] = lambda: SETTINGS
     app.dependency_overrides[get_feedback_provider_factory] = lambda: (lambda _settings: provider)

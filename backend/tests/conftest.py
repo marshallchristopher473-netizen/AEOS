@@ -12,7 +12,7 @@ from app.core.auth import get_current_user  # noqa: E402
 from app.core.dependencies import get_current_actor  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models.schemas import AuthenticatedActor  # noqa: E402
-from app.services.supabase_service import get_supabase_admin_client  # noqa: E402
+from app.services.supabase_service import get_supabase_admin_client, get_supabase_user_client  # noqa: E402
 from tests.fakes import ORG_A, USER_A, USER_SUPPORT_A, FakeClient, seeded_tables  # noqa: E402
 
 
@@ -54,6 +54,7 @@ def fake_db() -> FakeClient:
 @pytest.fixture
 def api_client(fake_db: FakeClient, actor_a: AuthenticatedActor):
     app.dependency_overrides[get_current_actor] = lambda: actor_a
+    app.dependency_overrides[get_supabase_user_client] = lambda: fake_db
     app.dependency_overrides[get_supabase_admin_client] = lambda: fake_db
     with TestClient(app) as client:
         yield client
@@ -63,6 +64,7 @@ def api_client(fake_db: FakeClient, actor_a: AuthenticatedActor):
 @pytest.fixture
 def admin_client(fake_db: FakeClient, admin_actor_a: AuthenticatedActor):
     app.dependency_overrides[get_current_actor] = lambda: admin_actor_a
+    app.dependency_overrides[get_supabase_user_client] = lambda: fake_db
     app.dependency_overrides[get_supabase_admin_client] = lambda: fake_db
     with TestClient(app) as client:
         yield client
@@ -72,6 +74,7 @@ def admin_client(fake_db: FakeClient, admin_actor_a: AuthenticatedActor):
 @pytest.fixture
 def support_client(fake_db: FakeClient, support_actor_a: AuthenticatedActor):
     app.dependency_overrides[get_current_actor] = lambda: support_actor_a
+    app.dependency_overrides[get_supabase_user_client] = lambda: fake_db
     app.dependency_overrides[get_supabase_admin_client] = lambda: fake_db
     with TestClient(app) as client:
         yield client
@@ -82,6 +85,7 @@ def support_client(fake_db: FakeClient, support_actor_a: AuthenticatedActor):
 def resolved_support_client(fake_db: FakeClient):
     """Exercise the full verified-subject -> active DB membership -> role path."""
     app.dependency_overrides[get_current_user] = lambda: {"sub": "auth-support-a"}
+    app.dependency_overrides[get_supabase_user_client] = lambda: fake_db
     app.dependency_overrides[get_supabase_admin_client] = lambda: fake_db
     with TestClient(app) as client:
         yield client
