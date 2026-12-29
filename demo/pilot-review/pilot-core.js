@@ -274,6 +274,16 @@
       return { ok: true };
     }
     if (action === 'revise') {
+      // A response the evaluator refused to score, or a single criterion it left
+      // unscored, must stay unscored. Without this the demo lets a reviewer put a
+      // number on a blank or off-topic submission, which is the opposite of the
+      // evidence-first workflow it exists to show.
+      if (review.unscorable) {
+        return { ok: false, error: 'This response cannot be scored in the demo. Flag each criterion and reject without scores.' };
+      }
+      if (crit.aiScore === null || crit.aiScore === undefined) {
+        return { ok: false, error: 'This criterion is not scored in the demo. Flag it and reject without scores.' };
+      }
       if (!isValidScore(input.score)) {
         return { ok: false, error: 'Revised score must be a whole number from ' + SCORE_MIN + ' to ' + SCORE_MAX + '.' };
       }
@@ -369,7 +379,10 @@
     for (const id of review.order) {
       const c = review.criteria[id];
       aiScores[id] = c.aiScore === undefined ? null : c.aiScore;
-      finalScores[id] = input.decision === 'REJECT' ? null : c.finalScore;
+      // Final backstop. Stale state from an earlier build, or any path that got a
+      // number onto an unscored criterion, must not reach the recorded decision.
+      const unscorable = review.unscorable || c.aiScore === null || c.aiScore === undefined;
+      finalScores[id] = (input.decision === 'REJECT' || unscorable) ? null : c.finalScore;
       criterionActions[id] = c.action;
     }
     const evidence = review.order.flatMap((id) => review.criteria[id].evidence);

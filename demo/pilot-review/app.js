@@ -472,6 +472,10 @@
     const ai = suggestion.criteria.find((c) => c.criterionId === cid);
     const accept = Core.canAcceptCriterion(review, cid);
     const hasInvalid = crit.evidence.some((e) => !e.valid && !e.rejected);
+    // Blank/off-topic responses, and any criterion the evaluator left unscored,
+    // cannot take a number. The core refuses it; these flags stop the UI from
+    // offering a control that can only fail.
+    const cannotScore = review.unscorable || crit.aiScore === null || crit.aiScore === undefined;
     const draft = draftFor(review.responseId, cid);
     const statusLabel = crit.action === null ? 'Pending'
       : crit.action === 'accepted' ? 'Accepted (' + crit.finalScore + ')'
@@ -481,6 +485,7 @@
     const scoreSelect = h('select', {
       'aria-label': 'Revised score for ' + criterionNames.get(cid),
       'data-fid': 'score:' + cid,
+      disabled: locked || cannotScore,
       onchange: (e) => { draft.score = e.target.value; },
     }, h('option', { value: '' }, 'Score…'), [0, 1, 2, 3, 4].map((n) => h('option', { value: String(n) }, String(n))));
     scoreSelect.value = draft.score;
@@ -488,6 +493,7 @@
     const reviseReason = select(Core.CRITERION_REVISE_REASONS, {
       'aria-label': 'Revision reason for ' + criterionNames.get(cid),
       'data-fid': 'revise-reason:' + cid,
+      disabled: locked || cannotScore,
       onchange: (e) => { draft.reviseReason = e.target.value; },
     });
     reviseReason.value = draft.reviseReason;
@@ -528,7 +534,7 @@
         !accept.ok ? h('span', { class: 'hint' }, accept.reason) : null,
         h('div', { class: 'inline-form' },
           scoreSelect, reviseReason,
-          h('button', { type: 'button', 'data-fid': 'revise:' + cid, disabled: hasInvalid, onclick: () => criterionAction(review, cid, {
+          h('button', { type: 'button', 'data-fid': 'revise:' + cid, disabled: hasInvalid || cannotScore, onclick: () => criterionAction(review, cid, {
             action: 'revise',
             score: draft.score === '' ? null : Number(draft.score),
             reasonCode: draft.reviseReason,

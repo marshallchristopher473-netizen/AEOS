@@ -376,3 +376,73 @@ test('exports: aggregates only, with no response text, quotes, pseudonyms or IDs
   assert.ok(csv.startsWith('metric,value\n'));
   assert.equal(csv.trim().split('\n').length, Object.keys(agg).length + 1);
 });
+
+// --- Unscored criteria must stay unscored ---------------------------------
+// Regression cover for a defect where a blank, off-topic or individually
+// unscored criterion could be given a number through the ordinary revise path.
+
+test('review: no unscored criterion can take a numeric score, for any score 0-4', () => {
+  let attempted = 0;
+  const leaked = [];
+  for (const sug of Fx.suggestions) {
+    const nulls = sug.criteria.filter((c) => c.score === null || c.score === undefined);
+    if (!nulls.length) continue;
+    for (const c of nulls) {
+      for (const score of [0, 1, 2, 3, 4]) {
+        attempted++;
+        const review = Core.createReview(responseOf(sug.responseId), sug);
+        const res = Core.setCriterionAction(review, c.criterionId, {
+          action: 'revise', score, reasonCode: Core.CRITERION_REVISE_REASONS[0],
+        });
+        if (res.ok || typeof review.criteria[c.criterionId].finalScore === 'number') {
+          leaked.push(sug.responseId + '/' + c.criterionId + '=' + score);
+        }
+      }
+    }
+  }
+  assert.ok(attempted > 0, 'fixtures must contain at least one unscored criterion');
+  assert.deepEqual(leaked, [], 'numeric scores reached unscored criteria');
+});
+
+test('review: a blank response still supports flagging and reasoned rejection', () => {
+  const sug = Fx.suggestions.find((s) => s.flags.includes('BLANK'));
+  const review = Core.createReview(responseOf(sug.responseId), sug);
+  for (const id of review.order) {
+    const res = Core.setCriterionAction(review, id, {
+      action: 'flag', reasonCode: Core.CRITERION_FLAG_REASONS[0],
+    });
+    assert.ok(res.ok, 'flagging must stay available on an unscorable response');
+  }
+  const allowed = Core.allowedDecisions(review);
+  assert.ok(allowed.REJECT.ok, 'REJECT must be available once every criterion is inspected');
+  assert.ok(!allowed.ACCEPT.ok, 'ACCEPT must stay blocked on an unscorable response');
+  const record = Core.finalizeDecision(
+    review,
+    { decision: 'REJECT', reasonCode: Core.DECISION_REASONS.REJECT[0] },
+    1000,
+    '2026-12-29T00:00:00.000Z',
+  );
+  for (const id of review.order) {
+    assert.equal(record.finalScores[id], null, 'a rejected blank response must record no scores');
+  }
+});
+
+test('review: finalizeDecision records null for an unscored criterion even from stale state', () => {
+  const sug = Fx.suggestions.find((s) => s.criteria.some((c) => c.score === null || c.score === undefined)
+    && s.criteria.some((c) => typeof c.score === 'number'));
+  const review = Core.createReview(responseOf(sug.responseId), sug);
+  const nullId = sug.criteria.find((c) => c.score === null || c.score === undefined).criterionId;
+  for (const id of review.order) {
+    Core.setCriterionAction(review, id, { action: 'flag', reasonCode: Core.CRITERION_FLAG_REASONS[0] });
+  }
+  // Force the state a defective build could leave behind, bypassing the guard.
+  review.criteria[nullId].action = 'revised';
+  review.criteria[nullId].finalScore = 4;
+  const record = Core.finalizeDecision(
+    review,
+    { decision: 'REJECT', reasonCode: Core.DECISION_REASONS.REJECT[0] },
+    1000,
+    '2026-12-29T00:00:00.000Z',
+  );
+  assert.equal(record.finalScores[nullId], null, 'stale numeric state must not reach the record');
+});
