@@ -1,0 +1,116 @@
+front	back	tags
+Assessment (vs a test)	The whole process of gathering information (tests, observation, interviews, work samples, records) to make a decision; a test is one tool within it.	sped525 m01 definition praxis:III
+Five purposes of assessment	Screening, eligibility (diagnosis), instructional planning, progress monitoring, program evaluation/accountability.	sped525 m01 definition praxis:III
+Norm-referenced test	Compares a student's score with a norm group of same-age or same-grade peers; reports standard scores and percentile ranks.	sped525 m01 definition praxis:III
+Criterion-referenced test	Compares performance with a fixed standard or skill list (e.g., 90% on CVC words); shows which skills are mastered.	sped525 m01 definition praxis:III
+Compares a student with a fixed mastery standard rather than with peers: which test type?	Criterion-referenced test.	sped525 m01 reverse praxis:III
+Standardized vs norm-referenced?	Standardized = same directions, timing, scoring for all (administration). Norm-referenced = interpreted against peers (interpretation). A test can be standardized and criterion-referenced.	sped525 m01 contrast praxis:III
+Curriculum-based measurement (CBM)	Brief, timed, standardized probes of a general outcome, given repeatedly to show level and slope; mainly for progress monitoring (Deno).	sped525 m01 definition praxis:III
+Why are norm-referenced tests weak for daily lesson planning?	They are built to spread students out, so they sample few items per skill; criterion-referenced tools sample many items per skill.	sped525 m01 why praxis:III
+Formal vs informal assessment?	Formal: standardized with published norms, reliability, validity. Informal: teacher-made or flexible tools (observation, inventories, work samples) with usually unknown technical adequacy.	sped525 m01 contrast praxis:III
+IDEA initial evaluation timeline (federal)	Within 60 days of parental consent, unless the state sets its own timeline (34 CFR 300.301). Verify Maryland's COMAR timeline.	sped525 m01 law praxis:III
+List four IDEA 300.304 evaluation requirements	Variety of tools; no single measure as sole criterion; technically sound; nondiscriminatory; native language or mode of communication; valid for purpose; trained personnel; all areas of suspected disability.	sped525 m01 law praxis:III
+Two prongs of IDEA eligibility	(1) Meets criteria for one of the 13 categories AND (2) because of it, needs specially designed instruction.	sped525 m01 law praxis:III
+A parent requests an evaluation, but the student is mid-Tier 2. What must the district do?	Either seek consent to evaluate or give prior written notice of refusal; RTI cannot delay or deny an evaluation (OSEP Memo 11-07, 2011).	sped525 m01 application praxis:III
+Independent Educational Evaluation (IEE)	An evaluation by a qualified examiner not employed by the district; parents may request one at public expense if they disagree; district pays or files due process (34 CFR 300.502).	sped525 m01 law praxis:III
+Reevaluation frequency under IDEA	At least every 3 years and not more than once a year, unless the parent and district agree otherwise.	sped525 m01 law praxis:III
+Four scales of measurement	Nominal (categories), ordinal (rank), interval (equal units, no true zero), ratio (equal units, true zero).	sped525 m02 definition praxis:III
+Why should you never average percentile ranks?	They are ordinal with unequal units; convert to standard scores first.	sped525 m02 why praxis:III
+Mean vs median: which resists outliers?	Median. The mean uses every score and is pulled toward extreme values.	sped525 m02 contrast praxis:III
+Positively skewed distribution	Tail points right toward high scores; most scores are low (test too hard); mean > median.	sped525 m02 definition praxis:III
+Tail points left; most students scored high; mean below median: name it	Negatively skewed distribution (often a ceiling effect).	sped525 m02 reverse praxis:III
+Standard deviation	The square root of the average squared deviation from the mean; describes spread in the original units.	sped525 m02 definition praxis:III
+Steps to compute a population SD	Find mean; subtract mean from each score; square deviations; sum and divide by N; take the square root.	sped525 m02 definition praxis:III
+Scores 4, 6, 7, 8, 10: mean and population SD?	Mean 7; squared deviations sum to 20; variance 4; SD 2.	sped525 m02 application praxis:III
+Percent of cases within plus or minus 1 SD on the normal curve	About 68% (34.13% on each side).	sped525 m02 definition praxis:III
+Percent of cases within plus or minus 2 SD	About 95%.	sped525 m02 definition praxis:III
+Percentile rank at minus 1 SD and minus 2 SD	About the 16th and the 2nd percentiles.	sped525 m02 definition praxis:III
+Coefficient of determination	r squared: proportion of shared variance. r = .70 means about 49% shared.	sped525 m02 definition praxis:III
+Why does a restricted range lower a correlation?	A narrow band of scores leaves little variance to covary, so r shrinks even if the relationship is real.	sped525 m02 why praxis:III
+Floor effect	Too few easy items, so low performers all earn the lowest scores and differences among them are hidden.	sped525 m02 definition praxis:III
+z-score formula	z = (X - M) / SD. Mean 0, SD 1.	sped525 m03 definition praxis:III
+T-score mean and SD; formula from z	Mean 50, SD 10; T = 50 + 10z.	sped525 m03 definition praxis:III
+Standard score (deviation IQ type) mean and SD	Mean 100, SD 15; SS = 100 + 15z.	sped525 m03 definition praxis:III
+Scaled score mean and SD	Mean 10, SD 3; scaled = 10 + 3z. Used for Wechsler and CELF subtests.	sped525 m03 definition praxis:III
+NCE (normal curve equivalent)	Equal-interval scale 1 to 99, mean 50, SD 21.06; equals percentile rank only at 1, 50, 99.	sped525 m03 definition praxis:III
+Percentile rank	Percent of the norm group scoring at or below a given score. Not percent correct.	sped525 m03 definition praxis:III
+Stanine	Nine-band scale, mean 5, SD about 2; each middle band is half an SD wide; percents 4-7-12-17-20-17-12-7-4.	sped525 m03 definition praxis:III
+Convert SS 85 to z, T, scaled, PR	z -1; T 40; scaled 7; PR about 16.	sped525 m03 application praxis:III
+Convert SS 78 to z and PR	z = (78-100)/15 = -1.47; PR about 7.	sped525 m03 application praxis:III
+Convert scaled score 6 to a standard score	z = (6-10)/3 = -1.33; SS = 100 + 15(-1.33) = 80.	sped525 m03 application praxis:III
+Convert SS 88 to T and stanine	z -0.8; T 42; stanine 3.	sped525 m03 application praxis:III
+On a BASC-3 clinical scale, is a T-score of 65 good?	No. On clinical scales high T-scores signal concern (at-risk range); on adaptive scales low T-scores signal concern.	sped525 m03 application praxis:III
+Grade equivalent 3.5 actually means	The raw score equals the median raw score of norm-group students in the 5th month of Grade 3; not 'reads like a third grader.'	sped525 m03 definition praxis:III
+Give three reasons grade equivalents mislead	Interpolated/extrapolated; unequal units; ordinal (cannot average); do not show instructional level; not comparable across tests.	sped525 m03 why praxis:III
+PR vs percent correct?	PR = relative standing among peers; percent correct = proportion of items right. A student can get 70% correct and be at PR 10.	sped525 m03 contrast praxis:III
+Classical test theory equation	X = T + E: observed score equals true score plus random error.	sped525 m04 definition praxis:III
+Reliability coefficient	Proportion of observed-score variance that is true-score variance; consistency of scores (0 to 1).	sped525 m04 definition praxis:III
+Reliability standards for decisions (rule of thumb)	.90 or higher for individual eligibility decisions; .80 for screening; .60 for group data.	sped525 m04 definition praxis:III
+Test-retest reliability detects	Error from time: changes between occasions (mood, practice, health).	sped525 m04 definition praxis:III
+Alternate-forms reliability detects	Error from item sampling differences between equivalent forms.	sped525 m04 definition praxis:III
+Internal consistency	Agreement among items in one administration: split-half with Spearman-Brown, coefficient alpha, KR-20.	sped525 m04 definition praxis:III
+Percent agreement vs Cohen's kappa?	Percent agreement ignores chance agreement; kappa corrects for chance: (observed - chance)/(1 - chance).	sped525 m04 contrast praxis:III
+SEM formula	SEM = SD x square root of (1 - r).	sped525 m04 definition praxis:III
+SD 15, r .91: SEM?	15 x square root of .09 = 15 x .30 = 4.5.	sped525 m04 application praxis:III
+Confidence interval multipliers for 68%, 90%, 95%	1.00, 1.645, 1.96 times the SEM.	sped525 m04 definition praxis:III
+Score 82, SEM 4.5: 95% CI?	82 plus or minus 8.8 = about 73 to 91.	sped525 m04 application praxis:III
+Why should a team not decide from a score whose CI crosses the cut point?	The true score could be on either side of the cut; gather more evidence.	sped525 m04 why praxis:III
+SE of the difference formula	SEdiff = SD x square root of (2 - r1 - r2); a gap is reliable at 95% if it exceeds 1.96 x SEdiff.	sped525 m04 definition praxis:III
+Higher reliability makes the CI	Narrower, because the SEM is smaller.	sped525 m04 why praxis:III
+Why do some manual CIs look lopsided around the observed score?	They are centered on the estimated true score, M + r(X - M), which regresses toward the mean.	sped525 m04 why praxis:III
+Validity (modern definition)	The degree to which evidence and theory support score interpretations for proposed uses (2014 Standards).	sped525 m05 definition praxis:III
+Five sources of validity evidence (2014 Standards)	Test content; response processes; internal structure; relations to other variables; consequences of testing.	sped525 m05 definition praxis:III
+Concurrent vs predictive validity?	Both criterion-related. Concurrent: criterion measured at the same time. Predictive: criterion measured later (key for screeners).	sped525 m05 contrast praxis:III
+Construct validity evidence	Shows scores behave as theory predicts: convergent and discriminant correlations, factor structure, expected group differences.	sped525 m05 definition praxis:III
+Is face validity real validity evidence?	No. Looking right to a layperson is not evidence.	sped525 m05 why praxis:III
+Reliability and validity relationship	Reliability is necessary but not sufficient for validity.	sped525 m05 why praxis:III
+Construct-irrelevant variance	Score variation caused by something other than the target construct (e.g., English proficiency on a math word-problem test).	sped525 m05 definition praxis:III
+Construct underrepresentation	The test misses important parts of the construct (e.g., a reading test measuring only decoding).	sped525 m05 definition praxis:III
+Differential item functioning (DIF)	Examinees from different groups with the same ability have different chances of answering an item correctly.	sped525 m05 definition praxis:III
+Do mean group differences prove test bias?	No. Check for DIF, predictive bias, and irrelevant variance; differences may reflect unequal opportunity to learn.	sped525 m05 why praxis:III
+Sensitivity vs specificity?	Sensitivity: percent of truly at-risk students the screener flags. Specificity: percent of not-at-risk students it correctly passes.	sped525 m05 contrast praxis:III
+Sensitivity .90, specificity .80, 10 of 100 at risk: PPV?	9 true positives, 18 false positives; PPV = 9/27, about 33%.	sped525 m05 application praxis:III
+Newcomer EL scores low on an English vocabulary test; team suspects language disorder. Main validity problem?	Construct-irrelevant variance from limited English exposure; IDEA bars eligibility when LEP is the determinant factor.	sped525 m05 application praxis:III
+Larry P. v. Riles (1979)	Restricted the use of IQ tests to place Black students in California classes for students with intellectual disability, citing bias.	sped525 m05 law praxis:III
+WISC-V purpose and main scores	Estimates intellectual ability, ages 6 to 16; FSIQ plus five primary indexes (VC, VS, FR, WM, PS); subtests are scaled scores.	sped525 m06 definition praxis:III
+Five WISC-V primary indexes	Verbal Comprehension, Visual Spatial, Fluid Reasoning, Working Memory, Processing Speed.	sped525 m06 definition praxis:III
+WJ IV structure	Three co-normed batteries: Achievement, Cognitive Abilities, Oral Language; reports SS, PR, W scores, RPI, AE/GE.	sped525 m06 definition praxis:III
+KTEA-3 distinctive feature	Error analysis system that helps turn scores into instructional targets; ages 4 to 25.	sped525 m06 definition praxis:III
+Vineland-3 domains and score types	Communication, Daily Living Skills, Socialization (Motor for young children); ABC composite M100 SD15; v-scale subdomains M15 SD3.	sped525 m06 definition praxis:III
+Why is an adaptive behavior measure required for an ID decision?	IDEA's ID definition requires deficits in adaptive behavior alongside subaverage intellectual functioning.	sped525 m06 why praxis:III
+BASC-3 components	Teacher and Parent Rating Scales, Self-Report of Personality, Structured Developmental History, Student Observation System; T-scores with validity indexes.	sped525 m06 definition praxis:III
+Teacher and parent BASC-3 ratings disagree. What does it mean?	Behavior varies by setting and rater; disagreement is informative data, not an error.	sped525 m06 application praxis:III
+CELF-5	Language test for ages 5 to 21, usually given by an SLP; Core Language Score and index scores; subtests in scaled scores.	sped525 m06 definition praxis:III
+Are nonverbal IQ tests culture-free?	No. They reduce language demands but still depend on test-taking familiarity and culturally loaded materials.	sped525 m06 why praxis:III
+Eight test-selection criteria	Purpose; age fit with floors/ceilings; recent representative norms; reliability .90+; validity for use; fairness; examiner qualifications/administration; practicalities (cost, retest, security).	sped525 m06 definition praxis:III
+Why are old norms a problem?	Population scores drift upward over time (Flynn effect), so old norms inflate a student's standard scores.	sped525 m06 why praxis:III
+Mental Measurements Yearbook	Buros Center series of independent, expert reviews of published tests; use with the technical manual for critiques.	sped525 m06 definition praxis:III
+CHC theory	Cattell-Horn-Carroll hierarchical model of cognitive abilities (general factor plus broad abilities) used to organize most modern batteries.	sped525 m06 definition praxis:III
+IDEA definition of SLD (core)	A disorder in basic psychological processes in understanding or using language, shown as imperfect ability to listen, think, speak, read, write, spell, or calculate.	sped525 m07 law praxis:III
+What may states not do, and what must they permit, for SLD criteria?	May not require a severe ability-achievement discrepancy; must permit RTI; may permit other research-based procedures (34 CFR 300.307).	sped525 m07 law praxis:III
+Eight SLD achievement areas	Oral expression, listening comprehension, written expression, basic reading skill, reading fluency, reading comprehension, math calculation, math problem solving.	sped525 m07 law praxis:III
+SLD exclusionary factors	Visual, hearing, motor disability; ID; ED; cultural factors; environmental or economic disadvantage; limited English proficiency (as primary cause).	sped525 m07 law praxis:III
+Extra SLD documentation required	Data on appropriate instruction plus repeated achievement assessments shared with parents; an observation; a signed written report.	sped525 m07 law praxis:III
+Ability-achievement discrepancy model	Identifies SLD when achievement falls far below measured ability (e.g., 1.5 SD); critiqued as wait-to-fail and unreliable.	sped525 m07 definition praxis:III
+Dual discrepancy	Student is below peers in both level of performance and rate of growth (slope) despite quality intervention (Fuchs and Fuchs).	sped525 m07 definition praxis:III
+Stuebing et al. (2002) meta-analysis finding	Poor readers with and without an IQ discrepancy differ little on reading-related skills, weakening the discrepancy rationale.	sped525 m07 why praxis:III
+Main evidence critique of PSW models	Methods disagree on who has SLD, classification accuracy is low (many false positives), and treatment utility is unproven.	sped525 m07 why praxis:III
+Main critiques of RTI for identification	Depends on fidelity; no consensus on inadequate response; risk of delaying evaluation; may identify low achievers rather than a distinct disability.	sped525 m07 why praxis:III
+Hybrid model (Fletcher et al.)	Low achievement + inadequate response to quality instruction + exclusions ruled out; cognitive tests only for specific questions.	sped525 m07 definition praxis:III
+ID eligibility data	Significantly subaverage intellectual functioning, adaptive behavior deficits, onset in developmental period; interpret IQ with its CI.	sped525 m07 law praxis:III
+Emotional disturbance key qualifiers	One or more of five characteristics, over a long period, to a marked degree, adversely affecting performance; social maladjustment alone excluded.	sped525 m07 law praxis:III
+FSIQ 102, reading 80; slope half the expected rate after 10 weeks of fidelity Tier 3. Which models support SLD?	RTI dual discrepancy is met; a strict 1.5 SD discrepancy rule (22.5) is narrowly missed, showing model dependence.	sped525 m07 application praxis:III
+Why must directions be given exactly as written?	Norms reflect specific conditions; changing them breaks comparability with the norm group.	sped525 m08 why praxis:III
+Basal	The point below which items are assumed correct (e.g., a set run of consecutive correct items); items below it are credited.	sped525 m08 definition praxis:III
+Ceiling (discontinue rule)	The point above which items are assumed incorrect (e.g., a set run of consecutive errors); testing stops.	sped525 m08 definition praxis:III
+Reversal rule	If the basal is not met from the start point, test backward until it is.	sped525 m08 definition praxis:III
+Start at item 15; items 15-16 correct, 17 wrong; basal needs 5 in a row. Next step?	Reverse: give items 14, 13, 12 and so on until 5 consecutive correct items are established.	sped525 m08 application praxis:III
+Testing accommodation vs invalidating change?	Accommodation changes how the test is taken without changing the construct; an invalidating change alters what is measured, so normed scores no longer apply.	sped525 m08 contrast praxis:III
+Is reading a reading-comprehension passage aloud an accommodation?	No. It changes the construct to listening comprehension and invalidates the normed score.	sped525 m08 application praxis:III
+Testing the limits	After standard administration, re-presenting items with support to learn what helps; reported qualitatively only.	sped525 m08 definition praxis:III
+Behavioral observation during testing: good practice	Describe behavior, not inferences (e.g., 'asked for 4 repetitions of directions'), and end with a validity statement.	sped525 m08 definition praxis:III
+Validity statement	A sentence stating whether results are considered a valid estimate of the student's skills and why (e.g., illness, fatigue).	sped525 m08 definition praxis:III
+Rewrite 'SS 85, PR 16' for a family	'Out of 100 children her age, she scored as well as or better than about 16.' Add the CI in plain words.	sped525 m08 application praxis:III
+Six features of a family-friendly report	Referral question first; strengths; each score type explained once with a visual; CIs in plain words; integrated findings; specific recommendations.	sped525 m08 definition praxis:III
+Can parents see test protocols?	Parents may inspect and review education records, which can include protocols (34 CFR 300.613); follow district test-security procedures for copying.	sped525 m08 law praxis:III
+Who decides eligibility: the test or the team?	The team, including the parent (34 CFR 300.306). Say 'the data suggest,' not 'the test says.'	sped525 m08 why praxis:III

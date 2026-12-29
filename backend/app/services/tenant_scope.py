@@ -1,12 +1,14 @@
-"""Shared application-layer tenant scoping for service-role database access.
+"""Shared application-layer tenant scoping.
 
-The server-only Supabase service role bypasses PostgreSQL RLS. Every business
-query using that client must therefore receive a server-derived organization
-identifier and apply it explicitly. Direct client/database access is defended
-separately by the versioned RLS migration.
+Every business query receives a server-derived organization identifier and
+applies it explicitly. Business routes also query as the signed-in user, so
+PostgreSQL RLS enforces the same boundary if a filter here is ever missing.
+The few writes made with the service role bypass RLS and rely on this scoping
+and on the database's own triggers and functions.
 """
 
 from typing import Any, Dict, List
+from uuid import uuid4
 
 from fastapi import HTTPException, status
 
@@ -71,7 +73,7 @@ def insert_tenant_scoped_row(
 
     response = (
         client.table(table)
-        .insert({**payload, "organization_id": organization_id})
+        .insert({"id": str(uuid4()), **payload, "organization_id": organization_id})
         .execute()
     )
     if not response.data:

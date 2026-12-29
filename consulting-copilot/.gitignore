@@ -1,0 +1,6 @@
+# This repository is public. Real client data must never be committed.
+private/
+*.private.json
+*.private.csv
+timings-live*.csv
+drafts/
