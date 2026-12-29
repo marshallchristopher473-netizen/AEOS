@@ -58,7 +58,12 @@ def send(harness, caplog):  # noqa: F811
         caplog.clear()
         try:
             response = harness["client"].request(
-                method, path, json=body, headers={"Idempotency-Key": str(uuid.uuid4())}
+                method,
+                path,
+                # Encoded here because the test client refuses to send half an
+                # emoji or NaN, and a real caller can send both.
+                content=None if body is None else json.dumps(body),
+                headers={"Idempotency-Key": str(uuid.uuid4()), "Content-Type": "application/json"},
             )
         except Exception as exc:  # noqa: BLE001 - what the web server would print
             escaped = "".join(traceback.format_exception(exc))
