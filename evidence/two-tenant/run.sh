@@ -16,7 +16,7 @@ cleanup() {
   [ -z "$api_pid" ] || kill "$api_pid" 2>/dev/null || true
   docker rm -f "${containers[@]}" >/dev/null 2>&1 || true
   docker network rm "$net" >/dev/null 2>&1 || true
-  rm -f "$AEOS_TT_STATE/local.env"
+  rm -rf "$AEOS_TT_STATE/local.env" "$AEOS_TT_STATE/backend"
 }
 trap cleanup EXIT
 
@@ -72,8 +72,15 @@ docker run -d --name aeos-tt-gw --network "$net" -p 127.0.0.1:8000:8000 \
 wait_for 30 curl -fsS http://127.0.0.1:8000/auth/v1/health
 wait_for 30 curl -fsS "http://127.0.0.1:8000/rest/v1/students?select=id"
 
-(cd "$backend" && exec env APP_ENV=staging DEBUG=false PYTHONDONTWRITEBYTECODE=1 \
+# backend/app/core/config.py loads backend/.env over its environment, and that file may hold
+# a real project's keys. Run a copy without it, and pass nothing from this shell.
+mkdir -p "$AEOS_TT_STATE/backend"
+cp -R "$backend/app" "$AEOS_TT_STATE/backend/"
+(cd "$AEOS_TT_STATE/backend" && exec env -i PATH="$PATH" NO_PROXY="$NO_PROXY" no_proxy="$no_proxy" \
+  APP_ENV=staging DEBUG=false PYTHONDONTWRITEBYTECODE=1 \
   SUPABASE_URL=http://127.0.0.1:8000 SUPABASE_ANON_KEY="$ANON" SUPABASE_SERVICE_ROLE_KEY="$SERVICE" \
+  SUPABASE_JWKS_URL=http://127.0.0.1:8000/auth/v1/.well-known/jwks.json \
+  SUPABASE_JWT_ISSUER=http://127.0.0.1:8000/auth/v1 SUPABASE_JWT_AUDIENCE=authenticated \
   "$python" -m uvicorn app.main:app --host 127.0.0.1 --port 8001) >"$AEOS_TT_STATE/backend.log" 2>&1 &
 api_pid=$!
 wait_for 30 curl -fsS http://127.0.0.1:8001/health
