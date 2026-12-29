@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import math
 import sys
 from dataclasses import dataclass, field
 
@@ -104,6 +105,15 @@ def _parse_number(raw: str, field_name: str, line_number: int) -> float:
         raise LogError(
             f"line {line_number}: {field_name} is {text!r}, which is not a number"
         ) from exc
+    # float() accepts nan, inf and values that overflow to inf. None of them is
+    # a measurement, and each one poisons every total it reaches: an infinite
+    # amount reports an infinite rate, and nan compares false against the
+    # target, so neither fails loudly on its own.
+    if not math.isfinite(value):
+        raise LogError(
+            f"line {line_number}: {field_name} is {text!r}, which is not a finite "
+            "number. Enter the measured value."
+        )
     if value < 0:
         raise LogError(
             f"line {line_number}: {field_name} is negative ({value}). "

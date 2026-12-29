@@ -9,8 +9,9 @@ two outputs:
 
 It also enforces the blocking items from docs/revenue/quality/deck-quality-checklist.md
 that a machine can actually check: every content slide has body content, every
-content slide has speaker notes, no slide is overloaded with text, and nothing -
-body, caption or speaker notes - is left as a placeholder. A deck that fails
+content slide has speaker notes, no slide is overloaded with text by word count
+or by rendered height, and nothing - body, caption or speaker notes - is left as
+a placeholder. A deck that fails
 those does not build. That is deliberate - an unfinished sample
 argues against you more effectively than no sample at all.
 
@@ -33,6 +34,21 @@ import sys
 
 MAX_BODY_WORDS = 40
 MIN_BODY_FONT_PT = 18
+
+# Body layout, shared by the renderer and the checker so the two cannot drift.
+# The body box starts here and the footnote sits at BODY_BOTTOM_IN, so that is
+# the room bullets actually have before they collide with it.
+BODY_TOP_IN = 2.2
+BODY_BOTTOM_IN = 6.4
+BODY_LEFT_IN = 0.9
+BODY_WIDTH_IN = 11.5
+BODY_HEIGHT_IN = 4.3
+BULLET_FONT_PT = 22
+BULLET_SPACE_AFTER_PT = 16
+LINE_HEIGHT_RATIO = 1.2
+# Measured against rendered slides: a 60-character bullet holds one line at
+# this width and font, a 79-character one wraps to two.
+BULLET_CHARS_PER_LINE = 65
 
 DEFAULT_THEME = {
     "heading_font": "Georgia",
@@ -77,6 +93,28 @@ def _word_count(bullets: list[str]) -> int:
 # Whole words only. Speaker notes are prose, and a bare substring test flags
 # innocent words that happen to contain one of these ("mastodon" holds "todo").
 PLACEHOLDER_PATTERN = re.compile(r"\b(todo|tbd|fixme|lorem ipsum)\b", re.IGNORECASE)
+
+
+def _estimated_body_points(bullets: list[str]) -> float:
+    """Roughly how tall the rendered bullets will be, in points.
+
+    An estimate, not a text-metrics engine: it counts wrapped lines at a
+    measured characters-per-line and adds the paragraph spacing the renderer
+    applies. It exists because word count is the wrong proxy for vertical
+    space - twenty one-word bullets are 20 words and overflow the slide.
+    """
+    total = 0.0
+    for bullet in bullets:
+        characters = len(str(bullet))
+        lines = max(1, -(-characters // BULLET_CHARS_PER_LINE))  # ceil
+        total += lines * BULLET_FONT_PT * LINE_HEIGHT_RATIO
+        total += BULLET_SPACE_AFTER_PT
+    return total
+
+
+def _body_room_points() -> float:
+    """Points of body height available before the footnote's top edge."""
+    return (BODY_BOTTOM_IN - BODY_TOP_IN) * 72.0
 
 
 def _placeholder_problems(text: str, label: str, where: str) -> list[str]:
@@ -146,6 +184,18 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
             problems.append(
                 f"{label}: {words} words of body text exceeds the {MAX_BODY_WORDS}-word "
                 "limit. Split it or cut it."
+            )
+
+        # Word count says nothing about height. Many short bullets stay well
+        # under the word limit and still run past the footnote and off the
+        # slide, which the word gate alone will not catch.
+        needed = _estimated_body_points(bullets)
+        available = _body_room_points()
+        if needed > available:
+            problems.append(
+                f"{label}: {len(bullets)} bullets need about {needed:.0f}pt of body "
+                f"height but only {available:.0f}pt fits above the footnote, so the "
+                "slide would overflow. Cut bullets or split the slide."
             )
 
         footnote = str(slide.get("footnote") or "").strip()
@@ -307,7 +357,10 @@ def write_pptx(deck: dict, path: str) -> None:
                 by_run.font.color.rgb = muted
         else:
             body_box = slide.shapes.add_textbox(
-                Inches(0.9), Inches(2.2), Inches(11.5), Inches(4.3)
+                Inches(BODY_LEFT_IN),
+                Inches(BODY_TOP_IN),
+                Inches(BODY_WIDTH_IN),
+                Inches(BODY_HEIGHT_IN),
             )
             body_frame = body_box.text_frame
             body_frame.word_wrap = True
@@ -317,17 +370,20 @@ def write_pptx(deck: dict, path: str) -> None:
                     if position == 0
                     else body_frame.add_paragraph()
                 )
-                paragraph.space_after = Pt(16)
+                paragraph.space_after = Pt(BULLET_SPACE_AFTER_PT)
                 run = paragraph.add_run()
                 run.text = f"•   {bullet}"
-                run.font.size = Pt(22)
+                run.font.size = Pt(BULLET_FONT_PT)
                 run.font.name = theme["body_font"]
                 run.font.color.rgb = body_color
 
             footnote = str(slide_spec.get("footnote") or "").strip()
             if footnote:
                 note_box = slide.shapes.add_textbox(
-                    Inches(0.9), Inches(6.4), Inches(11.5), Inches(0.6)
+                    Inches(BODY_LEFT_IN),
+                    Inches(BODY_BOTTOM_IN),
+                    Inches(BODY_WIDTH_IN),
+                    Inches(0.6),
                 )
                 note_frame = note_box.text_frame
                 note_frame.word_wrap = True

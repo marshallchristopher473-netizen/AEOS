@@ -206,6 +206,44 @@ def test_the_split_rows_give_the_honest_rate():
     os.unlink(path)
 
 
+def test_infinite_amount_is_rejected():
+    """inf income would report an infinite rate and a PASS verdict."""
+    path = _write_log(
+        "2026-11-05,tutoring,delivery,Session,1,,\n"
+        "2026-11-05,tutoring,income,Payment,,Infinity,\n"
+    )
+    try:
+        rate_report.read_log(path)
+    except rate_report.LogError as exc:
+        assert "not a finite number" in str(exc)
+    else:
+        raise AssertionError("expected LogError for an infinite amount")
+    os.unlink(path)
+
+
+def test_nan_hours_are_rejected():
+    path = _write_log("2026-11-05,tutoring,delivery,Session,NaN,,\n")
+    try:
+        rate_report.read_log(path)
+    except rate_report.LogError as exc:
+        assert "not a finite number" in str(exc)
+    else:
+        raise AssertionError("expected LogError for nan hours")
+    os.unlink(path)
+
+
+def test_overflowing_float_is_rejected():
+    """1e309 overflows to inf rather than raising in float()."""
+    path = _write_log("2026-11-05,tutoring,income,Payment,,1e309,\n")
+    try:
+        rate_report.read_log(path)
+    except rate_report.LogError as exc:
+        assert "not a finite number" in str(exc)
+    else:
+        raise AssertionError("expected LogError for an overflowing amount")
+    os.unlink(path)
+
+
 def test_bad_date_is_rejected():
     path = _write_log("11/01/2026,deck_sprint,delivery,Build,1,,\n")
     try:
@@ -405,6 +443,43 @@ def test_deck_without_slides_is_a_clean_error():
         assert "non-empty 'slides' list" in str(exc)
     else:
         raise AssertionError("expected DeckError for an empty deck")
+
+
+def test_many_short_bullets_overflow_and_are_blocking():
+    """20 one-word bullets are 20 words, and run off the bottom of the slide."""
+    deck = _deck()
+    deck["slides"][1]["bullets"] = [f"Item{n}." for n in range(1, 21)]
+    loaded = build_deck.load_deck(_write_deck(deck))
+    assert build_deck._word_count(deck["slides"][1]["bullets"]) < build_deck.MAX_BODY_WORDS
+    problems, _ = build_deck.check_deck(loaded)
+    assert any("would overflow" in p for p in problems)
+
+
+def test_bullets_that_fit_are_not_flagged_as_overflow():
+    deck = _deck()
+    deck["slides"][1]["bullets"] = ["Four nights a week.", "Twelve minutes."]
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert not any("overflow" in p for p in problems)
+
+
+def test_wrapped_bullets_count_as_more_than_one_line():
+    """A long bullet takes two lines, so fewer of them fit."""
+    one_liner = "x" * 60
+    two_liner = "x" * 130
+    assert build_deck._estimated_body_points([two_liner]) > build_deck._estimated_body_points(
+        [one_liner]
+    )
+
+
+def test_the_real_sample_deck_has_body_height_to_spare():
+    """Guards the committed sample against a too-tight overflow estimate."""
+    deck = build_deck.load_deck(SAMPLE_DECK)
+    room = build_deck._body_room_points()
+    for slide in deck["slides"]:
+        if slide.get("layout") == "title":
+            continue
+        needed = build_deck._estimated_body_points(slide.get("bullets") or [])
+        assert needed <= room, f"{slide['title']}: {needed:.0f}pt of {room:.0f}pt"
 
 
 def test_placeholder_speaker_notes_are_blocking():
