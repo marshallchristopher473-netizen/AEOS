@@ -113,7 +113,11 @@ CI runs both on every push and PR that touches `demo/pilot-review/`
    dropped and free text is refused.
 9. **Exports** (JSON/CSV) are built in the browser and hold aggregates only: no
    response text, quotes, pseudonyms or response IDs. Every export is labelled
-   `DEMO_SYNTHETIC_NOT_EVIDENCE`.
+   `DEMO_SYNTHETIC_NOT_EVIDENCE`. The core still computes a baseline delta
+   for when a baseline is supplied, but the export names it
+   `demoClickThroughDeltaSec` and carries
+   `baselineCaveat: DEMO_CLICKTHROUGH_NOT_GRADING_TIME` (schema `v2`), so a
+   detached row cannot be read as grading time saved.
 
 ## Synthetic queue
 
