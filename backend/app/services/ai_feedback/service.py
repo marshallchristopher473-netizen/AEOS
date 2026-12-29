@@ -371,9 +371,9 @@ class AiFeedbackService:
         try:
             rubric = get_approved_rubric(payload.rubric_id, payload.rubric_version, settings.approved_rubrics)
         except RubricNotFound:
-            raise api_error(status.HTTP_422_UNPROCESSABLE_ENTITY, "rubric_not_found")
+            raise api_error(status.HTTP_422_UNPROCESSABLE_CONTENT, "rubric_not_found")
         except RubricNotApproved:
-            raise api_error(status.HTTP_422_UNPROCESSABLE_ENTITY, "rubric_not_approved")
+            raise api_error(status.HTTP_422_UNPROCESSABLE_CONTENT, "rubric_not_approved")
 
         input_sha256 = canonical_sha256(
             {
@@ -545,17 +545,17 @@ class AiFeedbackService:
         draft_text = draft_row.get("draft_text")
         if payload.decision == "accepted":
             if draft_row["status"] != "ready" or not draft_text:
-                raise api_error(status.HTTP_422_UNPROCESSABLE_ENTITY, "accept_requires_ready_draft")
+                raise api_error(status.HTTP_422_UNPROCESSABLE_CONTENT, "accept_requires_ready_draft")
             if payload.approved_text != draft_text:
-                raise api_error(status.HTTP_422_UNPROCESSABLE_ENTITY, "accepted_text_mismatch")
+                raise api_error(status.HTTP_422_UNPROCESSABLE_CONTENT, "accepted_text_mismatch")
         if payload.decision == "revised" and draft_text and payload.approved_text.strip() == draft_text.strip():
-            raise api_error(status.HTTP_422_UNPROCESSABLE_ENTITY, "revision_unchanged")
+            raise api_error(status.HTTP_422_UNPROCESSABLE_CONTENT, "revision_unchanged")
         if (
             payload.decision != "rejected"
             and draft_row.get("review_flags")
             and not payload.review_flags_acknowledged
         ):
-            raise api_error(status.HTTP_422_UNPROCESSABLE_ENTITY, "review_flags_not_acknowledged")
+            raise api_error(status.HTTP_422_UNPROCESSABLE_CONTENT, "review_flags_not_acknowledged")
 
         row = {
             "id": str(uuid.uuid4()),

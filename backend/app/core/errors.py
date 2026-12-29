@@ -97,6 +97,6 @@ async def request_validation_error(_request: Request, exc: RequestValidationErro
     return Response(
         # ASCII output, because a field name in "loc" can also hold half an emoji.
         json.dumps({"detail": jsonable_encoder(errors)}, ensure_ascii=True),
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         media_type="application/json",
     )
