@@ -63,6 +63,7 @@ CI runs both on every push and PR that touches `demo/pilot-review/`
 | `app.js` | Rendering and event wiring only. Builds the DOM without `innerHTML`. |
 | `styles.css` | Styles |
 | `tests/pilot-core.test.js` | `node:test` suite (no dependencies). Not shipped to the host. |
+| `usability/` | Facilitator script and blank results table for a 3-teacher usability check. Not shipped to the host. |
 
 ## Demonstration safety properties
 
