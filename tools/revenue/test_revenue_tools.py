@@ -166,6 +166,46 @@ def test_work_row_without_hours_is_rejected():
     os.unlink(path)
 
 
+def test_hours_on_a_money_row_are_rejected():
+    """A mixed row would drop the hours and overstate the rate."""
+    path = _write_log(
+        "2026-11-05,tutoring,delivery,Session prep,1,,\n"
+        "2026-11-05,tutoring,income,Session incl. the hour,1,60,\n"
+    )
+    try:
+        rate_report.read_log(path)
+    except rate_report.LogError as exc:
+        assert "overstate the rate" in str(exc)
+        assert "Split it" in str(exc)
+    else:
+        raise AssertionError("expected LogError for hours on an income row")
+    os.unlink(path)
+
+
+def test_money_on_a_work_row_is_rejected():
+    path = _write_log("2026-11-05,tutoring,delivery,Session,1,60,\n")
+    try:
+        rate_report.read_log(path)
+    except rate_report.LogError as exc:
+        assert "would be ignored" in str(exc)
+    else:
+        raise AssertionError("expected LogError for an amount on a delivery row")
+    os.unlink(path)
+
+
+def test_the_split_rows_give_the_honest_rate():
+    """The same two hours and $60, written correctly, report $30/hr not $60."""
+    path = _write_log(
+        "2026-11-05,tutoring,delivery,Session prep,1,,\n"
+        "2026-11-05,tutoring,delivery,Session,1,,\n"
+        "2026-11-05,tutoring,income,Session payment,,60,\n"
+    )
+    totals = rate_report.summarize(rate_report.read_log(path))["tutoring"]
+    assert totals.total_hours == 2.0
+    assert totals.effective_rate == 30.0
+    os.unlink(path)
+
+
 def test_bad_date_is_rejected():
     path = _write_log("11/01/2026,deck_sprint,delivery,Build,1,,\n")
     try:
@@ -365,6 +405,34 @@ def test_deck_without_slides_is_a_clean_error():
         assert "non-empty 'slides' list" in str(exc)
     else:
         raise AssertionError("expected DeckError for an empty deck")
+
+
+def test_placeholder_speaker_notes_are_blocking():
+    """Section A bans placeholder notes, not only empty ones."""
+    deck = _deck()
+    deck["slides"][1]["notes"] = (
+        "TODO: write the actual speaker notes for this slide before sending."
+    )
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("speaker notes contains a placeholder" in p for p in problems)
+
+
+def test_placeholder_notes_on_the_title_slide_are_blocking():
+    deck = _deck()
+    deck["slides"][0]["notes"] = "TBD before the run-through, fill this in properly."
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("speaker notes contains a placeholder" in p for p in problems)
+
+
+def test_a_word_merely_containing_todo_is_not_a_placeholder():
+    """'mastodon' holds 'todo'; a substring test would flag innocent prose."""
+    deck = _deck()
+    deck["slides"][1]["notes"] = (
+        "Open with the mastodon example, then let them sit with it for a moment "
+        "before you move on to the routine itself."
+    )
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert problems == []
 
 
 def test_footnote_is_checked_for_placeholders():

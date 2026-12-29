@@ -22,6 +22,11 @@ Log format (docs/revenue/evidence/time-and-income-log.csv):
 
 Amounts are always written as positive numbers. The category decides whether a
 number is added or subtracted, so there are no minus signs to get wrong.
+
+Each row carries hours or money, never both: an hour written on an income row
+would be dropped from the totals and the rate would come out too high, so a
+mixed row is rejected rather than quietly half-read. Log the work and the
+payment as two rows.
 """
 
 from __future__ import annotations
@@ -148,11 +153,28 @@ def parse_entries(rows, columns) -> list[Entry]:
 
         if category in HOUR_CATEGORIES and hours <= 0:
             raise LogError(
-                f"line {line_number}: a {category} row needs hours greater than zero"
+                f"line {line_number}: this {category} row needs hours greater than zero"
             )
         if category in MONEY_CATEGORIES and amount <= 0:
             raise LogError(
-                f"line {line_number}: a {category} row needs amount_usd greater than zero"
+                f"line {line_number}: this {category} row needs amount_usd greater than zero"
+            )
+
+        # A row carries hours or money, never both. The totals below read only
+        # the field its category owns, so accepting a mixed row would drop the
+        # other value silently and report a rate that is too good.
+        if category in HOUR_CATEGORIES and amount > 0:
+            raise LogError(
+                f"line {line_number}: this {category} row also carries amount_usd "
+                f"{amount:g}, which would be ignored. Split it: keep the hours on "
+                "this row and put the money on its own income or fee row."
+            )
+        if category in MONEY_CATEGORIES and hours > 0:
+            raise LogError(
+                f"line {line_number}: this {category} row also carries hours "
+                f"{hours:g}, which would be ignored and would overstate the rate. "
+                "Split it: keep the amount on this row and put the hours on their "
+                "own acquisition, delivery or admin row."
             )
 
         entries.append(

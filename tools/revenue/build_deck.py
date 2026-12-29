@@ -9,8 +9,9 @@ two outputs:
 
 It also enforces the blocking items from docs/revenue/quality/deck-quality-checklist.md
 that a machine can actually check: every content slide has body content, every
-content slide has speaker notes, and no slide is overloaded with text. A deck
-that fails those does not build. That is deliberate - an unfinished sample
+content slide has speaker notes, no slide is overloaded with text, and nothing -
+body, caption or speaker notes - is left as a placeholder. A deck that fails
+those does not build. That is deliberate - an unfinished sample
 argues against you more effectively than no sample at all.
 
 Usage:
@@ -27,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 
 MAX_BODY_WORDS = 40
@@ -72,6 +74,28 @@ def _word_count(bullets: list[str]) -> int:
     return sum(len(str(bullet).split()) for bullet in bullets)
 
 
+# Whole words only. Speaker notes are prose, and a bare substring test flags
+# innocent words that happen to contain one of these ("mastodon" holds "todo").
+PLACEHOLDER_PATTERN = re.compile(r"\b(todo|tbd|fixme|lorem ipsum)\b", re.IGNORECASE)
+
+
+def _placeholder_problems(text: str, label: str, where: str) -> list[str]:
+    """Blocking problems for one piece of slide text, or an empty list."""
+    found: list[str] = []
+    marker = PLACEHOLDER_PATTERN.search(text)
+    if marker:
+        found.append(
+            f"{label}: {where} contains a placeholder "
+            f"({marker.group(0)!r} in {text[:40]!r})"
+        )
+    stripped = text.strip()
+    if stripped.startswith("[") and stripped.endswith("]"):
+        found.append(
+            f"{label}: {where} contains an unreplaced bracket ({text[:40]!r})"
+        )
+    return found
+
+
 def check_deck(deck: dict) -> tuple[list[str], list[str]]:
     """Return (blocking_problems, warnings) for a loaded deck."""
     problems: list[str] = []
@@ -92,7 +116,12 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
         notes = str(slide.get("notes") or "").strip()
         if not notes:
             problems.append(f"{label}: has no speaker notes")
-        elif len(notes.split()) < 10:
+        else:
+            # Section A of the checklist bans placeholder notes, not only empty
+            # ones. Notes long enough to clear the word count below can still be
+            # a note to self, so they are scanned like any other text.
+            problems.extend(_placeholder_problems(notes, label, "speaker notes"))
+        if notes and len(notes.split()) < 10:
             warnings.append(
                 f"{label}: speaker notes are only {len(notes.split())} words; "
                 "would they let someone else deliver this slide?"
@@ -121,11 +150,7 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
 
         footnote = str(slide.get("footnote") or "").strip()
         for text in [str(b) for b in bullets] + ([footnote] if footnote else []):
-            lowered = text.lower()
-            if "lorem ipsum" in lowered or "todo" in lowered or "tbd" in lowered:
-                problems.append(f"{label}: contains a placeholder ({text[:40]!r})")
-            if text.strip().startswith("[") and text.strip().endswith("]"):
-                problems.append(f"{label}: contains an unreplaced bracket ({text[:40]!r})")
+            problems.extend(_placeholder_problems(text, label, "body"))
 
         if footnote and len(footnote.split()) > 25:
             warnings.append(
