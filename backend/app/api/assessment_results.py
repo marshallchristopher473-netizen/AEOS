@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends, Query, status
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, status
 
 from app.core.dependencies import get_current_actor, require_privileged_write
 from app.models.schemas import (
@@ -20,30 +22,31 @@ def create_assessment_result(
 ):
     service = AssessmentResultService(client)
     return service.create_assessment_result(
-        {**payload.model_dump(exclude_none=True), "created_by": actor.user_id},
+        # PostgREST expects the validated UUID as a string.
+        {**payload.model_dump(mode="json", exclude_none=True), "created_by": actor.user_id},
         actor.organization_id,
     )
 
 
 @router.get("", response_model=list[AssessmentResultResponse])
 def list_assessment_results(
-    assessment_id: str | None = Query(default=None, min_length=1),
+    assessment_id: UUID | None = None,
     actor: AuthenticatedActor = Depends(get_current_actor),
     client=Depends(get_supabase_admin_client),
 ):
     return AssessmentResultService(client).list_assessment_results(
         actor.organization_id,
-        assessment_id=assessment_id,
+        assessment_id=str(assessment_id) if assessment_id else None,
     )
 
 
 @router.get("/{assessment_result_id}", response_model=AssessmentResultResponse)
 def get_assessment_result(
-    assessment_result_id: str,
+    assessment_result_id: UUID,
     actor: AuthenticatedActor = Depends(get_current_actor),
     client=Depends(get_supabase_admin_client),
 ):
     return AssessmentResultService(client).get_assessment_result(
-        assessment_result_id,
+        str(assessment_result_id),
         actor.organization_id,
     )

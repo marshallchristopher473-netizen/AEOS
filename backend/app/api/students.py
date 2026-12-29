@@ -1,10 +1,13 @@
+import re
+from datetime import date
 from typing import Optional
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, status
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.core.dependencies import get_current_actor, require_privileged_write
-from app.models.schemas import AuthenticatedActor
+from app.models.schemas import AuthenticatedActor, RequestModel
 from app.services.audit_log import record_audit_event
 from app.services.supabase_service import get_supabase_admin_client
 from app.services.tenant_scope import (
@@ -17,16 +20,25 @@ from app.services.tenant_scope import (
 router = APIRouter(prefix="/students", tags=["students"])
 
 
-class StudentCreateRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    school_id: Optional[str] = None
+class StudentCreateRequest(RequestModel):
+    school_id: Optional[UUID] = None
     student_number: Optional[str] = None
     first_name: str = Field(..., min_length=1)
     last_name: str = Field(..., min_length=1)
     grade_level: Optional[str] = None
     iep_status: bool = False
-    birth_date: Optional[str] = None
+    birth_date: Optional[date] = None
+
+    @field_validator("birth_date", mode="before")
+    @classmethod
+    def _birth_date_is_iso_text(cls, value):
+        # Pydantic alone would also read a number as a Unix timestamp, and would
+        # raise a plain ValueError (a 500, not a 422) for the year 0000.
+        if value is not None and not (
+            isinstance(value, str) and re.fullmatch(r"(?!0000)[0-9]{4}-[0-9]{2}-[0-9]{2}", value)
+        ):
+            raise ValueError("must be a date in YYYY-MM-DD form")
+        return value
 
 
 class StudentResponse(BaseModel):
@@ -50,11 +62,13 @@ def create_student(
     actor: AuthenticatedActor = Depends(require_privileged_write),
     client=Depends(get_supabase_admin_client),
 ):
+    # PostgREST expects validated UUIDs and dates as strings.
+    data = payload.model_dump(mode="json", exclude_none=True)
     if payload.school_id:
         assert_related_row_in_tenant(
             client,
             "schools",
-            payload.school_id,
+            data["school_id"],
             actor.organization_id,
             "School not found",
         )
@@ -63,7 +77,7 @@ def create_student(
         client,
         "students",
         {
-            **payload.model_dump(exclude_none=True),
+            **data,
             "created_by": actor.user_id,
         },
         actor.organization_id,
@@ -91,14 +105,14 @@ def list_students(
 
 @router.get("/{student_id}", response_model=StudentResponse)
 def get_student(
-    student_id: str,
+    student_id: UUID,
     actor: AuthenticatedActor = Depends(get_current_actor),
     client=Depends(get_supabase_admin_client),
 ):
     row = get_tenant_scoped_row(
         client,
         "students",
-        student_id,
+        str(student_id),
         actor.organization_id,
         "Student not found",
     )

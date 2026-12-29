@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends, Header, Query, Response, status
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, Header, Response, status
 
 from app.core.ai_feedback_settings import AiFeedbackSettings, get_ai_feedback_settings
 from app.core.dependencies import get_current_actor, require_privileged_write
@@ -46,26 +48,26 @@ def create_feedback_draft(
 
 @router.get("/drafts", response_model=list[AiFeedbackDraftResponse])
 def list_feedback_drafts(
-    assessment_id: str = Query(..., min_length=1),
+    assessment_id: UUID,
     actor: AuthenticatedActor = Depends(get_current_actor),
     client=Depends(get_supabase_admin_client),
     settings: AiFeedbackSettings = Depends(get_ai_feedback_settings),
 ):
     service = AiFeedbackService(client, settings)
     service.ensure_available(actor)
-    return service.list_drafts(assessment_id, actor)
+    return service.list_drafts(str(assessment_id), actor)
 
 
 @router.get("/drafts/{draft_id}", response_model=AiFeedbackDraftResponse)
 def get_feedback_draft(
-    draft_id: str,
+    draft_id: UUID,
     actor: AuthenticatedActor = Depends(get_current_actor),
     client=Depends(get_supabase_admin_client),
     settings: AiFeedbackSettings = Depends(get_ai_feedback_settings),
 ):
     service = AiFeedbackService(client, settings)
     service.ensure_available(actor)
-    return service.get_draft(draft_id, actor)
+    return service.get_draft(str(draft_id), actor)
 
 
 @router.post(
@@ -74,7 +76,7 @@ def get_feedback_draft(
     status_code=status.HTTP_201_CREATED,
 )
 def record_feedback_decision(
-    draft_id: str,
+    draft_id: UUID,
     payload: AiFeedbackDecisionCreateRequest,
     response: Response,
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
@@ -87,7 +89,7 @@ def record_feedback_decision(
     service = AiFeedbackService(client, settings)
     service.ensure_available(actor)
     draft, created = service.record_decision(
-        draft_id, payload, parse_idempotency_key(idempotency_key), actor
+        str(draft_id), payload, parse_idempotency_key(idempotency_key), actor
     )
     if not created:
         response.status_code = status.HTTP_200_OK
@@ -100,7 +102,7 @@ def record_feedback_decision(
     status_code=status.HTTP_201_CREATED,
 )
 def create_plan_from_feedback(
-    draft_id: str,
+    draft_id: UUID,
     payload: AiFeedbackPlanCreateRequest,
     actor: AuthenticatedActor = Depends(require_privileged_write),
     client=Depends(get_supabase_admin_client),
@@ -112,4 +114,4 @@ def create_plan_from_feedback(
     already created from that decision."""
     service = AiFeedbackService(client, settings)
     service.ensure_available(actor)
-    return InterventionPlanResponse(**service.create_plan_from_feedback(draft_id, payload, actor))
+    return InterventionPlanResponse(**service.create_plan_from_feedback(str(draft_id), payload, actor))

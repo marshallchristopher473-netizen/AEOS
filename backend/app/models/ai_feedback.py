@@ -16,8 +16,11 @@ Three distinct things are kept apart here and must not be conflated:
 """
 
 from typing import List, Literal, Optional
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from app.models.schemas import RequestModel
 
 MAX_RESPONSE_CHARS = 4000
 MAX_SOURCE_CHARS = 6000
@@ -187,13 +190,11 @@ class ValidatedFeedback(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-class AiFeedbackDraftCreateRequest(BaseModel):
+class AiFeedbackDraftCreateRequest(RequestModel):
     """Organization, student, author, model and instructions are never
     accepted from the client; ``extra="forbid"`` rejects any attempt."""
 
-    model_config = ConfigDict(extra="forbid")
-
-    assessment_id: str = Field(..., min_length=1, max_length=64)
+    assessment_id: UUID
     rubric_id: str = Field(..., min_length=1, max_length=64)
     rubric_version: str = Field(..., min_length=1, max_length=32)
     response_text: str = Field(..., min_length=1, max_length=MAX_RESPONSE_CHARS)
@@ -208,9 +209,7 @@ class AiFeedbackDraftCreateRequest(BaseModel):
         return value
 
 
-class AiFeedbackDecisionCreateRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
+class AiFeedbackDecisionCreateRequest(RequestModel):
     decision: Decision
     approved_text: Optional[str] = Field(default=None, min_length=1, max_length=MAX_APPROVED_TEXT_CHARS)
     review_flags_acknowledged: bool = False
@@ -227,15 +226,13 @@ class AiFeedbackDecisionCreateRequest(BaseModel):
         return self
 
 
-class AiFeedbackPlanCreateRequest(BaseModel):
+class AiFeedbackPlanCreateRequest(RequestModel):
     """Turn a draft's teacher-approved feedback into an intervention plan.
 
     The plan summary is the approved text of the draft's current decision,
     read on the server. Student, assessment, summary, author and organization
     are never accepted from the client; ``extra="forbid"`` rejects any attempt.
     """
-
-    model_config = ConfigDict(extra="forbid")
 
     title: str = Field(..., min_length=1, max_length=200)
     # Same values as InterventionPlanPriority and the creatable statuses in
