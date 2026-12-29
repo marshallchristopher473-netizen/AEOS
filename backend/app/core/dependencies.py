@@ -3,12 +3,12 @@ from pydantic import ValidationError
 
 from app.core.auth import get_current_user
 from app.models.schemas import AuthenticatedActor
-from app.services.supabase_service import get_supabase_admin_client
+from app.services.supabase_service import get_supabase_user_client
 
 
 async def get_db_user(
     user_payload: dict = Depends(get_current_user),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     """Resolve the verified JWT subject to exactly one active AEOS user row."""
     auth_user_id = user_payload.get("sub")
@@ -44,8 +44,8 @@ async def get_db_user(
     # An active membership in a suspended organization is not an active actor.
     # `organizations.status` is the tenant lifecycle control used for
     # offboarding, non-payment and breach containment; it must be enforced on
-    # the application path as well as in RLS (see migration 004), because the
-    # service-role client this function uses deliberately bypasses RLS.
+    # the application path as well as in RLS (see migration 004), so that
+    # neither layer is the only thing keeping a suspended tenant out.
     organization = (
         client.table("organizations")
         .select("id,status")

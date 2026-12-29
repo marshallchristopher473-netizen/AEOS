@@ -36,7 +36,7 @@ from app.models.ai_feedback import provider_output_json_schema
 from app.models.schemas import AuthenticatedActor
 from app.services.ai_feedback.rubrics import canonical_sha256, load_registry
 from app.services.ai_feedback.service import reservation_microusd
-from app.services.supabase_service import get_supabase_admin_client
+from app.services.supabase_service import get_supabase_admin_client, get_supabase_user_client
 from tests.fakes import ASSESSMENT_A, ASSESSMENT_B, ORG_A, ORG_B, STUDENT_A, USER_A, USER_B, FakeQuery
 
 FIXTURES = json.loads(
@@ -146,6 +146,7 @@ def _clear_model_cache():
 def harness(fake_db, actor_a):
     state = {"settings": settings(), "provider": FakeProvider(), "actor": actor_a}
     app.dependency_overrides[get_current_actor] = lambda: state["actor"]
+    app.dependency_overrides[get_supabase_user_client] = lambda: fake_db
     app.dependency_overrides[get_supabase_admin_client] = lambda: fake_db
     app.dependency_overrides[get_ai_feedback_settings] = lambda: state["settings"]
     app.dependency_overrides[get_feedback_provider_factory] = lambda: (lambda _settings: state["provider"])

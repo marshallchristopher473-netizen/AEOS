@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 from app.core.dependencies import get_current_actor, require_admin, require_privileged_write
 from app.models.schemas import AuthenticatedActor, RequestModel
-from app.services.supabase_service import get_supabase_admin_client
+from app.services.supabase_service import get_supabase_user_client
 from app.services.tenant_scope import (
     assert_related_row_in_tenant,
     get_tenant_scoped_row,
@@ -60,7 +60,7 @@ class InterventionPlanResponse(BaseModel):
 def create_intervention_plan(
     payload: InterventionPlanCreateRequest,
     actor: AuthenticatedActor = Depends(require_privileged_write),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     # PostgREST expects the validated UUIDs as strings.
     data = payload.model_dump(mode="json", exclude_none=True)
@@ -97,7 +97,7 @@ def create_intervention_plan(
 @router.get("", response_model=list[InterventionPlanResponse])
 def list_intervention_plans(
     actor: AuthenticatedActor = Depends(get_current_actor),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     return [
         InterventionPlanResponse(**row)
@@ -113,7 +113,7 @@ def list_intervention_plans(
 def get_intervention_plan(
     plan_id: UUID,
     actor: AuthenticatedActor = Depends(get_current_actor),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     row = get_tenant_scoped_row(
         client,
@@ -129,7 +129,7 @@ def get_intervention_plan(
 def list_intervention_plan_audit_events(
     plan_id: UUID,
     actor: AuthenticatedActor = Depends(require_admin),
-    client=Depends(get_supabase_admin_client),
+    client=Depends(get_supabase_user_client),
 ):
     """Org admins only, matching the audit_logs read policy. A plan in another
     organization is reported as not found."""

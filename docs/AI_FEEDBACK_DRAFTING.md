@@ -32,7 +32,7 @@ The only record approved feedback can reach is an intervention plan, and only th
 | `ai_recommendations` (migration 001) | Unused by any service or route. One free-text column, a `confidence_score`, and a status the teacher would change by `UPDATE`. Its 003/004 policies let teachers update it. | **No.** Recording a decision by updating the AI row would let the AI text be overwritten by, and become indistinguishable from, teacher-approved text. It also lacks criterion links, evidence spans, versions and an idempotency key. |
 | `assessment_results` review semantics | Every save is a new row; nothing is edited in place; latest row is current. | **Matched.** Decisions follow the same append-only rule. |
 | `tenant_scope.py`, `require_privileged_write`, `get_current_actor` | Server-derived organization, role and author; 404 for foreign rows. | **Reused** for every query and write. |
-| Supabase service-role client | Server-only; bypasses RLS, so app-layer scoping is mandatory. | **Reused**, plus database-level controls below. |
+| Supabase clients | Reads use the signed-in teacher's own access under RLS. The service-role client is server-only, bypasses RLS and saves the reservation, draft, decision and plan. | **Reused**, plus database-level controls below. |
 | Draft PR #30 synthetic harness | Original passage, provisional rubric RUB-CER3 (status `PROPOSED-UNREVIEWED`), 10 authored responses incl. two injection attempts. | **Copied** (passage, rubric, four responses) with provenance; rubric status left unreviewed. |
 
 **Narrow versioned change:** forward-only migration `006_ai_feedback_drafts.sql` adds three tables and edits none of 001–005.
@@ -71,7 +71,7 @@ Database guarantees (all executed against PostgreSQL 16 in tests): RLS enabled a
 | Requirement | Implementation | Test (all deterministic fixtures) |
 | --- | --- | --- |
 | Server-mediated, no browser provider call | Only the backend constructs the SDK client; the browser posts to `/api/ai-feedback/*` | `test_frontend_never_calls_a_provider_or_reads_provider_config`, frontend contract tests |
-| No service-role exposure | Unchanged server-only client; frontend scanned | existing `test_service_role_key_is_not_referenced_by_frontend_source` + the scan above |
+| No service-role exposure | Server-only client, limited to four listed routes; frontend scanned | `test_database_access.py`, `test_service_role_key_is_not_referenced_by_frontend_source` + the scan above |
 | Configurable model, never stale | `AEOS_AI_FEEDBACK_MODEL` has no default; `models.retrieve` must return it with `structured_outputs.supported` and enough `max_tokens`; cached 10 min (failures 30 s) | `test_model_check_fails_closed[*]`, `test_unavailable_model_fails_before_any_reservation_or_call` |
 | Secret handling | Key read from env, `repr=False`, passed explicitly; ambient `ANTHROPIC_*` env ignored; base URL pinned and must be `https` | `test_real_adapter_uses_only_explicit_credentials_and_endpoint`, `test_settings_never_expose_the_api_key` |
 | Server-owned instructions | Constant `SYSTEM_INSTRUCTIONS`, hash pinned to `PROMPT_VERSION` | `test_system_instructions_are_pinned_to_the_prompt_version`, `extra="forbid"` rejects `system_prompt`/`model_id` fields |

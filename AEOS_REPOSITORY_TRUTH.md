@@ -27,7 +27,7 @@ Codespace.
 |---|---|
 | Backend | `backend/app/main.py`; FastAPI routes in `backend/app/api/` for health, students, assessments, assessment results, intervention plans, and AI feedback. |
 | Authentication and authorization | `backend/app/core/auth.py` verifies Supabase JWTs using configured JWKS, issuer, audience, signature, and expiry. `backend/app/core/dependencies.py` maps the verified subject to an active database user and organization and derives role/tenant context server-side. |
-| Tenant-scoped data access | `backend/app/services/tenant_scope.py`; shared service-role queries apply server-derived organization filters. |
+| Tenant-scoped data access | `backend/app/services/tenant_scope.py` applies server-derived organization filters; `backend/app/services/supabase_service.py` runs business routes as the signed-in user under RLS and lists the four writes that use the service role. |
 | Database | Ten ordered SQL migrations, `backend/supabase/migrations/001_initial_schema.sql` through `010_intervention_plan_audit.sql`; tenant RLS policies and related hardening are present in migrations 002–008. |
 | Frontend | Next.js app in `frontend/src/app/`, shared API/auth helpers in `frontend/src/lib/`, and six JavaScript/Python test files in `frontend/tests/`. |
 | Backend tests | `backend/tests/` contains 24 `test_*.py` modules, including auth, authorization, route authentication, RLS enforcement, assessments, student, result, intervention, and AI-feedback coverage. |

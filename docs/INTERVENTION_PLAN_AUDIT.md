@@ -84,4 +84,4 @@ too. Removing a whole organization removes its audit trail with it.
 | Plan **reads** are not audited | Student reads are audited by the application; plan reads are not yet. | Decide with the pilot's data-use agreement |
 | `audit_logs` rows can still be **deleted** by the service role | Needed for organization offboarding (`ON DELETE CASCADE`) and retention. Clients have no DELETE policy. | Retention policy in M6 |
 | A school or AI draft deleted with **no signed-in member** is not recorded | There is no user to attribute it to. Clients cannot do this; only the service role or SQL console can. | Retention policy in M6 |
-| A student **inserted by a service-role script** is not audited | The API writes `student.create` itself; the trigger covers signed-in members. | Before any bulk import |
+| A student **inserted by a service-role script** is not audited | The API creates students as the signed-in member, which the trigger covers. A script has no signed-in member. | Before any bulk import |

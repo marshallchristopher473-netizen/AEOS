@@ -23,6 +23,7 @@ auth.get_current_user = unavailable_identity
 sys.modules['app.core.auth'] = auth
 storage = types.ModuleType('app.services.supabase_service')
 storage.get_supabase_admin_client = unavailable_storage
+storage.get_supabase_user_client = unavailable_storage
 sys.modules['app.services.supabase_service'] = storage
 
 from app.core.dependencies import get_db_user, get_current_actor, require_privileged_write

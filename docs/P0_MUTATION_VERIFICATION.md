@@ -93,8 +93,8 @@ test: CI stays green while proving nothing.
 | M12 | INSERT binds `created_by` to the acting user | `students_insert` drops the actor binding | `TestCrossTenantInsertDenial::test_insert_claiming_foreign_creator_is_rejected` |
 | M13 | FK relationships stay inside the tenant | `assessments_insert` FK check collapsed to a tautology | `TestCrossTenantInsertDenial::test_assessment_cannot_reference_foreign_tenant_student` |
 | M14 | `organization_id` / `created_by` immutable on UPDATE | identity trigger neutered | `TestPeerAccessSemantics::test_ownership_columns_remain_immutable_on_peer_update` |
-| M15 | Service-role queries carry a server-derived tenant | list and get-by-id drop their tenant filter | `test_students.py::test_cross_tenant_student_object_is_indistinguishable_from_missing` |
-| M16 | Service-role credential never reaches an ordinary request | browser falls back to `SUPABASE_SERVICE_ROLE_KEY` when no user token is present | `test_security_artifacts.py::test_service_role_key_is_not_referenced_by_frontend_source` |
+| M15 | Business queries carry a server-derived tenant | list and get-by-id drop their tenant filter | `test_students.py::test_cross_tenant_student_object_is_indistinguishable_from_missing` |
+| M16 | Service-role credential never reaches an ordinary request | browser falls back to `SUPABASE_SERVICE_ROLE_KEY` when no user token is present; login lookup, or the per-user client, uses the service role; a token naming another database role is forwarded | `test_security_artifacts.py::test_service_role_key_is_not_referenced_by_frontend_source`; `test_database_access.py` |
 | M17 | Authentication and authorization deny by default | missing credentials return a default subject; role check always allows | `test_auth.py::test_missing_credentials_are_401`; `test_authorization.py::test_support_role_is_forbidden_from_privileged_writes` |
 | M18a | Expired tokens rejected | `verify_exp: False` | `test_auth.py::test_invalid_required_claims_are_401[exp]` |
 | M18b | Wrong issuer rejected | `verify_iss: False` | `test_auth.py::test_invalid_required_claims_are_401[iss]` |
@@ -240,12 +240,12 @@ merely passing:
   student information is used at any point.
 - **Disposable databases only.** Each run creates and drops its own scratch
   database. The production database is never used.
-- **RLS measures the direct-database / PostgREST boundary.** The FastAPI path
-  connects with the service-role client, which carries `BYPASSRLS`, so RLS does
-  not constrain application traffic today. That path is defended separately by
-  explicit application-layer tenant scoping (M15) and is measured by the
-  application-layer mutations.
-- **M16 is verified at source level.** The harness performs a textual
+- **RLS measures the direct-database / PostgREST boundary.** Business routes
+  query as the signed-in user, so RLS constrains them as well, in addition to
+  explicit application-layer tenant scoping (M15). The exceptions are the four
+  service-role writes listed in `backend/app/services/supabase_service.py`,
+  which carry `BYPASSRLS`.
+- **The frontend M16 case is verified at source level.** The harness performs a textual
   substitution in the frontend and does not run a frontend build, so it proves
   the guard against service-role exposure is live, not that the mutated
   frontend would compile.

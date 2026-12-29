@@ -3,8 +3,8 @@
 What the in-memory fake cannot show:
 
   * every intervention plan create and update writes an audit row in the same
-    transaction, whichever path made it (FastAPI service role or a teacher
-    through the Supabase data API under RLS);
+    transaction, whichever path made it (the API or a teacher through the
+    Supabase data API, both under RLS);
   * if the audit row cannot be written, the plan is not saved (atomicity),
     with a negative control proving the probe targets the audit write;
   * audit_logs refuses UPDATE for every role, with a negative control;
@@ -30,8 +30,10 @@ from tests.test_create_persists_real_db import (  # noqa: F401 - fixtures are us
     RealDbClient,
     TEACHER_A,
     admin_db,
+    connected_as,
     fresh_database,
     real_client,
+    real_service_role_client,
 )
 from tests.test_rls_enforcement import (
     ADMIN_A,
@@ -390,11 +392,15 @@ def test_client_roles_cannot_call_the_plan_function(fresh_database, role):
 # ---------------------------------------------------------------------------
 
 
-def test_service_creates_the_plan_through_the_database_function(fresh_database, real_client, admin_db):
+def test_service_creates_the_plan_through_the_database_function(
+    fresh_database, real_client, real_service_role_client, admin_db
+):
     with psycopg.connect(fresh_database, autocommit=True) as setup:
         chain = approved_chain(setup)
     service = AiFeedbackService(
-        real_client, SimpleNamespace(enabled=True, organization_allowlist=frozenset({ORG_A}))
+        real_client,
+        SimpleNamespace(enabled=True, organization_allowlist=frozenset({ORG_A})),
+        service_role_client=real_service_role_client,
     )
 
     plan = service.create_plan_from_feedback(
@@ -412,15 +418,20 @@ def test_service_creates_the_plan_through_the_database_function(fresh_database, 
     assert repeat.value.detail["code"] == "plan_already_created"
 
 
-def test_service_refuses_an_admin_acting_for_the_teacher(fresh_database, real_client):
+def test_service_refuses_an_admin_acting_for_the_teacher(fresh_database, real_service_role_client):
     with psycopg.connect(fresh_database, autocommit=True) as setup:
         chain = approved_chain(setup)
-    service = AiFeedbackService(
-        real_client, SimpleNamespace(enabled=True, organization_allowlist=frozenset({ORG_A}))
-    )
     admin = AuthenticatedActor(user_id=ADMIN_A, organization_id=ORG_A, role="admin", auth_user_id=AUTH_ADMIN_A)
 
-    with pytest.raises(HTTPException) as refused:
-        service.create_plan_from_feedback(chain["draft_id"], AiFeedbackPlanCreateRequest(title=PLAN_TITLE), admin)
+    with connected_as(fresh_database, "authenticated", AUTH_ADMIN_A) as admin_client:
+        service = AiFeedbackService(
+            admin_client,
+            SimpleNamespace(enabled=True, organization_allowlist=frozenset({ORG_A})),
+            service_role_client=real_service_role_client,
+        )
+        with pytest.raises(HTTPException) as refused:
+            service.create_plan_from_feedback(
+                chain["draft_id"], AiFeedbackPlanCreateRequest(title=PLAN_TITLE), admin
+            )
 
     assert refused.value.status_code == 403
