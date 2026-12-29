@@ -23,6 +23,8 @@ delivery, or launch. Filling blanks or passing a gate does not authorize live ac
 | Artifact basis | One 12-slide ELA lesson artifact, inspected in the founder's prior review |
 | Artifact ID / location (private store) | |
 | Inspection record ID / location | |
+| Content-rights record ID / location (private store) | |
+| Content rights confirmed by / date | |
 | Artifact re-checked against this page by / date | |
 | Documented gaps (each one: FIXED before sale, or DISCLOSED to the buyer below) | |
 
@@ -34,6 +36,12 @@ broader AEOS usage data was unavailable. Cost rows require `ACTUAL` or `NOT MEAS
 
 **Bound:** the deliverable may promise only what the inspected artifact contains, after the gaps are fixed or
 disclosed. Anything else is out of scope.
+
+**Content rights:** every part of the deliverable (text, images, audio, video, and quoted material) must have a
+recorded basis for selling it. Either the seller created it and no employer or co-author has a claim to it, or the
+rights holder gave written permission or a license that allows sale. Being able to open, edit, or teach from a file is
+not permission to sell it, and neither is being listed as its owner. Anything unclear counts as **not confirmed**. The
+record stays in the private store; do not name the creator or rights holder in this repository.
 
 ## 3. Exclusions (not part of this offer)
 
@@ -68,6 +76,8 @@ delivery, or launch.
 
 **PROCEED to that decision only when every box is checked:**
 
+- [ ] Content rights are confirmed in writing for every part of the deliverable (section 2). Check this first: without it,
+      the remaining boxes do not matter.
 - [ ] Every section 1 and section 2 field is filled, dated, and reviewed by the DO.
 - [ ] Each documented artifact gap is FIXED or DISCLOSED.
 - [ ] Test-mode checkout and test-mode refund both passed ([protocol §3](02_OFFER_TEST_PROTOCOL.md#3-test-mode-checkout-and-refund-gate)).
@@ -77,6 +87,8 @@ delivery, or launch.
 **STOP conditions.** Before any sale, one of these blocks the PROCEED decision. During a separately authorized test, one
 of these ends the test and is recorded in the log:
 
+- The right to sell any part of the deliverable is not confirmed, is disputed, or is withdrawn. Remove or replace that
+  part. A replacement lesson needs its own inspection record.
 - The deliverable cannot be used without student data.
 - Making the sale would require a claim that section 3 excludes, or that the inspected artifact does not support.
 - A refund cannot be issued within the stated policy.
