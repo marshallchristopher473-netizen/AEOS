@@ -482,6 +482,55 @@ def test_the_real_sample_deck_has_body_height_to_spare():
         assert needed <= room, f"{slide['title']}: {needed:.0f}pt of {room:.0f}pt"
 
 
+def test_placeholder_in_a_content_slide_title_is_blocking():
+    """A heading reading [CLIENT NAME] ships as visibly as a bullet would."""
+    deck = _deck()
+    deck["slides"][1]["title"] = "[CLIENT NAME]"
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("title contains an unreplaced bracket" in p for p in problems)
+
+
+def test_placeholder_in_a_title_slide_title_is_blocking():
+    deck = _deck()
+    deck["slides"][0]["title"] = "TODO: insert final client title"
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("title contains a placeholder" in p for p in problems)
+
+
+def test_placeholder_in_a_subtitle_is_blocking():
+    deck = _deck()
+    deck["slides"][0]["subtitle"] = "TBD subtitle"
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("subtitle contains a placeholder" in p for p in problems)
+
+
+def test_every_rendered_field_is_scanned_for_placeholders():
+    """Guards against the scan falling behind the renderer.
+
+    Each field write_pptx renders is listed in RENDERED_TEXT_FIELDS; planting a
+    placeholder in each one must block. Adding a field to the renderer without
+    adding it here leaves a way to ship visibly unfinished slides.
+    """
+    for field_name in build_deck.RENDERED_TEXT_FIELDS:
+        deck = _deck()
+        target = deck["slides"][0] if field_name == "subtitle" else deck["slides"][1]
+        if field_name == "bullets":
+            target["bullets"] = ["TODO: write this bullet"]
+        else:
+            target[field_name] = "TODO: finish this"
+        problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+        assert any("placeholder" in p for p in problems), (
+            f"a placeholder in {field_name!r} was not blocked"
+        )
+
+
+def test_footnote_placeholder_is_reported_once():
+    deck = _deck()
+    deck["slides"][1]["footnote"] = "TODO: name the source"
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert len([p for p in problems if "placeholder" in p]) == 1
+
+
 def test_placeholder_speaker_notes_are_blocking():
     """Section A bans placeholder notes, not only empty ones."""
     deck = _deck()

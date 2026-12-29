@@ -94,6 +94,18 @@ def _word_count(bullets: list[str]) -> int:
 # innocent words that happen to contain one of these ("mastodon" holds "todo").
 PLACEHOLDER_PATTERN = re.compile(r"\b(todo|tbd|fixme|lorem ipsum)\b", re.IGNORECASE)
 
+# Every slide field write_pptx renders, mapped to how it is named in a problem
+# message. Add a field to the renderer and add it here, or the placeholder scan
+# will not see it; test_every_rendered_field_is_scanned_for_placeholders fails
+# when the two fall out of step.
+RENDERED_TEXT_FIELDS = {
+    "title": "title",
+    "subtitle": "subtitle",
+    "bullets": "body",
+    "footnote": "caption",
+    "notes": "speaker notes",
+}
+
 
 def _estimated_body_points(bullets: list[str]) -> float:
     """Roughly how tall the rendered bullets will be, in points.
@@ -154,11 +166,18 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
         notes = str(slide.get("notes") or "").strip()
         if not notes:
             problems.append(f"{label}: has no speaker notes")
-        else:
-            # Section A of the checklist bans placeholder notes, not only empty
-            # ones. Notes long enough to clear the word count below can still be
-            # a note to self, so they are scanned like any other text.
-            problems.extend(_placeholder_problems(notes, label, "speaker notes"))
+
+        # Every field the renderer puts on a slide or in its notes is scanned
+        # for placeholders. Checking them one at a time is how a field gets
+        # missed: a heading reading "[CLIENT NAME]" ships just as visibly as a
+        # bullet that does. RENDERED_TEXT_FIELDS is the single list, and a test
+        # asserts it still covers what write_pptx actually writes.
+        for field_name, where in RENDERED_TEXT_FIELDS.items():
+            if field_name == "bullets":
+                continue  # a list, scanned below with the body
+            text = str(slide.get(field_name) or "").strip()
+            if text:
+                problems.extend(_placeholder_problems(text, label, where))
         if notes and len(notes.split()) < 10:
             warnings.append(
                 f"{label}: speaker notes are only {len(notes.split())} words; "
@@ -198,9 +217,10 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
                 "slide would overflow. Cut bullets or split the slide."
             )
 
+        # The footnote is covered by the RENDERED_TEXT_FIELDS scan above.
         footnote = str(slide.get("footnote") or "").strip()
-        for text in [str(b) for b in bullets] + ([footnote] if footnote else []):
-            problems.extend(_placeholder_problems(text, label, "body"))
+        for bullet in bullets:
+            problems.extend(_placeholder_problems(str(bullet), label, "body"))
 
         if footnote and len(footnote.split()) > 25:
             warnings.append(
