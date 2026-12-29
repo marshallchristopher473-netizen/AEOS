@@ -94,6 +94,12 @@ def _word_count(bullets: list[str]) -> int:
 # innocent words that happen to contain one of these ("mastodon" holds "todo").
 PLACEHOLDER_PATTERN = re.compile(r"\b(todo|tbd|fixme|lorem ipsum)\b", re.IGNORECASE)
 
+# A template field anywhere in the text, not only one that is the whole field.
+# "Welcome to [SCHOOL NAME]." is the shape this actually takes on a slide, and
+# the offer's proposal template is written in brackets, so this is the most
+# likely unfinished thing to reach a client.
+BRACKET_PATTERN = re.compile(r"\[[^\[\]]+\]")
+
 # Every slide field write_pptx renders, mapped to how it is named in a problem
 # message. Add a field to the renderer and add it here, or the placeholder scan
 # will not see it; test_every_rendered_field_is_scanned_for_placeholders fails
@@ -138,10 +144,11 @@ def _placeholder_problems(text: str, label: str, where: str) -> list[str]:
             f"{label}: {where} contains a placeholder "
             f"({marker.group(0)!r} in {text[:40]!r})"
         )
-    stripped = text.strip()
-    if stripped.startswith("[") and stripped.endswith("]"):
+    bracket = BRACKET_PATTERN.search(text)
+    if bracket:
         found.append(
-            f"{label}: {where} contains an unreplaced bracket ({text[:40]!r})"
+            f"{label}: {where} contains an unreplaced bracket "
+            f"({bracket.group(0)!r} in {text[:40]!r})"
         )
     return found
 

@@ -136,6 +136,21 @@ def parse_entries(rows, columns) -> list[Entry]:
     entries: list[Entry] = []
     for offset, row in enumerate(rows):
         line_number = offset + 2  # +1 for the header, +1 for 1-based counting
+
+        # csv puts values past the last column under a None key. The usual
+        # cause is a thousands separator typed straight into the file:
+        # "$1,000" splits into "$1" and "000", and the row reads as a $1 fee.
+        # _parse_number strips commas, so a quoted "$1,000" works - but the
+        # split happens here, long before it sees the value.
+        extra_values = row.get(None)
+        if extra_values:
+            raise LogError(
+                f"line {line_number}: this row has more values than there are "
+                f"columns; {', '.join(repr(v) for v in extra_values)} spilled past "
+                'the last one. A value containing a comma must be quoted, as in '
+                '"$1,000".'
+            )
+
         if not any((value or "").strip() for value in row.values()):
             continue
 

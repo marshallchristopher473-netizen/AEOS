@@ -206,6 +206,37 @@ def test_the_split_rows_give_the_honest_rate():
     os.unlink(path)
 
 
+def test_unquoted_thousands_separator_is_rejected():
+    """"$1,000" typed raw splits into two fields and reads as a $1 fee."""
+    path = _write_log(
+        "2026-11-01,deck_sprint,delivery,Build,20,,\n"
+        "2026-11-02,deck_sprint,income,Paid,,1500,\n"
+        "2026-11-02,deck_sprint,fee,Expense,,$1,000,processing expense\n"
+    )
+    try:
+        rate_report.read_log(path)
+    except rate_report.LogError as exc:
+        assert "more values than there are columns" in str(exc)
+        assert "must be quoted" in str(exc)
+    else:
+        raise AssertionError("expected LogError for a row with excess fields")
+    os.unlink(path)
+
+
+def test_a_quoted_thousands_separator_is_read_correctly():
+    """The quoted form is supported, and gives the honest rate."""
+    path = _write_log(
+        "2026-11-01,deck_sprint,delivery,Build,20,,\n"
+        "2026-11-02,deck_sprint,income,Paid,,1500,\n"
+        '2026-11-02,deck_sprint,fee,Expense,,"$1,000",processing expense\n'
+    )
+    totals = rate_report.summarize(rate_report.read_log(path))["deck_sprint"]
+    assert totals.fees == 1000.0
+    assert totals.net_income == 500.0
+    assert totals.effective_rate == 25.0
+    os.unlink(path)
+
+
 def test_infinite_amount_is_rejected():
     """inf income would report an infinite rate and a PASS verdict."""
     path = _write_log(
@@ -557,6 +588,24 @@ def test_a_word_merely_containing_todo_is_not_a_placeholder():
     )
     problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
     assert problems == []
+
+
+def test_bracket_embedded_in_a_sentence_is_blocking():
+    """The shape a template field actually takes on a finished-looking slide."""
+    deck = _deck()
+    deck["slides"][1]["bullets"] = ["Welcome to [SCHOOL NAME]."]
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("unreplaced bracket" in p for p in problems)
+
+
+def test_bracket_embedded_in_speaker_notes_is_blocking():
+    deck = _deck()
+    deck["slides"][1]["notes"] = (
+        "Open by thanking [PRINCIPAL NAME] for the room, then move straight "
+        "into the routine without a long preamble."
+    )
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("unreplaced bracket" in p for p in problems)
 
 
 def test_footnote_is_checked_for_placeholders():
