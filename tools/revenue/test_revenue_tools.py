@@ -11,8 +11,10 @@ Or under pytest:
 from __future__ import annotations
 
 import datetime as dt
+import inspect
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -535,13 +537,39 @@ def test_placeholder_in_a_subtitle_is_blocking():
     assert any("subtitle contains a placeholder" in p for p in problems)
 
 
-def test_every_rendered_field_is_scanned_for_placeholders():
-    """Guards against the scan falling behind the renderer.
+def test_the_field_maps_match_what_the_renderer_actually_reads():
+    """The guard reads write_pptx itself, so a new field cannot hide.
 
-    Each field write_pptx renders is listed in RENDERED_TEXT_FIELDS; planting a
-    placeholder in each one must block. Adding a field to the renderer without
-    adding it here leaves a way to ship visibly unfinished slides.
+    An earlier version of this test walked RENDERED_TEXT_FIELDS and planted a
+    placeholder in each entry. That could only ever confirm the map against
+    itself: meta.presenter was rendered onto the title slide and scanned by
+    nothing, and the test passed anyway. This reads the renderer's source and
+    fails when it reads a field neither map nor the non-text set knows about.
     """
+    source = inspect.getsource(build_deck.write_pptx)
+    slide_fields = set(re.findall(r'slide_spec\.get\(\s*"([^"]+)"', source))
+    meta_fields = set(re.findall(r'deck\[\s*"meta"\s*\]\.get\(\s*"([^"]+)"', source))
+
+    assert slide_fields, "found no slide field reads; the pattern has drifted"
+    assert meta_fields, "found no meta field reads; the pattern has drifted"
+
+    unscanned_slide = slide_fields - set(build_deck.RENDERED_TEXT_FIELDS) - (
+        build_deck.NON_TEXT_SLIDE_FIELDS
+    )
+    assert not unscanned_slide, (
+        f"write_pptx renders slide field(s) {sorted(unscanned_slide)} that nothing "
+        "scans for placeholders; add them to RENDERED_TEXT_FIELDS"
+    )
+
+    unscanned_meta = meta_fields - set(build_deck.RENDERED_META_FIELDS)
+    assert not unscanned_meta, (
+        f"write_pptx renders meta field(s) {sorted(unscanned_meta)} that nothing "
+        "scans for placeholders; add them to RENDERED_META_FIELDS"
+    )
+
+
+def test_every_rendered_field_is_scanned_for_placeholders():
+    """Planting a placeholder in each mapped field must block."""
     for field_name in build_deck.RENDERED_TEXT_FIELDS:
         deck = _deck()
         target = deck["slides"][0] if field_name == "subtitle" else deck["slides"][1]
@@ -551,8 +579,24 @@ def test_every_rendered_field_is_scanned_for_placeholders():
             target[field_name] = "TODO: finish this"
         problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
         assert any("placeholder" in p for p in problems), (
-            f"a placeholder in {field_name!r} was not blocked"
+            f"a placeholder in slide field {field_name!r} was not blocked"
         )
+
+    for field_name in build_deck.RENDERED_META_FIELDS:
+        deck = _deck()
+        deck["meta"][field_name] = "TODO: finish this"
+        problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+        assert any("placeholder" in p for p in problems), (
+            f"a placeholder in meta field {field_name!r} was not blocked"
+        )
+
+
+def test_placeholder_presenter_name_is_blocking():
+    """meta.presenter is rendered onto the title slide."""
+    deck = _deck()
+    deck["meta"]["presenter"] = "[PRESENTER NAME]"
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("presenter name contains an unreplaced bracket" in p for p in problems)
 
 
 def test_footnote_placeholder_is_reported_once():

@@ -112,6 +112,16 @@ RENDERED_TEXT_FIELDS = {
     "notes": "speaker notes",
 }
 
+# Fields write_pptx renders from meta rather than from a slide. The presenter
+# name goes onto the title slide, so it ships as visibly as any bullet.
+RENDERED_META_FIELDS = {
+    "presenter": "presenter name",
+}
+
+# Slide keys write_pptx reads that are not text on a slide. Named so the
+# regression test can tell "not text" from "text nobody scanned".
+NON_TEXT_SLIDE_FIELDS = {"layout"}
+
 
 def _estimated_body_points(bullets: list[str]) -> float:
     """Roughly how tall the rendered bullets will be, in points.
@@ -239,6 +249,13 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
         problems.append("the deck has no content slides")
 
     meta = deck["meta"]
+
+    # Meta fields the renderer puts on a slide are scanned like slide fields.
+    for field_name, where in RENDERED_META_FIELDS.items():
+        text = str(meta.get(field_name) or "").strip()
+        if text:
+            problems.extend(_placeholder_problems(text, "meta", where))
+
     if not str(meta.get("audience") or "").strip():
         warnings.append("meta.audience is empty; the deck cannot be checked against a room")
     if not str(meta.get("desired_action") or "").strip():
