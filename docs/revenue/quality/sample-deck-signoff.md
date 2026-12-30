@@ -1,5 +1,9 @@
 # Checklist Sign-off — Parent Night Reading Sample
 
+**The passes below predate the 2026-12-29 redesign.** Every slide changed that day, so
+their results for sections A, B, F and G no longer describe the current deck. See
+[Redesign](#redesign--2026-12-29).
+
 Two passes run against
 [`../portfolio/parent-night-reading-sample.json`](../portfolio/parent-night-reading-sample.json),
 on separate days, per
@@ -7,8 +11,9 @@ on separate days, per
 
 ## Verdict
 
-**DOES NOT SHIP YET.** One blocking item is unmet: the four sources on the final
-slide have not been opened. Everything else passes.
+**DOES NOT SHIP YET.** Two things are outstanding: the four sources on the final slide
+have not been opened, and the redesigned deck has not had its two checklist passes by
+a person.
 
 | Field | Entry |
 | --- | --- |
@@ -16,7 +21,8 @@ slide have not been opened. Everything else passes.
 | Client / purpose | Portfolio sample for the AEOS Education Deck Sprint |
 | First pass completed | 2026-10-28 (build and render) |
 | Second pass completed | 2026-10-30 (fresh eyes, two days later) |
-| Blocking items all passed | **No** — section C outstanding |
+| Redesigned | 2026-12-29 — first and second pass both still to do |
+| Blocking items all passed | **No** — section C outstanding; A, B, D and H to be re-run |
 | Known limitations disclosed | Sources confirmed by search only, not opened |
 
 ## What each pass caught
@@ -37,7 +43,28 @@ slide have not been opened. Everything else passes.
 | "Colorin Colorado" was missing its accent | G (proper nouns) | Corrected to **Colorín Colorado** |
 | Slide 6's fourth bullet wrapped to a second line with an unindented orphan, and mixed signals with the action | B (hierarchy) | The three questions moved to a closing line; the slide now makes one point |
 
+### Redesign — 2026-12-29
+
+Every slide was rebuilt as a flowchart or mind map with more space, a progress marker,
+and one line to remember. This was a build with machine and render checks, **not** a
+checklist pass.
+
+| Finding | Section | Resolution |
+| --- | --- | --- |
+| Slide 1 notes called the routine one "that works for many families", with no source | C | Now "a practical routine, not a studied intervention" |
+| Slide 5's three questions, which its notes call the practical gift of the slide, sat in a 16pt caption | F | Now 20pt boxes in the flowchart |
+| The presenter's name was out of line on the title slide | F | Text box now wraps, like the title and subtitle |
+| The file name carried no date | G | Added `--date` to the build command |
+
+Checked: 18pt minimum in every diagram, at most 40 words per slide, no text spilling out
+of its box, connectors attached to their boxes, all 7 slides rendered in LibreOffice.
+
+Not checked: PowerPoint and Google Slides. Slide wording was condensed to fit the
+diagrams, so section D (attribution) needs the author to read it and agree it is theirs.
+
 ## Section results
+
+From the 2026-10-30 pass, before the redesign.
 
 | Section | Result | Note |
 | --- | --- | --- |
