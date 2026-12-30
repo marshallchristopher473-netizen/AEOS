@@ -27,11 +27,11 @@ teacher rather than after.
 | Base commit verified | `0d7e0802d8d70be31b4cc45af5b325207f560ac6` |
 | --- | --- |
 | Runner | Chromium via Playwright |
-| Surfaces | `file://` (offline) and a local same-origin HTTP host |
-| Result | **37/37 checks passed on each surface, 0 failed** |
+| Surfaces | `file://` (offline), a local HTTP host by `/index.html`, and the same host by directory index (`/`) |
+| Result | **38/38 checks passed on each surface, 0 failed** |
 
 **It catches the defect it was written for.** Run against the pre-fix build
-(`339a5db`), the same harness reports **32/37, 5 failed**, naming the exact
+(`339a5db`), the same harness reports **33/38, 5 failed**, naming the exact
 fault:
 
 ```
@@ -54,8 +54,11 @@ first-party scripts and no inline script. A host that injects platform scripts
 ahead of the CSP meta was rejected once before, so this is asserted rather than
 assumed.
 
-**Containment.** Every request is compared against the page's own origin. The
-page may load its own five assets and nothing else, on either surface.
+**Containment.** Every request is compared against the page's own origin, and
+every asset URL against the demo's own assets resolved relative to the document
+URL. Resolving them this way means a directory-index deployment (`…/pilot-review/`)
+and query-stringed asset URLs compare correctly instead of being reported as
+containment failures.
 
 **Evidence gate.** Accept stays disabled on R-001 until every evidence quote has
 been located, then unlocks.
@@ -74,7 +77,12 @@ flagging every criterion, REJECT alone unlocks on R-004. Recording with no
 reason is refused and records nothing. A reasoned REJECT reaches the completion
 screen reporting that no scores were recorded.
 
-**Invalid evidence, injection, exports, reset, keyboard, 390px.** R-010's bad
+**Reload is exercised against a live decision.** Reset is asserted first, then a
+fresh decision is recorded and confirmed, and only then is the page reloaded. Run
+straight after Reset the check would only prove an empty session stays empty, and
+a build that persisted decisions across reloads would still have passed.
+
+**Invalid evidence, injection, exports, keyboard, 390px.** R-010's bad
 link is surfaced and blocks Accept until rejected, and rejecting it does not
 re-enable accepting the prewritten score. R-007 warns that the embedded
 instruction was not followed. Exports carry the schema id and both caveats, hold

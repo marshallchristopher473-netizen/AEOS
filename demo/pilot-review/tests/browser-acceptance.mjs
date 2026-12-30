@@ -78,6 +78,24 @@ const crit = (page, cid) => ({
   accept: fid(page, 'accept:' + cid),
 });
 
+/** The criteria of a response the evaluator refused to score. */
+const BLANK_CRITERIA = ['claim', 'evidence', 'reasoning', 'conventions'];
+
+/** Flag every criterion on a response and record a reasoned REJECT. */
+async function flagAllAndReject(page, id, cids) {
+  await openResponse(page, id);
+  for (const cid of cids) {
+    const c = crit(page, cid);
+    await c.flagReason.selectOption('CANNOT_SCORE');
+    await c.flag.click();
+    await page.waitForTimeout(80);
+  }
+  await fid(page, 'decision:REJECT').check();
+  await fid(page, 'decision-reason').selectOption({ index: 1 });
+  await fid(page, 'record').click();
+  await page.locator('section.view.complete').waitFor({ timeout: 5000 });
+}
+
 async function run() {
   const browser = await chromium.launch({ args: ['--no-sandbox'] });
   const context = await browser.newContext({ acceptDownloads: true });
@@ -124,6 +142,15 @@ async function run() {
 
   // Containment is origin-relative so it means the same on file:// and on a host.
   const origin = await page.evaluate(() => location.origin);
+  const pageUrl = await page.evaluate(() => location.href);
+  // Resolve the demo's own assets against the document URL, so a directory-index
+  // deployment (…/pilot-review/) and query-stringed asset URLs still compare
+  // correctly. The navigation document itself is always allowed.
+  const bare = (u) => { const x = new URL(u); x.search = ''; x.hash = ''; return x.href; };
+  const ownAssets = new Set(
+    ['index.html', 'styles.css', 'pilot-core.js', 'fixtures.js', 'app.js', 'favicon.ico']
+      .map((f) => new URL(f, pageUrl).href));
+  ownAssets.add(bare(pageUrl));
   const foreign = (u) => {
     if (u.startsWith('data:') || u.startsWith('blob:')) return false;
     if (origin === 'null' || origin === '') return !u.startsWith('file://');
@@ -318,11 +345,20 @@ async function run() {
   const afterReset = await page.locator('span.chip.status-not-started').count();
   check('Reset discards every decision', afterReset === 12, `${afterReset}/12 NOT STARTED`);
 
+  // Reload has to be exercised against a session that actually holds a decision.
+  // Run straight after Reset it would only prove an empty session stays empty,
+  // and a build that persisted decisions across reloads would still pass.
+  await flagAllAndReject(page, 'R-004', BLANK_CRITERIA);
+  await gotoTab(page, 'queue');
+  const beforeReload = await page.locator('span.chip.status-not-started').count();
+  check('A decision is recorded before the reload check runs',
+    beforeReload === 11, `${beforeReload}/12 NOT STARTED`);
+
   await page.reload({ waitUntil: 'load' });
   await page.locator('nav.tabs').waitFor();
   await gotoTab(page, 'queue');
   const afterReload = await page.locator('span.chip.status-not-started').count();
-  check('Reload discards every decision', afterReload === 12, `${afterReload}/12 NOT STARTED`);
+  check('Reload discards the recorded decision', afterReload === 12, `${afterReload}/12 NOT STARTED`);
 
   /* ============ 9. Keyboard and 390px ============ */
 
@@ -347,11 +383,11 @@ async function run() {
 
   check('Zero third-party requests across the entire session',
     requests.filter(foreign).length === 0, requests.filter(foreign).slice(0, 3).join(' | '));
+  const unexpected = requests
+    .filter((u) => !u.startsWith('data:') && !u.startsWith('blob:'))
+    .filter((u) => !ownAssets.has(bare(u)));
   check('Every request resolves to one of the demo\'s own assets',
-    requests.filter((u) => !u.startsWith('data:') && !u.startsWith('blob:')).every((u) =>
-      ['index.html', 'styles.css', 'pilot-core.js', 'fixtures.js', 'app.js', 'favicon.ico']
-        .some((f) => u.endsWith('/' + f))),
-    [...new Set(requests)].slice(0, 6).join(' | '));
+    unexpected.length === 0, [...new Set(unexpected)].slice(0, 4).join(' | '));
   check('No uncaught page errors across the entire session',
     pageErrors.length === 0, pageErrors.slice(0, 2).join(' | '));
 
