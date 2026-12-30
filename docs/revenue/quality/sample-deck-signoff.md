@@ -53,6 +53,7 @@ checklist pass.
 | --- | --- | --- |
 | Slide 1 notes called the routine one "that works for many families", with no source | C | Now "a practical routine, not a studied intervention" |
 | Slide 5's three questions, which its notes call the practical gift of the slide, sat in a 16pt caption | F | Now 20pt boxes in the flowchart |
+| Slide 1 puts the one question at the end; slide 2 asked it at the start without saying why | B, E | Slide 2 now says "Same minutes. Ask the question first." The notes on both slides say when to use each, and that it is still one question a night |
 | The presenter's name was out of line on the title slide | F | Text box now wraps, like the title and subtitle |
 | The file name carried no date | G | Added `--date` to the build command |
 
