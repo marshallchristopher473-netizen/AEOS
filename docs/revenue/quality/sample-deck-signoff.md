@@ -1,31 +1,83 @@
 # Checklist Sign-off — Parent Night Reading Sample
 
-**The passes below predate the 2026-12-29 redesign.** Every slide changed that day, so
-their results for sections A, B, F and G no longer describe the current deck. See
-[Redesign](#redesign--2026-12-29).
+**The deck was redesigned on 2026-12-29 and the passes start over.** The first pass on
+the new version is [recorded here](#first-pass-on-the-redesign--2026-12-29). The two
+October passes further down describe the old slides.
 
-Two passes run against
+The October passes were run against
 [`../portfolio/parent-night-reading-sample.json`](../portfolio/parent-night-reading-sample.json),
 on separate days, per
 [`deck-quality-checklist.md`](deck-quality-checklist.md).
 
 ## Verdict
 
-**DOES NOT SHIP YET.** Two things are outstanding: the four sources on the final slide
-have not been opened, and the redesigned deck has not had its two checklist passes by
-a person.
+**DOES NOT SHIP YET.** The first pass on the redesign found open items in sections B, C
+and D, all blocking. The four sources on the final slide have still not been opened.
 
 | Field | Entry |
 | --- | --- |
 | Deck | Supporting Your Middle Schooler's Reading at Home |
 | Client / purpose | Portfolio sample for the AEOS Education Deck Sprint |
-| First pass completed | 2026-10-28 (build and render) |
-| Second pass completed | 2026-10-30 (fresh eyes, two days later) |
-| Redesigned | 2026-12-29 — first and second pass both still to do |
-| Blocking items all passed | **No** — section C outstanding; A, B, D and H to be re-run |
+| Old design | First pass 2026-10-28, second pass 2026-10-30 |
+| Redesigned | 2026-12-29 |
+| First pass completed | 2026-12-29 — findings open |
+| Second pass completed (next day) | Not done. Run it after the findings are settled |
+| Blocking items all passed | **No** — B and C fail, D needs the author |
 | Known limitations disclosed | Sources confirmed by search only, not opened |
 
-## What each pass caught
+## First pass on the redesign — 2026-12-29
+
+Run by Claude Code at the author's request, on the built `.pptx` from commit `36e1d98`.
+Claude Code also built the redesign, so this is **not** an independent review. Nothing in
+the deck was changed during the pass.
+
+| Section | Result | Why |
+| --- | --- | --- |
+| A — Completeness | **Pass** | 6 content slides, as planned in the README; notes on all 7 slides (97–273 words); no placeholders |
+| B — Density and hierarchy | **FAIL — blocking** | Findings 1–4. Word count passes: worst slide 39 of 40 |
+| C — Sources and claims | **FAIL — blocking** | Findings 5–7 |
+| D — Attribution | **Needs the author** | Finding 8 |
+| E — Audience fit | Open item | Finding 9 |
+| F — Visual consistency | **Pass** | One font pairing, one color set, headings in one position; diagram text 18pt or larger; lowest contrast 5.7 to 1 |
+| G — Mechanics | Open items | Findings 10–11. Spellcheck clean; proper nouns checked |
+| H — Privacy | **Pass** | Marcus is labeled a composite on the slide; no records or identifiable work |
+
+### Findings
+
+All open. "New" means the redesign introduced it.
+
+| # | Where | Finding | Suggested fix |
+| --- | --- | --- | --- |
+| 1 | Slide 2, bottom line (new) | "Same minutes. Ask the question first." reads as advice to every parent. It contradicts slide 1, where the question comes last. Only the notes say it is for a child like Marcus | "For Marcus, the question came first." In slide 4's notes, drop "after" from "One question, after, is a conversation" |
+| 2 | Slide 4, row 1 (new) | "Wait for the sentence to end" loses half the advice. The notes say to let a mistake go if the meaning holds. As written, a parent could still correct every word, only later | "Let it go if it still makes sense" |
+| 3 | Slide 4, row 3 (new) | "Keep reading out of punishment" can be read as "continue reading, as a punishment" | "Choose a different consequence" |
+| 4 | Slide 4, bottom line (new) | "Well-meaning parents do all three" is the most prominent line, but it is not the point, and "all three" could mean either column | "Keep it a conversation." |
+| 5 | Slide 6 | None of the four sources has been opened | Author opens all four; list below |
+| 6 | Slide 5, bottom line (new) | "A question does not start a process" is too broad. Under IDEA a parent can request an evaluation, and that request can start one. The rule was cited from memory in this pass, not looked up | "These questions do not start a process." Consider a note that asking for an evaluation is a different request |
+| 7 | Slide 1 notes (new) | The notes used to tell the presenter to frame the routine as practice, not research. The new label "IF ASKED FOR EVIDENCE" makes that optional | Relabel it "SAY ONCE" |
+| 8 | All slides (new) | The deck says "Written by Christopher Marshall", but the redesign added wording the author has not approved. See the list below | Author approves or rewrites it |
+| 9 | Slide 6 | "IES" and "WETA" are never spelled out, on the slide or in the notes | Spell both out in the notes |
+| 10 | File properties | The file says it was last modified by "Steve Canny" in 2013, with the comment "generated using python-pptx". These are the library's template defaults, and a prospect can see them | Have `build_deck.py` set the title, author and dates |
+| 11 | File | Not opened in PowerPoint or Google Slides | Author opens it in both |
+
+Optional, not counted against the deck:
+
+- Slide 3 notes say a child who cannot retell a page "did not read it". Some children
+  understand a page and struggle to put it into words. "May not have held on to it" is safer.
+- Slide 6 notes mention "a blocking item on the quality checklist". That is an internal
+  note, and prospects receive the notes with the file.
+
+### Wording for the author to approve
+
+- **Slide 2:** "Same minutes. Ask the question first."
+- **Slide 3:** the labels Predict, Locate and Retell
+- **Slide 4:** the whole "Instead" column, and the bottom line
+- **Slide 5:** "Start a conversation", and the bottom line
+- **Slide 6:** "What do you need?"
+- **Notes:** slide 1 "BOX 3"; slide 2 "IF ASKED WHICH QUESTION GOES FIRST" and the first
+  three sentences of "BOTTOM ROW"
+
+## What the earlier work caught
 
 ### Pass 1 — 2026-10-28
 
@@ -53,7 +105,7 @@ checklist pass.
 | --- | --- | --- |
 | Slide 1 notes called the routine one "that works for many families", with no source | C | Now "a practical routine, not a studied intervention" |
 | Slide 5's three questions, which its notes call the practical gift of the slide, sat in a 16pt caption | F | Now 20pt boxes in the flowchart |
-| Slide 1 puts the one question at the end; slide 2 asked it at the start without saying why | B, E | Slide 2 now says "Same minutes. Ask the question first." The notes on both slides say when to use each, and that it is still one question a night |
+| Slide 1 puts the one question at the end; slide 2 asked it at the start without saying why | B, E | Slide 2 now says "Same minutes. Ask the question first." The notes on both slides say when to use each, and that it is still one question a night. **Only partly fixed:** see finding 1 |
 | The presenter's name was out of line on the title slide | F | Text box now wraps, like the title and subtitle |
 | The file name carried no date | G | Added `--date` to the build command |
 
@@ -63,7 +115,7 @@ of its box, connectors attached to their boxes, all 7 slides rendered in LibreOf
 Not checked: PowerPoint and Google Slides. Slide wording was condensed to fit the
 diagrams, so section D (attribution) needs the author to read it and agree it is theirs.
 
-## Section results
+## Section results from the old design
 
 From the 2026-10-30 pass, before the redesign.
 
@@ -110,7 +162,8 @@ Open these four and confirm each loads and still covers what the slide claims:
 - [ ] https://improvingliteracy.org/
 - [ ] https://ies.ed.gov/ncee/wwc/practiceguide/29
 
-Then tick section C, change the verdict above to SHIP, and log the time in
+Then settle the other findings, run the second pass on a later day, and only then change
+the verdict above to SHIP. Log the time in
 [`../evidence/time-and-income-log.csv`](../evidence/time-and-income-log.csv).
 
 Alternatively, allowing those domains in the environment's network settings would let the
