@@ -61,6 +61,12 @@ review copy):
 python3 tools/revenue/build_deck.py docs/revenue/portfolio/parent-night-reading-sample.json --outdir build/decks
 ```
 
+Add `--date YYYY-MM-DD` to put a date in the file names before sending one to anybody.
+
+A slide holds either `bullets` or a `visual` (a flowchart or a mind map). The visual
+formats are documented at the top of
+[`../../tools/revenue/deck_visuals.py`](../../tools/revenue/deck_visuals.py).
+
 Check whether the work is actually paying:
 
 ```bash

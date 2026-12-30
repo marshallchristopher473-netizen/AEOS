@@ -15,8 +15,12 @@ a placeholder. A deck that fails
 those does not build. That is deliberate - an unfinished sample
 argues against you more effectively than no sample at all.
 
+A content slide carries either "bullets" or a "visual" - a flowchart or mind map
+drawn as native, editable shapes. deck_visuals.py documents the visual formats.
+
 Usage:
     python3 tools/revenue/build_deck.py <deck.json> --outdir build/decks
+    python3 tools/revenue/build_deck.py <deck.json> --outdir build/decks --date 2026-12-29
     python3 tools/revenue/build_deck.py <deck.json> --outdir build/ --allow-incomplete
     python3 tools/revenue/build_deck.py <deck.json> --outdir build/ --markdown-only
 
@@ -27,10 +31,13 @@ Markdown copy is still written and the script says what is missing.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import os
 import re
 import sys
+
+import deck_visuals
 
 MAX_BODY_WORDS = 40
 MIN_BODY_FONT_PT = 18
@@ -56,7 +63,23 @@ DEFAULT_THEME = {
     "accent_rgb": [21, 66, 97],
     "text_rgb": [34, 34, 34],
     "muted_rgb": [102, 102, 102],
+    # Used by visuals. Accent marks what to do, highlight marks what to notice
+    # or stop, and each has a pale tint for the box behind the text.
+    "highlight_rgb": [166, 66, 24],
+    "accent_tint_rgb": [232, 240, 246],
+    "highlight_tint_rgb": [252, 239, 231],
+    # "3 of 6" and a row of dots in the corner of every content slide.
+    "progress": False,
 }
+
+# A title slide's visual sits between the subtitle and the presenter's name.
+TITLE_VISUAL_TOP_IN = 3.7
+TITLE_VISUAL_BOTTOM_IN = 5.7
+
+# The heading shares its line with the progress marker when there is one.
+HEADING_FONT_PT = 32
+HEADING_WIDTH_IN = 11.5
+HEADING_WIDTH_WITH_PROGRESS_IN = 9.3
 
 
 class DeckError(ValueError):
@@ -108,6 +131,7 @@ RENDERED_TEXT_FIELDS = {
     "title": "title",
     "subtitle": "subtitle",
     "bullets": "body",
+    "visual": "visual",
     "footnote": "caption",
     "notes": "speaker notes",
 }
@@ -145,6 +169,54 @@ def _body_room_points() -> float:
     return (BODY_BOTTOM_IN - BODY_TOP_IN) * 72.0
 
 
+def _visual_layout(slide: dict) -> deck_visuals.Layout:
+    """Where a slide's visual goes. The checker and the renderer both use this."""
+    if slide.get("layout", "content") == "title":
+        return deck_visuals.layout_visual(
+            slide["visual"], TITLE_VISUAL_TOP_IN, TITLE_VISUAL_BOTTOM_IN
+        )
+    return deck_visuals.layout_visual(slide["visual"])
+
+
+def _visual_problems(slide: dict, label: str, heading_width_in: float) -> list[str]:
+    """Blocking problems with a slide's visual: shape, word count, and fit."""
+    visual = slide["visual"]
+    problems: list[str] = []
+    for text in deck_visuals.visual_texts(visual):
+        problems.extend(_placeholder_problems(text, label, "visual"))
+
+    broken = deck_visuals.structure_problems(visual)
+    if broken:
+        return problems + [f"{label}: {item}" for item in broken]
+
+    if slide.get("bullets"):
+        problems.append(
+            f"{label}: has both bullets and a visual, which would be drawn on top of "
+            "each other. Keep one."
+        )
+
+    words = _word_count(deck_visuals.visual_texts(visual))
+    if words > MAX_BODY_WORDS:
+        problems.append(
+            f"{label}: {words} words in the visual exceeds the {MAX_BODY_WORDS}-word "
+            "limit. Split it or cut it."
+        )
+
+    problems.extend(
+        f"{label}: {item}" for item in deck_visuals.fit_problems(_visual_layout(slide))
+    )
+
+    # A visual starts higher than bullets do, so a two-line heading lands on it.
+    if slide.get("layout", "content") != "title":
+        title = str(slide.get("title") or "")
+        if deck_visuals.wrapped_lines(title, HEADING_FONT_PT, True, heading_width_in) != 1:
+            problems.append(
+                f"{label}: the title wraps to a second line and would run into the "
+                "visual. Shorten it."
+            )
+    return problems
+
+
 def _placeholder_problems(text: str, label: str, where: str) -> list[str]:
     """Blocking problems for one piece of slide text, or an empty list."""
     found: list[str] = []
@@ -168,6 +240,12 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
     problems: list[str] = []
     warnings: list[str] = []
 
+    heading_width_in = (
+        HEADING_WIDTH_WITH_PROGRESS_IN
+        if deck["theme"].get("progress")
+        else HEADING_WIDTH_IN
+    )
+
     content_slides = 0
     for index, slide in enumerate(deck["slides"], start=1):
         if not isinstance(slide, dict):
@@ -190,8 +268,8 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
         # bullet that does. RENDERED_TEXT_FIELDS is the single list, and a test
         # asserts it still covers what write_pptx actually writes.
         for field_name, where in RENDERED_TEXT_FIELDS.items():
-            if field_name == "bullets":
-                continue  # a list, scanned below with the body
+            if field_name in ("bullets", "visual"):
+                continue  # not a plain string; scanned below with the body
             text = str(slide.get(field_name) or "").strip()
             if text:
                 problems.extend(_placeholder_problems(text, label, where))
@@ -201,10 +279,25 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
                 "would they let someone else deliver this slide?"
             )
 
+        if slide.get("visual"):
+            problems.extend(_visual_problems(slide, label, heading_width_in))
+
         if layout == "title":
             continue
 
         content_slides += 1
+
+        # The footnote is covered by the RENDERED_TEXT_FIELDS scan above.
+        footnote = str(slide.get("footnote") or "").strip()
+        if footnote and len(footnote.split()) > 25:
+            warnings.append(
+                f"{label}: footnote is {len(footnote.split())} words; a caption that long "
+                "belongs in the speaker notes"
+            )
+
+        if slide.get("visual"):
+            continue  # the visual is the body, and was checked above
+
         bullets = slide.get("bullets") or []
         if not isinstance(bullets, list) or not any(
             str(b).strip() for b in bullets
@@ -234,16 +327,8 @@ def check_deck(deck: dict) -> tuple[list[str], list[str]]:
                 "slide would overflow. Cut bullets or split the slide."
             )
 
-        # The footnote is covered by the RENDERED_TEXT_FIELDS scan above.
-        footnote = str(slide.get("footnote") or "").strip()
         for bullet in bullets:
             problems.extend(_placeholder_problems(str(bullet), label, "body"))
-
-        if footnote and len(footnote.split()) > 25:
-            warnings.append(
-                f"{label}: footnote is {len(footnote.split())} words; a caption that long "
-                "belongs in the speaker notes"
-            )
 
     if content_slides == 0:
         problems.append("the deck has no content slides")
@@ -313,10 +398,15 @@ def render_markdown(deck: dict) -> str:
             if slide.get("subtitle"):
                 lines.append("")
                 lines.append(slide["subtitle"])
+            if slide.get("visual"):
+                lines.append("")
+                lines.extend(deck_visuals.render_mermaid(slide["visual"]))
         else:
             content_number += 1
             lines.append(f"## Slide {content_number} — {slide.get('title', '')}")
             lines.append("")
+            if slide.get("visual"):
+                lines.extend(deck_visuals.render_mermaid(slide["visual"]))
             for bullet in slide.get("bullets") or []:
                 lines.append(f"- {bullet}")
             footnote = str(slide.get("footnote") or "").strip()
@@ -340,6 +430,47 @@ def render_markdown(deck: dict) -> str:
     return "\n".join(lines)
 
 
+def _draw_progress(slide, number: int, total: int, theme: dict) -> None:
+    """'3 of 6' over a row of dots, top right: where we are, how much is left."""
+    from pptx.dml.color import RGBColor
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.enum.text import PP_ALIGN
+    from pptx.util import Inches, Pt
+
+    right = BODY_LEFT_IN + BODY_WIDTH_IN
+    pitch = min(0.27, 2.0 / total)
+    size = pitch * 0.6
+
+    box = slide.shapes.add_textbox(
+        Inches(right - 2.0), Inches(0.66), Inches(2.0), Inches(0.35)
+    )
+    box.name = "Progress"
+    frame = box.text_frame
+    frame.word_wrap = True
+    frame.margin_left = frame.margin_right = frame.margin_top = frame.margin_bottom = 0
+    frame.paragraphs[0].alignment = PP_ALIGN.RIGHT
+    run = frame.paragraphs[0].add_run()
+    run.text = f"{number} of {total}"
+    run.font.size = Pt(16)
+    run.font.name = theme["body_font"]
+    run.font.color.rgb = RGBColor(*theme["muted_rgb"])
+
+    first = right - (total - 1) * pitch - size
+    for index in range(total):
+        dot = slide.shapes.add_shape(
+            MSO_SHAPE.OVAL,
+            Inches(first + index * pitch), Inches(1.08), Inches(size), Inches(size),
+        )
+        dot.name = f"Progress dot {index + 1}"
+        deck_visuals.flatten(dot)
+        dot.line.color.rgb = RGBColor(*theme["accent_rgb"])
+        dot.line.width = Pt(1.25)
+        dot.fill.solid()
+        dot.fill.fore_color.rgb = (
+            RGBColor(*theme["accent_rgb"]) if index < number else RGBColor(255, 255, 255)
+        )
+
+
 def write_pptx(deck: dict, path: str) -> None:
     """Write the .pptx. Raises ImportError when python-pptx is not installed."""
     from pptx import Presentation
@@ -356,19 +487,32 @@ def write_pptx(deck: dict, path: str) -> None:
     presentation.slide_height = Inches(7.5)
     blank_layout = presentation.slide_layouts[6]
 
+    content_total = sum(
+        1 for spec in deck["slides"] if spec.get("layout", "content") != "title"
+    )
+    content_number = 0
+
     for slide_spec in deck["slides"]:
         layout = slide_spec.get("layout", "content")
         slide = presentation.slides.add_slide(blank_layout)
 
         is_title = layout == "title"
-        title_top = Inches(2.6) if is_title else Inches(0.7)
-        title_size = Pt(40) if is_title else Pt(32)
+        visual = slide_spec.get("visual")
+        # A visual on the title slide needs the lower half, so the text moves up.
+        lift = 1.6 if is_title and visual else 0.0
+        title_top = Inches(2.6 - lift) if is_title else Inches(0.7)
+        title_size = Pt(40) if is_title else Pt(HEADING_FONT_PT)
+        show_progress = bool(theme.get("progress")) and not is_title
+        title_width = (
+            HEADING_WIDTH_WITH_PROGRESS_IN if show_progress else HEADING_WIDTH_IN
+        )
 
         title_box = slide.shapes.add_textbox(
-            Inches(0.9), title_top, Inches(11.5), Inches(1.4)
+            Inches(0.9), title_top, Inches(title_width), Inches(1.4)
         )
         title_frame = title_box.text_frame
         title_frame.word_wrap = True
+        title_frame.margin_left = 0  # so text lines up with the boxes below it
         title_run = title_frame.paragraphs[0].add_run()
         title_run.text = str(slide_spec.get("title", ""))
         title_run.font.size = title_size
@@ -380,10 +524,11 @@ def write_pptx(deck: dict, path: str) -> None:
             subtitle = str(slide_spec.get("subtitle") or "").strip()
             if subtitle:
                 sub_box = slide.shapes.add_textbox(
-                    Inches(0.9), Inches(4.1), Inches(11.5), Inches(0.9)
+                    Inches(0.9), Inches(4.1 - lift), Inches(11.5), Inches(0.9)
                 )
                 sub_frame = sub_box.text_frame
                 sub_frame.word_wrap = True
+                sub_frame.margin_left = 0
                 sub_run = sub_frame.paragraphs[0].add_run()
                 sub_run.text = subtitle
                 sub_run.font.size = Pt(22)
@@ -392,14 +537,19 @@ def write_pptx(deck: dict, path: str) -> None:
             presenter = str(deck["meta"].get("presenter") or "").strip()
             if presenter:
                 by_box = slide.shapes.add_textbox(
-                    Inches(0.9), Inches(5.2), Inches(11.5), Inches(0.6)
+                    Inches(0.9), Inches(6.2 if visual else 5.2), Inches(11.5), Inches(0.6)
                 )
-                by_run = by_box.text_frame.paragraphs[0].add_run()
+                # Without wrapping, the box shrinks to its text and some viewers
+                # center it, which pulls the name out of line with the title.
+                by_frame = by_box.text_frame
+                by_frame.word_wrap = True
+                by_frame.margin_left = 0
+                by_run = by_frame.paragraphs[0].add_run()
                 by_run.text = presenter
                 by_run.font.size = Pt(18)
                 by_run.font.name = theme["body_font"]
                 by_run.font.color.rgb = muted
-        else:
+        elif not visual:
             body_box = slide.shapes.add_textbox(
                 Inches(BODY_LEFT_IN),
                 Inches(BODY_TOP_IN),
@@ -408,6 +558,7 @@ def write_pptx(deck: dict, path: str) -> None:
             )
             body_frame = body_box.text_frame
             body_frame.word_wrap = True
+            body_frame.margin_left = 0
             for position, bullet in enumerate(slide_spec.get("bullets") or []):
                 paragraph = (
                     body_frame.paragraphs[0]
@@ -421,16 +572,21 @@ def write_pptx(deck: dict, path: str) -> None:
                 run.font.name = theme["body_font"]
                 run.font.color.rgb = body_color
 
+        if visual:
+            deck_visuals.draw_visual(slide, _visual_layout(slide_spec), theme)
+
+        if not is_title:
             footnote = str(slide_spec.get("footnote") or "").strip()
             if footnote:
                 note_box = slide.shapes.add_textbox(
                     Inches(BODY_LEFT_IN),
-                    Inches(BODY_BOTTOM_IN),
+                    Inches(deck_visuals.FOOTNOTE_TOP_IN if visual else BODY_BOTTOM_IN),
                     Inches(BODY_WIDTH_IN),
                     Inches(0.6),
                 )
                 note_frame = note_box.text_frame
                 note_frame.word_wrap = True
+                note_frame.margin_left = 0
                 note_run = note_frame.paragraphs[0].add_run()
                 note_run.text = footnote
                 note_run.font.size = Pt(16)
@@ -438,11 +594,22 @@ def write_pptx(deck: dict, path: str) -> None:
                 note_run.font.name = theme["body_font"]
                 note_run.font.color.rgb = muted
 
+            content_number += 1
+            if show_progress:
+                _draw_progress(slide, content_number, content_total, theme)
+
         notes = str(slide_spec.get("notes") or "").strip()
         if notes:
             slide.notes_slide.notes_text_frame.text = notes
 
     presentation.save(path)
+
+
+def _iso_date(value: str) -> str:
+    try:
+        return dt.date.fromisoformat(value).isoformat()
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"{value!r} is not a YYYY-MM-DD date") from exc
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -458,6 +625,12 @@ def main(argv: list[str] | None = None) -> int:
         "--allow-incomplete",
         action="store_true",
         help="build despite blocking problems (drafts only; never for a deck you send)",
+    )
+    parser.add_argument(
+        "--date",
+        type=_iso_date,
+        help="add this date (YYYY-MM-DD) to the output file names, as section G of the "
+        "quality checklist asks",
     )
     args = parser.parse_args(argv)
 
@@ -483,9 +656,15 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 1
         print("\nbuilding anyway: --allow-incomplete. Do not send this file.", file=sys.stderr)
+        for slide in deck["slides"]:
+            if isinstance(slide, dict) and slide.get("visual"):
+                if deck_visuals.structure_problems(slide["visual"]):
+                    del slide["visual"]  # reported above; there is nothing to draw
 
     os.makedirs(args.outdir, exist_ok=True)
     stem = os.path.splitext(os.path.basename(args.deckfile))[0]
+    if args.date:
+        stem = f"{stem}-{args.date}"
 
     markdown_path = os.path.join(args.outdir, f"{stem}.md")
     with open(markdown_path, "w", encoding="utf-8") as handle:
@@ -509,7 +688,7 @@ def main(argv: list[str] | None = None) -> int:
         1 for s in deck["slides"] if s.get("layout", "content") != "title"
     )
     print(
-        f"\n{content_slides} content slides, all with body text and speaker notes.\n"
+        f"\n{content_slides} content slides, all with body content and speaker notes.\n"
         "Machine checks are not the whole gate. Run "
         "docs/revenue/quality/deck-quality-checklist.md by hand before sending - "
         "sources, attribution, and privacy are not checkable from here."

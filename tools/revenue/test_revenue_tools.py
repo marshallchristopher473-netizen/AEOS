@@ -21,6 +21,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import build_deck  # noqa: E402
+import deck_visuals  # noqa: E402
 import rate_report  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -725,6 +726,223 @@ def test_sample_deck_builds_a_pptx_with_notes():
         assert len(built.slides) == len(deck["slides"])
         for slide in built.slides:
             assert slide.notes_slide.notes_text_frame.text.strip()
+
+
+# --------------------------------------------------------------------------
+# deck_visuals
+# --------------------------------------------------------------------------
+
+
+def _flowchart(**overrides) -> dict:
+    visual = {
+        "type": "flowchart",
+        "rows": [{"steps": [{"text": "Read aloud"}, {"text": "Read silently"}]}],
+        "takeaway": "Four nights a week.",
+    }
+    visual.update(overrides)
+    return visual
+
+
+def _converge() -> dict:
+    return {
+        "type": "converge",
+        "hub": "Start here",
+        "inputs": {"label": "Notice", "tone": "watch", "items": ["One", "Two", "Three"]},
+        "outputs": {"label": "Ask", "tone": "act", "items": ["Who?", "What?"]},
+    }
+
+
+def _mindmap(count: int = 4) -> dict:
+    return {
+        "type": "mindmap",
+        "hub": "Pick one",
+        "branches": [{"label": f"Way {n}", "text": "Say this"} for n in range(count)],
+    }
+
+
+def _visual_deck(visual) -> dict:
+    deck = _deck()
+    del deck["slides"][1]["bullets"]
+    deck["slides"][1]["visual"] = visual
+    return deck
+
+
+def _visual_problems(visual) -> list[str]:
+    deck = build_deck.load_deck(_write_deck(_visual_deck(visual)))
+    return build_deck.check_deck(deck)[0]
+
+
+def test_a_visual_counts_as_body_content():
+    for visual in (_flowchart(), _converge(), _mindmap(3), _mindmap(4)):
+        assert _visual_problems(visual) == [], visual["type"]
+
+
+def test_visual_and_bullets_together_are_blocking():
+    deck = _visual_deck(_flowchart())
+    deck["slides"][1]["bullets"] = ["Four nights a week."]
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("both bullets and a visual" in p for p in problems)
+
+
+def test_the_word_limit_applies_to_visuals():
+    """A diagram is not a way around the 40-word rule."""
+    steps = [{"text": "word " * 11}, {"text": "word " * 11}]
+    visual = _flowchart(rows=[{"steps": steps}, {"steps": steps}])
+    assert any("exceeds the 40-word limit" in p for p in _visual_problems(visual))
+
+
+def test_placeholders_anywhere_in_a_visual_are_blocking():
+    planted = [
+        _flowchart(takeaway="TODO: the one thing"),
+        _flowchart(rows=[{"label": "[ROW]", "steps": [{"text": "a"}, {"text": "b"}]}]),
+        _flowchart(rows=[{"steps": [{"text": "a", "detail": "TBD"}, {"text": "b"}]}]),
+        _flowchart(columns=[{"label": "[LEFT]"}, {"label": "Right"}]),
+        dict(_mindmap(), hub="[TOPIC]"),
+        dict(_converge(), outputs={"label": "Ask", "items": ["TODO: a question"]}),
+    ]
+    for visual in planted:
+        assert any("visual contains" in p for p in _visual_problems(visual)), visual
+
+
+def test_text_too_big_for_its_box_is_blocking():
+    long_word = _flowchart(
+        rows=[{"steps": [{"text": "x" * 60}, {"text": "b"}]}]
+    )
+    assert any("wider than its box" in p for p in _visual_problems(long_word))
+    too_tall = _converge()
+    too_tall["inputs"]["items"][0] = (
+        "several words that keep on wrapping line after line until at last they "
+        "spill out of the bottom of the box"
+    )
+    assert any("text needs" in p for p in _visual_problems(too_tall))
+
+
+def test_a_title_that_would_wrap_into_a_visual_is_blocking():
+    deck = _visual_deck(_flowchart())
+    deck["slides"][1]["title"] = "A heading long enough that it has to wrap onto a second line"
+    problems, _ = build_deck.check_deck(build_deck.load_deck(_write_deck(deck)))
+    assert any("title wraps" in p for p in problems)
+
+
+def test_malformed_visuals_are_blocking_not_a_crash():
+    broken = [
+        "just text",
+        {"type": "pie"},
+        {"type": "flowchart"},
+        {"type": "flowchart", "rows": ["not a row"]},
+        _flowchart(rows=[{"steps": [{"text": "only one"}]}]),
+        _flowchart(rows=[{"steps": [{"text": "a"}, {"text": ""}]}]),
+        _flowchart(rows=[{"tone": "loud", "steps": [{"text": "a"}, {"text": "b"}]}]),
+        _flowchart(columns=[{"label": "one column for two steps"}]),
+        {"type": "converge", "hub": "x", "inputs": [], "outputs": {}},
+        _mindmap(2),
+        _mindmap(5),
+    ]
+    for visual in broken:
+        assert _visual_problems(visual), f"accepted {visual!r}"
+
+
+def test_allow_incomplete_survives_a_malformed_visual():
+    path = _write_deck(_visual_deck({"type": "pie"}))
+    with tempfile.TemporaryDirectory() as outdir:
+        assert build_deck.main([path, "--outdir", outdir, "--allow-incomplete"]) == 0
+
+
+def test_nothing_in_a_visual_is_drawn_off_the_slide_or_overlapping():
+    """Boxes stay on a 13.33 x 7.5 slide, clear of each other."""
+    row = {"label": "Row", "steps": [{"text": "a"}] * 4}
+    for visual in (
+        _flowchart(), _flowchart(rows=[row] * 3), _converge(), _mindmap(3), _mindmap(4)
+    ):
+        nodes = deck_visuals.layout_visual(visual).nodes
+        for node in nodes:
+            assert node.left >= 0.5 and node.left + node.width <= 13.333 - 0.5, node
+            assert node.top >= 1.5 and node.top + node.height <= 7.0, node
+        for i, a in enumerate(nodes):
+            for b in nodes[i + 1:]:
+                apart = (
+                    a.left + a.width <= b.left + 0.001
+                    or b.left + b.width <= a.left + 0.001
+                    or a.top + a.height <= b.top + 0.001
+                    or b.top + b.height <= a.top + 0.001
+                )
+                assert apart, f"{visual['type']}: {a.name} overlaps {b.name}"
+
+
+def test_visual_text_is_never_smaller_than_the_floor():
+    """Section F: body text no smaller than 18pt, diagrams included."""
+    deck = build_deck.load_deck(SAMPLE_DECK)
+    visuals = [s["visual"] for s in deck["slides"] if s.get("visual")]
+    for visual in visuals + [_flowchart(), _converge(), _mindmap(3), _mindmap(4)]:
+        for node in deck_visuals.layout_visual(visual).nodes:
+            for line in node.lines:
+                assert line.size >= deck_visuals.MIN_VISUAL_FONT_PT, node.name
+
+
+def test_visuals_reach_the_markdown_as_mermaid():
+    deck = build_deck.load_deck(_write_deck(_visual_deck(_flowchart())))
+    markdown = build_deck.render_markdown(deck)
+    assert "```mermaid\nflowchart LR" in markdown
+    assert "**Remember:** Four nights a week." in markdown
+    deck = build_deck.load_deck(_write_deck(_visual_deck(_mindmap())))
+    assert "```mermaid\nmindmap" in build_deck.render_markdown(deck)
+
+
+def test_mermaid_keeps_labeled_rows_in_order():
+    """Mermaid stacks unlinked groups as it likes, which put 'after' over 'before'."""
+    steps = [{"text": "a"}, {"text": "b"}]
+    lines = deck_visuals.render_mermaid(
+        _flowchart(rows=[{"label": "Before", "steps": steps}, {"label": "After", "steps": steps}])
+    )
+    assert lines[1] == "flowchart TB"
+    assert "  r1 ~~~ r2" in lines
+
+
+def test_connectors_are_attached_so_a_moved_box_keeps_its_arrow():
+    try:
+        from pptx import Presentation
+    except ImportError:
+        print("  (skipped pptx test: python-pptx not installed)")
+        return
+    deck = build_deck.load_deck(SAMPLE_DECK)
+    with tempfile.TemporaryDirectory() as outdir:
+        path = os.path.join(outdir, "sample.pptx")
+        build_deck.write_pptx(deck, path)
+        connectors = [
+            shape
+            for slide in Presentation(path).slides
+            for shape in slide.shapes
+            if shape._element.tag.endswith("}cxnSp")
+        ]
+    assert connectors
+    for connector in connectors:
+        assert connector._element.xpath(".//a:stCxn"), connector.name
+        assert connector._element.xpath(".//a:endCxn"), connector.name
+
+
+def test_every_sample_slide_is_visual():
+    deck = build_deck.load_deck(SAMPLE_DECK)
+    assert all(slide.get("visual") for slide in deck["slides"])
+
+
+def test_date_flag_names_the_output_file():
+    path = _write_deck(_deck())
+    stem = os.path.splitext(os.path.basename(path))[0]
+    with tempfile.TemporaryDirectory() as outdir:
+        code = build_deck.main(
+            [path, "--outdir", outdir, "--markdown-only", "--date", "2026-12-29"]
+        )
+        assert code == 0
+        assert os.listdir(outdir) == [f"{stem}-2026-12-29.md"]
+
+
+def test_bad_date_flag_is_rejected():
+    try:
+        build_deck.main([SAMPLE_DECK, "--date", "Dec 29"])
+    except SystemExit as exc:
+        assert exc.code == 2
+    else:
+        raise AssertionError("expected a usage error for a malformed date")
 
 
 def _run() -> int:
