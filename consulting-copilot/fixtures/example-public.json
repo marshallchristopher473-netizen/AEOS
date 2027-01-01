@@ -1,0 +1,22 @@
+{
+  "organization": "Sample Community Foundation",
+  "classification": "public",
+  "offer": "alignment",
+  "evidence": [
+    {
+      "id": "E1",
+      "kind": "public",
+      "excerpt": "The board announced a leadership transition effective March 2027.",
+      "date": "2026-10-15",
+      "url": "https://example.org/leadership-transition"
+    }
+  ],
+  "fit": {
+    "suppressed": false,
+    "trigger": "leadership-transition",
+    "trigger_id": "E1",
+    "buyer_path": true,
+    "funding_path": true
+  },
+  "decisions": []
+}
