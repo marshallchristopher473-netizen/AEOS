@@ -1,0 +1,135 @@
+{
+  "run_id": "multi-synthesis_pantry-e03618a2",
+  "arm": "multi",
+  "case_id": "synthesis_pantry",
+  "task_id": "evidence_synthesis",
+  "ontology_version": "0.1",
+  "model": "qwen2.5-1.5b-instruct",
+  "status": "waiting_at_gate",
+  "gate": "evidence_synthesis.consultant_approval",
+  "gate_reason": "retry limit reached; only optional checks failed",
+  "wall_s": 116.13461123900015,
+  "calls": [
+    {
+      "stage": "extract",
+      "agent": "researcher",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 812,
+      "cached_tokens": 0,
+      "completion_tokens": 137,
+      "ttft_s": 13.75146615199992,
+      "latency_s": 38.474851769,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "draft",
+      "agent": "composer",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 783,
+      "cached_tokens": 565,
+      "completion_tokens": 121,
+      "ttft_s": 13.04591487000016,
+      "latency_s": 34.621519573000114,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "critique",
+      "agent": "critic",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 882,
+      "cached_tokens": 581,
+      "completion_tokens": 39,
+      "ttft_s": 6.121361698999863,
+      "latency_s": 13.157891057999677,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "draft",
+      "agent": "composer",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 866,
+      "cached_tokens": 597,
+      "completion_tokens": 124,
+      "ttft_s": 1.331057410000085,
+      "latency_s": 23.902283039000395,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "critique",
+      "agent": "critic",
+      "attempt": 2,
+      "valid_output": true,
+      "prompt_tokens": 918,
+      "cached_tokens": 614,
+      "completion_tokens": 25,
+      "ttft_s": 1.5217199969997637,
+      "latency_s": 5.926944201999959,
+      "finish_reason": "stop"
+    }
+  ],
+  "tool_events": [
+    {
+      "tool": "locate_quote",
+      "stage": "extract",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "extract",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "extract",
+      "ok": true
+    }
+  ],
+  "routes": [
+    {
+      "stage": "extract",
+      "attempt": 1,
+      "action": "advance",
+      "reason": "all checks passed",
+      "confidence": 1.0
+    },
+    {
+      "stage": "draft",
+      "attempt": 1,
+      "action": "advance",
+      "reason": "all checks passed",
+      "confidence": 1.0
+    },
+    {
+      "stage": "critique",
+      "attempt": 1,
+      "action": "retry",
+      "reason": "failed: critic_ready",
+      "confidence": 0.0
+    },
+    {
+      "stage": "draft",
+      "attempt": 1,
+      "action": "advance",
+      "reason": "all checks passed",
+      "confidence": 1.0
+    },
+    {
+      "stage": "critique",
+      "attempt": 2,
+      "action": "fallback",
+      "reason": "retry limit reached; only optional checks failed",
+      "confidence": 0.0
+    }
+  ],
+  "artifact_stages": [
+    "extract",
+    "draft",
+    "critique"
+  ],
+  "has_full_draft": true,
+  "draft": "## Answer\n\nUnfilled volunteer shifts are a growing concern, with the number of unfilled shifts increasing from 6 in January to 17 by June. The coordinator believes this is mostly due to family holidays during summer.\n\n## Findings\n\n1. The number of unfilled shifts has increased significantly over time.\n   - Source id: S2\n2. Family holidays are likely contributing to the increase in unfilled shifts.\n   - Source id: S3\n\n## What the evidence does not show\n\nThis draft addresses why unfilled shifts are a growing concern and includes evidence that supports it.\n\n## Evidence\n\n1. S1\n   - Quote: Of 48 volunteers who answered, 31 said they were unsure who to contact when a shift changed. Nineteen said they had missed at least one shift because a change reached them too late.\n2. S2\n   - Quote: Unfilled shifts rose from 6 in January to 17 in June. The number of scheduled shifts also grew, from 60 to 95.\n3. S3\n   - Quote: The coordinator believes the summer drop is mostly caused by family holidays, not by communication.\n\n## Critic notes\n\n1. The draft does not address the client's question directly.\n"
+}
