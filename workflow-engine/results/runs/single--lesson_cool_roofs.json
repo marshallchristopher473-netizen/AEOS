@@ -1,0 +1,57 @@
+{
+  "run_id": "single-lesson_cool_roofs-18dd86c6",
+  "arm": "single",
+  "case_id": "lesson_cool_roofs",
+  "task_id": "lesson_plan",
+  "ontology_version": "0.1",
+  "model": "qwen2.5-1.5b-instruct",
+  "status": "waiting_at_gate",
+  "gate": "lesson_plan.teacher_approval",
+  "gate_reason": "retry limit reached; only optional checks failed",
+  "wall_s": 117.37851978699996,
+  "calls": [
+    {
+      "stage": "single",
+      "agent": "composer",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 865,
+      "cached_tokens": 0,
+      "completion_tokens": 526,
+      "ttft_s": 22.178110770000103,
+      "latency_s": 117.34052698100004,
+      "finish_reason": "stop"
+    }
+  ],
+  "tool_events": [
+    {
+      "tool": "locate_quote",
+      "stage": "single",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "single",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "single",
+      "ok": true
+    }
+  ],
+  "routes": [
+    {
+      "stage": "single",
+      "attempt": 1,
+      "action": "fallback",
+      "reason": "retry limit reached; only optional checks failed",
+      "confidence": 0.833
+    }
+  ],
+  "artifact_stages": [
+    "single"
+  ],
+  "has_full_draft": true,
+  "draft": "# Cool Roofs: A Lesson on Text Evidence\n\n## Learning objective\n\nStudents will learn how to cite text evidence from the passage to support their claims about the benefits and drawbacks of cool roofs.\n\n## Evidence from the passage\n\n1. A cool roof is covered with a light-colored or reflective coating. Instead of absorbing most of the sunlight, it reflects much of it back toward the sky.\n   - Teaching point: Reflective coatings on roofs can help reduce heat absorption and lower energy costs.\n2. In a fictional town described here, workers coated the roof of a small library. The staff reported that the reading room felt more comfortable in July, and the building used less electricity for cooling than it had the summer before.\n   - Teaching point: Citing text evidence to support a claim about the benefits of using cool roofs.\n3. Cool roofs are not perfect. In places with long, cold winters, a roof that stays cooler can mean a building needs a little more heating. Coatings also get dirty and must be cleaned or replaced.\n   - Teaching point: Discussing potential drawbacks and maintenance requirements of cool roofs.\n\n## Activities\n\n1. Introduction\n   - Minutes: 10\n   - Teacher does: Introduce the concept of cool roofs and its importance in reducing energy consumption.\n   - Students do: Listen attentively and take notes.\n2. Text Analysis\n   - Minutes: 25\n   - Teacher does: Guide students through analyzing the given passage to identify key points related to cool roofs.\n   - Students do: Read the passage carefully and highlight important information.\n3. Evidence Citing\n   - Minutes: 10\n   - Teacher does: Encourage students to find specific examples from the passage to support their claims.\n   - Students do: Find quotes and explain how they relate to the focus skill.\n4. Discussion Questions\n   - Minutes: 10\n   - Teacher does: Pose questions for discussion based on the lesson objectives.\n   - Students do: Engage in group discussions and share insights.\n\n## Discussion questions\n\n1. What does the author say about the benefits of cool roofs?\n2. How do you think cool roofs could benefit your community if implemented? \n3. What challenges might there be to implementing cool roofs in different climates?\n\n## Supports\n\n1. Teacher's guide with additional resources on cool roofs\n2. Handouts with key terms and definitions\n\n## Exit ticket\n\nSummarize what you learned about cool roofs and their impact on energy efficiency.\n"
+}
