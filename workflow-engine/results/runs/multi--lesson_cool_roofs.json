@@ -1,0 +1,115 @@
+{
+  "run_id": "multi-lesson_cool_roofs-324f0ee5",
+  "arm": "multi",
+  "case_id": "lesson_cool_roofs",
+  "task_id": "lesson_plan",
+  "ontology_version": "0.1",
+  "model": "qwen2.5-1.5b-instruct",
+  "status": "waiting_at_gate",
+  "gate": "lesson_plan.teacher_approval",
+  "gate_reason": "all checks passed",
+  "wall_s": 265.8032259700001,
+  "calls": [
+    {
+      "stage": "research",
+      "agent": "researcher",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 890,
+      "cached_tokens": 0,
+      "completion_tokens": 201,
+      "ttft_s": 14.38742180600002,
+      "latency_s": 53.18777608800019,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "compose",
+      "agent": "composer",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 916,
+      "cached_tokens": 633,
+      "completion_tokens": 397,
+      "ttft_s": 10.730508076999968,
+      "latency_s": 86.00746911800002,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "compose",
+      "agent": "composer",
+      "attempt": 2,
+      "valid_output": true,
+      "prompt_tokens": 960,
+      "cached_tokens": 649,
+      "completion_tokens": 368,
+      "ttft_s": 1.6379185570001482,
+      "latency_s": 71.36951545800002,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "compose",
+      "agent": "composer",
+      "attempt": 3,
+      "valid_output": true,
+      "prompt_tokens": 977,
+      "cached_tokens": 666,
+      "completion_tokens": 293,
+      "ttft_s": 1.5726048110000193,
+      "latency_s": 55.188578491000044,
+      "finish_reason": "stop"
+    }
+  ],
+  "tool_events": [
+    {
+      "tool": "locate_quote",
+      "stage": "research",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "research",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "research",
+      "ok": true
+    }
+  ],
+  "routes": [
+    {
+      "stage": "research",
+      "attempt": 1,
+      "action": "advance",
+      "reason": "all checks passed",
+      "confidence": 1.0
+    },
+    {
+      "stage": "compose",
+      "attempt": 1,
+      "action": "retry",
+      "reason": "failed: minutes_match",
+      "confidence": 0.667
+    },
+    {
+      "stage": "compose",
+      "attempt": 2,
+      "action": "retry",
+      "reason": "failed: minutes_match",
+      "confidence": 0.667
+    },
+    {
+      "stage": "compose",
+      "attempt": 3,
+      "action": "advance",
+      "reason": "all checks passed",
+      "confidence": 1.0
+    }
+  ],
+  "artifact_stages": [
+    "research",
+    "compose"
+  ],
+  "has_full_draft": true,
+  "draft": "# Cool Roofs: A Lesson on Energy Efficiency\n\n## Learning objective\n\nStudents will learn about the benefits and drawbacks of cool roofs through real-world examples.\n\n## Evidence from the passage\n\n1. A cool roof is covered with a light-colored or reflective coating. Instead of absorbing most of the sunlight, it reflects much of it back toward the sky.\n   - Teaching point: Students can learn that using a cool roof helps reduce heat absorption and energy use.\n2. In a fictional town described here, workers coated the roof of a small library. The staff reported that the reading room felt more comfortable in July, and the building used less electricity for cooling than it had the summer before.\n   - Teaching point: Students can learn about the benefits of using a cool roof through real-world examples.\n3. Cool roofs are not perfect. In places with long, cold winters, a roof that stays cooler can mean a building needs a little more heating. Coatings also get dirty and must be cleaned or replaced.\n   - Teaching point: Students can learn about potential drawbacks and maintenance requirements associated with cool roofs.\n\n## Activities\n\n1. Introduction\n   - Minutes: 10\n   - Teacher does: Introduce the concept of cool roofs and their importance in reducing energy use.\n   - Students do: Discuss with peers what they know about cool roofs.\n2. Activity 1 - Reading Room Simulation\n   - Minutes: 20\n   - Teacher does: Have students simulate a reading room using a cool roof. They should record how comfortable it feels compared to a regular roof.\n   - Students do: Observe and discuss observations with peers.\n3. Activity 2 - Building Cooling Comparison\n   - Minutes: 15\n   - Teacher does: Compare the cooling needs of a building with a cool roof versus one without. Students can calculate savings based on temperature differences.\n   - Students do: Analyze data and present findings to class.\n\n## Discussion questions\n\n1. What are some advantages of using a cool roof?\n2. How might a cool roof affect the comfort level of a building's occupants?\n3. In what ways could cool roofs impact a building's heating costs?\n\n## Supports\n\n1. Access to computers for simulations\n2. Copies of the passage for reference\n\n## Exit ticket\n\nSummarize key points learned from the lesson\n"
+}

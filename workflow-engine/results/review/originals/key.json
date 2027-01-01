@@ -1,0 +1,32 @@
+{
+  "draft-01.md": {
+    "arm": "single",
+    "case_id": "lesson_cool_roofs",
+    "run_id": "single-lesson_cool_roofs-18dd86c6"
+  },
+  "draft-02.md": {
+    "arm": "multi",
+    "case_id": "lesson_cool_roofs",
+    "run_id": "multi-lesson_cool_roofs-324f0ee5"
+  },
+  "draft-03.md": {
+    "arm": "single",
+    "case_id": "lesson_night_market",
+    "run_id": "single-lesson_night_market-96de94ef"
+  },
+  "draft-04.md": {
+    "arm": "multi",
+    "case_id": "lesson_night_market",
+    "run_id": "multi-lesson_night_market-e64d9f94"
+  },
+  "draft-05.md": {
+    "arm": "multi",
+    "case_id": "lesson_river_gauge",
+    "run_id": "multi-lesson_river_gauge-83e30a17"
+  },
+  "draft-06.md": {
+    "arm": "single",
+    "case_id": "lesson_river_gauge",
+    "run_id": "single-lesson_river_gauge-881898db"
+  }
+}

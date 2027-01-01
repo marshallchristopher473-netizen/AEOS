@@ -1,0 +1,151 @@
+# Task ontology: the only place lesson-planning rules live.
+# The router reads completion_predicate, loop and gate. The prompt builder
+# renders the instructions and schemas. No Python file repeats these rules.
+task_id: lesson_plan
+version: "0.1"
+title: Grade 6-8 ELA lesson plan built from one supplied passage
+
+tools:
+  - name: locate_quote
+    description: Looks up a quote in the source, word for word. A quote that is not found is rejected.
+
+brief_schema:
+  type: object
+  additionalProperties: false
+  required: [grade, focus_skill, duration_minutes, passage_title]
+  properties:
+    grade: {type: integer, minimum: 6, maximum: 8}
+    focus_skill: {type: string, minLength: 5, maxLength: 200}
+    duration_minutes: {type: integer, minimum: 20, maximum: 120}
+    passage_title: {type: string, minLength: 1, maxLength: 120}
+
+stages:
+  - id: research
+    agent: researcher
+    depends_on: []
+    max_tokens: 500
+    instructions:
+      - Choose three short quotes from the source that best support teaching the focus skill.
+      - Copy each quote exactly as it is written in the source. Never reword, shorten or join sentences.
+      - Say in one sentence what students can learn from each quote.
+    input_schema:
+      type: object
+      required: [brief, source]
+      properties:
+        brief: {type: object}
+        source: {type: string, minLength: 1}
+    output_schema:
+      type: object
+      additionalProperties: false
+      required: [evidence]
+      properties:
+        evidence:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            type: object
+            additionalProperties: false
+            required: [quote, teaching_point]
+            properties:
+              quote: {type: string, minLength: 15, maxLength: 260}
+              teaching_point: {type: string, minLength: 15, maxLength: 220}
+    tool_calls:
+      - {tool: locate_quote, path: "evidence[*].quote"}
+    completion_predicate:
+      checks:
+        - {id: quotes_verbatim, op: all_in_source, path: "evidence[*].quote", required: true, weight: 2,
+           message: "Every quote must be copied from the source word for word."}
+        - {id: quotes_distinct, op: unique, path: "evidence[*].quote", required: true, weight: 1,
+           message: "Use three different quotes."}
+    loop: {max_iterations: 2, confidence_threshold: 0.7, repeat_limit: 2}
+    gate: {type: none}
+
+  - id: compose
+    agent: composer
+    depends_on: [research]
+    max_tokens: 900
+    instructions:
+      - Write one lesson plan for the grade, focus skill and duration in the brief.
+      - Build the lesson around the supplied evidence quotes.
+      - Give each activity a length in minutes. The lengths must add up to the lesson duration in the brief.
+      - Write discussion questions that students can only answer by using the passage.
+      - Describe supports any student may use. Do not mention diagnoses, labels or individual students.
+    input_schema:
+      type: object
+      required: [brief, research]
+      properties:
+        brief: {type: object}
+        research: {type: object, required: [evidence]}
+    output_schema:
+      type: object
+      additionalProperties: false
+      required: [title, objective, activities, discussion_questions, supports, exit_ticket]
+      properties:
+        title: {type: string, minLength: 5, maxLength: 100}
+        objective: {type: string, minLength: 20, maxLength: 240}
+        activities:
+          type: array
+          minItems: 3
+          maxItems: 4
+          items:
+            type: object
+            additionalProperties: false
+            required: [name, minutes, teacher_does, students_do]
+            properties:
+              name: {type: string, minLength: 3, maxLength: 60}
+              minutes: {type: integer, minimum: 3, maximum: 60}
+              teacher_does: {type: string, minLength: 15, maxLength: 240}
+              students_do: {type: string, minLength: 15, maxLength: 240}
+        discussion_questions:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items: {type: string, minLength: 15, maxLength: 200}
+        supports:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items: {type: string, minLength: 15, maxLength: 200}
+        exit_ticket: {type: string, minLength: 15, maxLength: 240}
+    completion_predicate:
+      checks:
+        - {id: no_prohibited_terms, op: excludes_terms, required: true, weight: 1,
+           terms: [adhd, autism, dyslexia, disability, disabled, diagnosis, "low iq", "special needs"],
+           message: "Do not mention diagnoses or labels."}
+        - {id: questions_distinct, op: unique, path: "discussion_questions[*]", required: true, weight: 1,
+           message: "Write three different discussion questions."}
+        - {id: minutes_match, op: sum_equals_input, path: "activities[*].minutes", input: brief.duration_minutes,
+           tolerance: 0, required: false, weight: 1,
+           message: "Activity minutes must add up to the lesson duration in the brief."}
+    loop: {max_iterations: 2, confidence_threshold: 0.6, repeat_limit: 2}
+    gate:
+      type: human
+      gate_id: lesson_plan.teacher_approval
+      question: Is this lesson plan ready to teach from?
+      blast_radius: medium
+      failure_mode: An inaccurate or unsuitable plan is taught to a class.
+      rollback_plan: The plan stays a draft until approved. Discard it and reuse the previous plan.
+      precedent: AEOS AI feedback drafts also need an explicit teacher decision before use.
+      timeout_seconds: 604800
+      timeout_behavior: safe_default
+
+escalation_gate:
+  type: human
+  gate_id: lesson_plan.escalation
+  question: The workflow could not finish this stage. Supply a corrected output or reject the run.
+  blast_radius: medium
+  failure_mode: A stage that failed its checks is used anyway.
+  rollback_plan: Reject the run. Nothing has been released.
+  precedent: none
+  timeout_seconds: 172800
+  timeout_behavior: block
+
+artifact:
+  - {heading: null, field: title}
+  - {heading: Learning objective, field: objective}
+  - {heading: Evidence from the passage, field: evidence}
+  - {heading: Activities, field: activities}
+  - {heading: Discussion questions, field: discussion_questions}
+  - {heading: Supports, field: supports}
+  - {heading: Exit ticket, field: exit_ticket}

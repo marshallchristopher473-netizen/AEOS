@@ -1,0 +1,96 @@
+{
+  "run_id": "multi-lesson_river_gauge-83e30a17",
+  "arm": "multi",
+  "case_id": "lesson_river_gauge",
+  "task_id": "lesson_plan",
+  "ontology_version": "0.1",
+  "model": "qwen2.5-1.5b-instruct",
+  "status": "waiting_at_gate",
+  "gate": "lesson_plan.teacher_approval",
+  "gate_reason": "all checks passed",
+  "wall_s": 159.5739934300002,
+  "calls": [
+    {
+      "stage": "research",
+      "agent": "researcher",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 875,
+      "cached_tokens": 653,
+      "completion_tokens": 153,
+      "ttft_s": 1.2089491140000064,
+      "latency_s": 29.612343754999984,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "compose",
+      "agent": "composer",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 871,
+      "cached_tokens": 669,
+      "completion_tokens": 372,
+      "ttft_s": 1.264335924000079,
+      "latency_s": 70.41636698699995,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "compose",
+      "agent": "composer",
+      "attempt": 2,
+      "valid_output": true,
+      "prompt_tokens": 915,
+      "cached_tokens": 686,
+      "completion_tokens": 321,
+      "ttft_s": 1.282867946000124,
+      "latency_s": 59.507309088000056,
+      "finish_reason": "stop"
+    }
+  ],
+  "tool_events": [
+    {
+      "tool": "locate_quote",
+      "stage": "research",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "research",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "research",
+      "ok": true
+    }
+  ],
+  "routes": [
+    {
+      "stage": "research",
+      "attempt": 1,
+      "action": "advance",
+      "reason": "all checks passed",
+      "confidence": 1.0
+    },
+    {
+      "stage": "compose",
+      "attempt": 1,
+      "action": "retry",
+      "reason": "failed: minutes_match",
+      "confidence": 0.667
+    },
+    {
+      "stage": "compose",
+      "attempt": 2,
+      "action": "advance",
+      "reason": "all checks passed",
+      "confidence": 1.0
+    }
+  ],
+  "artifact_stages": [
+    "research",
+    "compose"
+  ],
+  "has_full_draft": true,
+  "draft": "# Analyzing Conflicting Evidence\n\n## Learning objective\n\nStudents will learn how to analyze conflicting evidence and verify information.\n\n## Evidence from the passage\n\n1. The first spring told a different story. The electronic gauge reported a normal river, while the wooden post showed water a full hand higher.\n   - Teaching point: Students can learn that conflicting evidence should be considered and analyzed.\n2. That does not mean the old method was always better. The post could not be read in the dark, and on eleven days the notebook has no entry at all.\n   - Teaching point: Students can learn about the limitations of relying solely on one source of information.\n3. When the two numbers disagree, someone walks down to the water and looks.\n   - Teaching point: Students can learn how to verify information by checking multiple sources.\n\n## Activities\n\n1. Introduction\n   - Minutes: 10\n   - Teacher does: Introduce the concept of conflicting evidence and its importance in reading comprehension.\n   - Students do: Discuss with peers what they know about conflicting evidence.\n2. Activity 1: Group Discussion\n   - Minutes: 25\n   - Teacher does: Divide students into groups. Each group is given a set of conflicting evidence from the passage. They must discuss and explain their findings.\n   - Students do: Work together to identify conflicting evidence and analyze it using the teaching point provided by the supervisor.\n3. Activity 2: Independent Research\n   - Minutes: 15\n   - Teacher does: Assign each student a different source that contradicts or supports the main idea of the passage. Students research this source independently.\n   - Students do: Use the teaching points to critically evaluate the sources and determine which one aligns best with the passage's message.\n\n## Discussion questions\n\n1. What are some examples of conflicting evidence?\n2. How can we use multiple sources to verify information? \n3. Why is it important to consider both sides when analyzing an author's argument?\n\n## Supports\n\n1. A list of reliable online resources for further investigation on conflicting evidence.\n2. A rubric for evaluating students' understanding of the concept\n\n## Exit ticket\n\nSummarize your learning from today's lesson and share any questions you have.\n"
+}
