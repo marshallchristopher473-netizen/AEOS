@@ -54,8 +54,26 @@ def test_assessment_create_derives_tenant_and_actor_server_side(api_client, fake
     assert response.json()["organization_id"] == ORG_A
     assert response.json()["created_by"] == USER_A
     inserted = fake_db.queries[-1]["payload"]
+    assert inserted["student_id"] == STUDENT_A
     assert inserted["organization_id"] == ORG_A
     assert inserted["created_by"] == USER_A
+
+
+@pytest.mark.parametrize("student_id", ["not-a-uuid", " ", STUDENT_A[:-1]])
+def test_assessment_create_rejects_malformed_student_before_lookup(api_client, fake_db, student_id):
+    response = api_client.post("/assessments", json={**valid_payload(), "student_id": student_id})
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["body", "student_id"]
+    assert fake_db.queries == []
+
+
+def test_unknown_and_foreign_students_are_indistinguishable(api_client, fake_db):
+    for student_id in ("deadbeef-dead-4000-8000-000000000001", STUDENT_B):
+        response = api_client.post("/assessments", json={**valid_payload(), "student_id": student_id})
+        assert response.status_code == 404
+        assert response.json() == {"detail": "Student not found"}
+    assert all(query["operation"] == "select" for query in fake_db.queries)
 
 
 def test_assessment_create_rejects_cross_tenant_student_id(api_client, fake_db):
