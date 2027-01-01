@@ -1,0 +1,77 @@
+{
+  "run_id": "multi-lesson_night_market-e64d9f94",
+  "arm": "multi",
+  "case_id": "lesson_night_market",
+  "task_id": "lesson_plan",
+  "ontology_version": "0.1",
+  "model": "qwen2.5-1.5b-instruct",
+  "status": "waiting_at_gate",
+  "gate": "lesson_plan.teacher_approval",
+  "gate_reason": "all checks passed",
+  "wall_s": 86.66860132399984,
+  "calls": [
+    {
+      "stage": "research",
+      "agent": "researcher",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 881,
+      "cached_tokens": 653,
+      "completion_tokens": 124,
+      "ttft_s": 1.323970362000182,
+      "latency_s": 23.466373042999976,
+      "finish_reason": "stop"
+    },
+    {
+      "stage": "compose",
+      "agent": "composer",
+      "attempt": 1,
+      "valid_output": true,
+      "prompt_tokens": 845,
+      "cached_tokens": 669,
+      "completion_tokens": 340,
+      "ttft_s": 1.0395445709998512,
+      "latency_s": 63.17191769599981,
+      "finish_reason": "stop"
+    }
+  ],
+  "tool_events": [
+    {
+      "tool": "locate_quote",
+      "stage": "research",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "research",
+      "ok": true
+    },
+    {
+      "tool": "locate_quote",
+      "stage": "research",
+      "ok": true
+    }
+  ],
+  "routes": [
+    {
+      "stage": "research",
+      "attempt": 1,
+      "action": "advance",
+      "reason": "all checks passed",
+      "confidence": 1.0
+    },
+    {
+      "stage": "compose",
+      "attempt": 1,
+      "action": "advance",
+      "reason": "all checks passed",
+      "confidence": 1.0
+    }
+  ],
+  "artifact_stages": [
+    "research",
+    "compose"
+  ],
+  "has_full_draft": true,
+  "draft": "# The Night Market: Central Idea and Impact\n\n## Learning objective\n\nStudents will determine the central idea of a text and how details support it.\n\n## Evidence from the passage\n\n1. By eight o'clock the lot is louder than the main street has been all week.\n   - Teaching point: Understanding the central idea of a text and how details support it.\n2. Not everyone was pleased at first. Some shop owners worried that the market would take their customers.\n   - Teaching point: Analyzing the impact of events on characters or groups within a story.\n3. The market still sells vegetables, but what people come back for is the company.\n   - Teaching point: Exploring themes in literature.\n\n## Activities\n\n1. Introduction\n   - Minutes: 5\n   - Teacher does: Introduce the passage and its title.\n   - Students do: Read through the passage silently.\n2. Discussion Questions\n   - Minutes: 10\n   - Teacher does: Ask students to discuss their understanding of the central idea and how details support it.\n   - Students do: Discuss in small groups before sharing with the class.\n3. Activity 1 - Central Idea\n   - Minutes: 15\n   - Teacher does: Have students identify the central idea of the passage and explain how details support it.\n   - Students do: Work in pairs or small groups to find examples from the text.\n4. Activity 2 - Character Impact\n   - Minutes: 10\n   - Teacher does: Explain that they will now analyze the impact of events on characters within the story.\n   - Students do: Read through the passage again, focusing on character development.\n\n## Discussion questions\n\n1. What is the central idea of this passage?\n2. How do the details provided help us understand the central idea?\n3. Can you provide an example from the text where the central idea is supported by specific details?\n\n## Supports\n\n1. Visual aids for discussion questions\n2. Handouts with key vocabulary terms\n\n## Exit ticket\n\nSummarize what you learned about determining the central idea and supporting it with details from the passage. Discuss any challenges you faced during your analysis.\n"
+}
